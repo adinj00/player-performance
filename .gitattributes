@@ -1,0 +1,5 @@
+# Keep the vendored skill's upstream bytes stable for the Vercel Skills lock hash.
+/.agents/skills/ui-ux-pro-max/** text eol=lf
+/.agents/skills/ui-ux-pro-max.LICENSE text eol=lf
+# Upstream leaves indented blank lines in this source file.
+/.agents/skills/ui-ux-pro-max/scripts/design_system.py whitespace=-blank-at-eol

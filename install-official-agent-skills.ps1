@@ -1,6 +1,8 @@
+param([switch]$UiUxOnly)
+
 $ErrorActionPreference = "Stop"
 
-# Official project-local skills installer for Windows PowerShell.
+# Project-local skills installer for Windows PowerShell.
 # Run from anywhere inside the repository.
 
 $repoRoot = (& git rev-parse --show-toplevel).Trim()
@@ -21,7 +23,10 @@ if ($status) {
 
 New-Item -ItemType Directory -Force -Path ".agents\skills" | Out-Null
 
-function Install-OfficialSkill {
+# This release writes the repository's version 1 skills lockfile.
+$skillsCli = "skills@1.7.0"
+
+function Install-ProjectSkill {
     param(
         [Parameter(Mandatory = $true)]
         [string]$Source,
@@ -30,11 +35,12 @@ function Install-OfficialSkill {
     )
 
     Write-Host ""
-    Write-Host "Installing official skill source: $Source"
+    Write-Host "Installing project skill source: $Source"
 
     $arguments = @(
         "--yes",
-        "skills@latest",
+        "--ignore-scripts",
+        $skillsCli,
         "add",
         $Source
     )
@@ -54,6 +60,46 @@ function Install-OfficialSkill {
     if ($LASTEXITCODE -ne 0) {
         throw "Instalacija nije uspjela za: $Source"
     }
+}
+
+function Install-UiUxProMax {
+    $link = ".claude/skills/ui-ux-pro-max"
+    $target = "../../.agents/skills/ui-ux-pro-max"
+    $existingLink = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue
+    if ($existingLink -and ($existingLink.LinkType -ne "SymbolicLink" -or
+            ($existingLink.Target -replace '\\', '/') -ne $target)) {
+        throw "Expected $link to be a relative symbolic link to $target. Inspect it before running the installer again."
+    }
+
+    $revision = "968fb3156775cd86f2b2be8652fa25971b9ecacd"
+    Write-Host "Installing community-maintained UI UX Pro Max."
+    # The skills CLI hashes checkout bytes, so fetch this skill with upstream line endings.
+    $previousGitParameters = $env:GIT_CONFIG_PARAMETERS
+    try {
+        $env:GIT_CONFIG_PARAMETERS = "$previousGitParameters 'core.autocrlf'='false'".Trim()
+        Install-ProjectSkill `
+            -Source "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/$revision/.claude/skills/ui-ux-pro-max" `
+            -SkillNames @("ui-ux-pro-max")
+    }
+    finally {
+        $env:GIT_CONFIG_PARAMETERS = $previousGitParameters
+    }
+
+    if (-not $existingLink) {
+        New-Item -ItemType Directory -Force -Path ".claude/skills" | Out-Null
+        & python -c "import os, sys; os.symlink(os.path.normpath(sys.argv[1]), sys.argv[2], target_is_directory=True)" $target $link
+        if ($LASTEXITCODE -ne 0) {
+            throw "Could not create $link. Windows requires Developer Mode or permission to create symbolic links."
+        }
+    }
+    if (-not (Test-Path -LiteralPath "$link/SKILL.md" -PathType Leaf)) {
+        throw "Claude Code skill link does not resolve: $link"
+    }
+}
+
+if ($UiUxOnly) {
+    Install-UiUxProMax
+    return
 }
 
 $dotnetSkillSources = @(
@@ -87,14 +133,14 @@ $dotnetSkillSources = @(
 )
 
 foreach ($source in $dotnetSkillSources) {
-    Install-OfficialSkill -Source $source
+    Install-ProjectSkill -Source $source
 }
 
-Install-OfficialSkill `
+Install-ProjectSkill `
     -Source "https://github.com/shadcn/ui" `
     -SkillNames @("shadcn")
 
-Install-OfficialSkill `
+Install-ProjectSkill `
     -Source "https://github.com/vercel-labs/agent-skills" `
     -SkillNames @(
         "vercel-react-best-practices",
@@ -102,13 +148,15 @@ Install-OfficialSkill `
         "web-design-guidelines"
     )
 
-Install-OfficialSkill `
+Install-ProjectSkill `
     -Source "https://github.com/anthropics/skills" `
     -SkillNames @("frontend-design")
 
+Install-UiUxProMax
+
 Write-Host ""
 Write-Host "Installed project skills:"
-& npx --yes skills@latest list --agent codex
+& npx --yes --ignore-scripts $skillsCli list --agent codex
 
 Write-Host ""
 Write-Host "Detected SKILL.md files:"
