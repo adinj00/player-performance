@@ -40,6 +40,15 @@ npm run build
 - Use only semantic token utilities backed by `src/index.css`. Write visible product copy in Bosnian Latin with the correct characters.
 - Keep protected route pages lazy loaded through `src/app/app-routes.tsx` unless the route is part of the initial authentication shell.
 
+## UI/UX design workflow
+
+- Apply the root project authority order. Use `DESIGN.md`, the applicable specification, and established conventions to guide design. Report design drift and accessibility conflicts. Route unresolved design decisions through `/architect`.
+- Use [ui-ux-pro-max](../.agents/skills/ui-ux-pro-max/SKILL.md) for usability, accessibility, responsive layouts, interaction patterns, design system research, and data visualization. Use [frontend-design](../.agents/skills/frontend-design/SKILL.md) for visual direction, typography, layout, and a distinctive sports interface. Combine them for initial planning, major redesigns, complex decisions, and comprehensive audits when beneficial. Use [web-design-guidelines](../.agents/skills/web-design-guidelines/SKILL.md) for supplementary quality and accessibility review.
+- Keep UI/UX research advisory. Generating, persisting, replacing, or overriding the project design system or tokens requires explicit approval. Keep `DESIGN.md` as the design authority and avoid creating a competing `design-system/MASTER.md`.
+- Reuse shared components, shadcn/ui primitives, existing interaction patterns, and Tailwind CSS v4 semantic tokens. Keep hierarchy, typography, spacing, navigation, and behavior consistent. Prioritize accessible interaction, readable statistics, and fast manual data entry. Avoid generic SaaS styling, unnecessary motion, visual clutter, and UI abstractions without a concrete use.
+- Cover loading, empty, error, success, disabled, permission dependent, and responsive states as applicable. Use Playwright CLI or MCP during `/check verify` to exercise actual behavior at relevant desktop and mobile sizes. Check keyboard and focus behavior, accessibility, console errors, and layout. Record observed results against the acceptance criteria.
+- Use the supplementary skills selectively within the JSMastery workflow. See the [UI/UX tooling guide](../docs/ui-ux-tooling.md) for setup and how to audit existing screens, act on findings, and build new screens.
+
 ## Gotchas
 
 - `VITE_*` values are public browser configuration. Never put a secret in `frontend/.env.local` or a Vite variable.

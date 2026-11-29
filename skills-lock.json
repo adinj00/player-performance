@@ -249,6 +249,13 @@
       "skillPath": "plugins/dotnet-test/skills/test-tagging/SKILL.md",
       "computedHash": "8aaab15ebd9472de7db50e220246da0cfdcf477260e7b8e4f5892ed8955dc852"
     },
+    "ui-ux-pro-max": {
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "ref": "968fb3156775cd86f2b2be8652fa25971b9ecacd",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "computedHash": "df5d55989f52b88fd8212f5bf6e3994893c528eddb7699a582576c2628e517bf"
+    },
     "vercel-composition-patterns": {
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
