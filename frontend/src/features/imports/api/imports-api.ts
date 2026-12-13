@@ -1,6 +1,5 @@
 import { getCsrf } from "@/features/auth/api/auth-api";
 import { apiRequest } from "@/lib/api/api-client";
-import { getRequiredApiBaseUrl } from "@/lib/env";
 import { normalizeApiError } from "@/lib/api/api-errors";
 import type {
   ImportCapabilities,
@@ -59,8 +58,7 @@ export const importsApi = {
   validate: (id: string) => mutate(`/api/imports/${id}/validate`),
   confirm: (id: string) => mutate(`/api/imports/${id}/confirm`),
   cancel: (id: string) => mutate(`/api/imports/${id}/cancel`),
-  sourceUrl: (id: string) =>
-    `${getRequiredApiBaseUrl()}/api/imports/${id}/source`,
+  sourceUrl: (id: string) => `/api/imports/${id}/source`,
   async upload(
     metadata: object,
     file: File,
@@ -73,7 +71,7 @@ export const importsApi = {
       const form = new FormData();
       form.append("metadata", JSON.stringify(metadata));
       form.append("file", file, file.name);
-      xhr.open("POST", `${getRequiredApiBaseUrl()}/api/imports`);
+      xhr.open("POST", "/api/imports");
       xhr.withCredentials = true;
       xhr.setRequestHeader("Accept", "application/json");
       xhr.setRequestHeader(csrf.headerName, csrf.token);

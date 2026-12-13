@@ -1,8 +1,10 @@
+import { RequiredFieldsNote } from "@/components/common/required-fields-note";
+import { FormErrorSummary } from "@/components/common/form-error-summary";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, Copy, MoreHorizontal, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useController, useForm } from "react-hook-form";
 import { z } from "zod";
 import { Link, useNavigate } from "react-router-dom";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
@@ -33,6 +35,8 @@ import {
 import {
   Field,
   FieldDescription,
+  FieldError,
+  FieldLegend,
   FieldGroup,
   FieldLabel,
   FieldSet,
@@ -187,10 +191,7 @@ function StaffAuditSheet({
                     : undefined
                 }
               />
-              <AuditPagination
-                data={audit.data!}
-                onPage={(page) => void setFilters({ auditPage: page })}
-              />
+              <AuditPagination data={audit.data!} queryKey="auditPage" />
             </>
           )}
         </div>
@@ -275,7 +276,12 @@ function AccessFields({
   const role = form.watch("primaryRole");
   const scope = form.watch("teamScopeType");
   const admin = role === "ADMIN";
+  const { field: teamsField, fieldState: teamsState } = useController({
+    control: form.control,
+    name: "selectedTeamIds",
+  });
   const selected = form.watch("selectedTeamIds");
+  const selectedTeamsError = teamsState.error?.message;
   function selectRole(value: StaffRole) {
     form.setValue("primaryRole", value);
     if (value === "ADMIN") {
@@ -290,12 +296,19 @@ function AccessFields({
     <FieldSet className="mt-7">
       <FieldGroup className="gap-6">
         <Field>
-          <FieldLabel>Uloga</FieldLabel>
+          <FieldLabel htmlFor="staff-role" required>
+            Uloga
+          </FieldLabel>
           <Select
             value={role}
             onValueChange={(value) => selectRole(value as StaffRole)}
           >
-            <SelectTrigger className="w-full">
+            <SelectTrigger
+              id="staff-role"
+              aria-required="true"
+              aria-describedby="staff-role-help"
+              className="w-full"
+            >
               <SelectValue>{roleLabels[role]}</SelectValue>
             </SelectTrigger>
             <SelectContent>
@@ -308,12 +321,12 @@ function AccessFields({
               </SelectGroup>
             </SelectContent>
           </Select>
+          <FieldDescription id="staff-role-help">
+            {admin
+              ? "Administrator ima sve dozvole i pristup svim timovima."
+              : "Odaberite eksplicitne dozvole i pristup timovima."}
+          </FieldDescription>
         </Field>
-        <FieldDescription>
-          {admin
-            ? "Administrator ima sve dozvole i pristup svim timovima."
-            : "Odaberite eksplicitne dozvole i pristup timovima."}
-        </FieldDescription>
         {(Object.keys(permissionLabels) as (keyof Values)[])
           .filter((k) => k.startsWith("can"))
           .map((key) => (
@@ -329,7 +342,9 @@ function AccessFields({
             </Label>
           ))}
         <Field>
-          <FieldLabel>Obim timova</FieldLabel>
+          <FieldLabel htmlFor="staff-team-scope" required={!admin}>
+            Obim timova
+          </FieldLabel>
           <Select
             disabled={admin}
             value={scope}
@@ -338,7 +353,11 @@ function AccessFields({
               if (value === "ALL_TEAMS") form.setValue("selectedTeamIds", []);
             }}
           >
-            <SelectTrigger className="w-full">
+            <SelectTrigger
+              id="staff-team-scope"
+              aria-required={!admin || undefined}
+              className="w-full"
+            >
               <SelectValue>{scopeLabels[scope]}</SelectValue>
             </SelectTrigger>
             <SelectContent>
@@ -352,20 +371,39 @@ function AccessFields({
           </Select>
         </Field>
         {!admin && scope === "SELECTED_TEAMS" ? (
-          <div className="flex flex-col gap-2">
-            <span className="text-sm font-medium">Selekcije</span>
+          <FieldSet
+            className="gap-2"
+            tabIndex={-1}
+            ref={(element) => teamsField.ref(element)}
+            aria-describedby={
+              selectedTeamsError
+                ? "staff-teams-help staff-teams-error"
+                : "staff-teams-help"
+            }
+          >
+            <FieldLegend variant="label">
+              Selekcije <span aria-hidden="true">*</span>
+            </FieldLegend>
+            <FieldDescription id="staff-teams-help" className="sr-only">
+              Obavezno polje.
+            </FieldDescription>
             {teams
               .filter((t) => t.status !== "ARCHIVED")
               .map((t) => (
                 <Label key={t.id} className="gap-2">
                   <Checkbox
                     checked={selected.includes(t.id)}
+                    aria-invalid={Boolean(selectedTeamsError)}
+                    aria-describedby={
+                      selectedTeamsError ? "staff-teams-error" : undefined
+                    }
                     onCheckedChange={(checked) =>
                       form.setValue(
                         "selectedTeamIds",
                         checked === true
                           ? [...selected, t.id]
                           : selected.filter((id) => id !== t.id),
+                        { shouldValidate: Boolean(selectedTeamsError) },
                       )
                     }
                   />
@@ -373,12 +411,8 @@ function AccessFields({
                   {t.status === "INACTIVE" ? " (neaktivan)" : ""}
                 </Label>
               ))}
-            {form.formState.errors.selectedTeamIds ? (
-              <p className="text-destructive text-sm">
-                {form.formState.errors.selectedTeamIds.message}
-              </p>
-            ) : null}
-          </div>
+            <FieldError id="staff-teams-error">{selectedTeamsError}</FieldError>
+          </FieldSet>
         ) : null}
       </FieldGroup>
     </FieldSet>
@@ -569,7 +603,7 @@ export function UsersPage() {
           action={
             Object.values(filters).some(Boolean) ? (
               <Button
-                variant="outline"
+                variant="ghost"
                 onClick={() => {
                   setFilters({
                     q: "",
@@ -853,6 +887,7 @@ function InviteModal({
         <div className="no-scrollbar -mx-4 max-h-[50vh] overflow-y-auto px-4">
           <form
             id="invite-staff-form"
+            noValidate
             className="py-1"
             onSubmit={form.handleSubmit((v) =>
               onSubmit({
@@ -864,26 +899,49 @@ function InviteModal({
               }),
             )}
           >
+            <RequiredFieldsNote />
             <FieldGroup>
-              <Field>
-                <FieldLabel htmlFor="invite-display-name">Ime</FieldLabel>
+              <Field data-invalid={Boolean(form.formState.errors.displayName)}>
+                <FieldLabel htmlFor="invite-display-name" required>
+                  Ime
+                </FieldLabel>
                 <Input
                   id="invite-display-name"
+                  required
+                  aria-invalid={Boolean(form.formState.errors.displayName)}
+                  aria-describedby={
+                    form.formState.errors.displayName?.message
+                      ? "invite-display-name-error"
+                      : undefined
+                  }
                   {...form.register("displayName")}
                 />
+                <FieldError id="invite-display-name-error">
+                  {form.formState.errors.displayName?.message}
+                </FieldError>
               </Field>
-              <Field>
-                <FieldLabel htmlFor="invite-email">E-mail</FieldLabel>
+              <Field data-invalid={Boolean(form.formState.errors.email)}>
+                <FieldLabel htmlFor="invite-email" required>
+                  E-mail
+                </FieldLabel>
                 <Input
                   id="invite-email"
+                  required
+                  aria-invalid={Boolean(form.formState.errors.email)}
+                  aria-describedby={
+                    form.formState.errors.email?.message
+                      ? "invite-email-error"
+                      : undefined
+                  }
                   type="email"
                   {...form.register("email")}
                 />
+                <FieldError id="invite-email-error">
+                  {form.formState.errors.email?.message}
+                </FieldError>
               </Field>
               <AccessFields form={form} teams={teams} />
-              {error ? (
-                <p className="text-destructive mt-3 text-sm">{error}</p>
-              ) : null}
+              <FormErrorSummary errors={error} />
             </FieldGroup>
           </form>
         </div>
@@ -891,7 +949,7 @@ function InviteModal({
           <Button form="invite-staff-form" type="submit" disabled={pending}>
             {pending ? "Slanje..." : "Kreiraj poziv"}
           </Button>
-          <DialogClose render={<Button variant="outline" />}>
+          <DialogClose render={<Button variant="ghost" />}>
             Odustani
           </DialogClose>
         </DialogFooter>
@@ -955,27 +1013,39 @@ function EditModal({
         <div className="no-scrollbar -mx-4 max-h-[50vh] overflow-y-auto px-4">
           <form
             id="edit-staff-form"
+            noValidate
             className="py-1"
             onSubmit={form.handleSubmit((v) => save.mutate(v))}
           >
+            <RequiredFieldsNote />
             <FieldGroup>
-              <Field>
-                <FieldLabel htmlFor="edit-display-name">Ime</FieldLabel>
+              <Field data-invalid={Boolean(form.formState.errors.displayName)}>
+                <FieldLabel htmlFor="edit-display-name" required>
+                  Ime
+                </FieldLabel>
                 <Input
                   id="edit-display-name"
+                  required
+                  aria-invalid={Boolean(form.formState.errors.displayName)}
+                  aria-describedby={
+                    form.formState.errors.displayName?.message
+                      ? "edit-display-name-error"
+                      : undefined
+                  }
                   {...form.register("displayName")}
                 />
+                <FieldError id="edit-display-name-error">
+                  {form.formState.errors.displayName?.message}
+                </FieldError>
               </Field>
               <Field>
-                <FieldLabel>E-mail</FieldLabel>
+                <p className="text-sm font-medium">E-mail</p>
                 <FieldDescription>{staff.email}</FieldDescription>
               </Field>
               <AccessFields form={form} teams={teams} />
-              {save.error ? (
-                <p className="text-destructive mt-3 text-sm">
-                  {message(save.error)}
-                </p>
-              ) : null}
+              <FormErrorSummary
+                errors={save.error ? message(save.error) : null}
+              />
             </FieldGroup>
           </form>
         </div>
@@ -987,7 +1057,7 @@ function EditModal({
           >
             {save.isPending ? "Spremanje..." : "Sačuvaj promjene"}
           </Button>
-          <DialogClose render={<Button variant="outline" />}>
+          <DialogClose render={<Button variant="ghost" />}>
             Odustani
           </DialogClose>
         </DialogFooter>

@@ -1,14 +1,16 @@
 import { useQuery } from "@tanstack/react-query";
 import { parseAsString, useQueryStates } from "nuqs";
-import { Bar, BarChart, XAxis, YAxis } from "recharts";
-import { useEffect } from "react";
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
+import { useEffect, useId } from "react";
 import { Link } from "react-router-dom";
-import { RefreshCw } from "lucide-react";
+import { ArrowRight, RefreshCw } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   ChartContainer,
+  ChartLegend,
+  ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
@@ -40,12 +42,17 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { PageHeader } from "@/components/common/page-header";
+import { MatchScore } from "@/components/common/match-score";
 import { routePaths } from "@/app/route-paths";
 import { dashboardApi, dashboardKeys } from "@/features/dashboard";
 import type {
   DashboardOverview,
   DashboardWorkloadGroup,
 } from "@/features/dashboard/types";
+import {
+  reportStatusLabels,
+  reportStatusVariants,
+} from "@/features/matches/utils/reports";
 import { formatDate, formatUtcDateTime } from "@/lib/date-format";
 
 const labels: Record<string, string> = {
@@ -176,7 +183,7 @@ export function DashboardPage() {
         description="Operativni pregled odabrane selekcije i sezone."
       />
       {options.isLoading ? (
-        <Skeleton className="h-32 w-full" />
+        <DashboardSkeleton includeFilters />
       ) : options.isError ? (
         <Retry title="Nije moguće učitati kontekst" retry={options.refetch} />
       ) : !team ? (
@@ -195,94 +202,99 @@ export function DashboardPage() {
         </Alert>
       ) : (
         <>
-          <Card>
-            <CardContent className="pt-6">
-              <FieldGroup className="md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
-                <Field>
-                  <FieldLabel>Selekcija</FieldLabel>
-                  <Select
-                    value={team.id}
-                    onValueChange={(teamId) =>
-                      void setState({
-                        teamId,
-                        leaderMetric: null,
-                        workloadContext: null,
-                        workloadMetric: null,
-                        workloadComparison: null,
-                      })
+          <div>
+            <FieldGroup className="gap-3 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end">
+              <Field>
+                <FieldLabel htmlFor="dashboard-team">Selekcija</FieldLabel>
+                <Select
+                  value={team.id}
+                  onValueChange={(teamId) =>
+                    void setState({
+                      teamId,
+                      leaderMetric: null,
+                      workloadContext: null,
+                      workloadMetric: null,
+                      workloadComparison: null,
+                    })
+                  }
+                >
+                  <SelectTrigger id="dashboard-team" className="w-full">
+                    <SelectValue>{team.name}</SelectValue>
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      {options.data?.teams.map((item) => (
+                        <SelectItem key={item.id} value={item.id}>
+                          {item.name}
+                          {item.status !== "ACTIVE" ? " (neaktivna)" : ""}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="dashboard-season">Sezona</FieldLabel>
+                <Select
+                  value={season.id}
+                  onValueChange={(seasonId) =>
+                    void setState({
+                      seasonId,
+                      leaderMetric: null,
+                      workloadContext: null,
+                      workloadMetric: null,
+                      workloadComparison: null,
+                    })
+                  }
+                >
+                  <SelectTrigger id="dashboard-season" className="w-full">
+                    <SelectValue>{season.name}</SelectValue>
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectGroup>
+                      {options.data?.seasons.map((item) => (
+                        <SelectItem key={item.id} value={item.id}>
+                          {item.name}
+                          {item.isArchived ? " (arhivirana)" : ""}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  </SelectContent>
+                </Select>
+              </Field>
+              <Field className="items-start">
+                <Button
+                  variant="ghost"
+                  disabled={overview.isFetching}
+                  aria-busy={overview.isFetching}
+                  onClick={() => void overview.refetch()}
+                >
+                  <RefreshCw
+                    data-icon="inline-start"
+                    className={
+                      overview.isFetching
+                        ? "motion-safe:animate-spin"
+                        : undefined
                     }
-                  >
-                    <SelectTrigger>
-                      <SelectValue>{team.name}</SelectValue>
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectGroup>
-                        {options.data?.teams.map((item) => (
-                          <SelectItem key={item.id} value={item.id}>
-                            {item.name}
-                            {item.status !== "ACTIVE" ? " (neaktivna)" : ""}
-                          </SelectItem>
-                        ))}
-                      </SelectGroup>
-                    </SelectContent>
-                  </Select>
-                </Field>
-                <Field>
-                  <FieldLabel>Sezona</FieldLabel>
-                  <Select
-                    value={season.id}
-                    onValueChange={(seasonId) =>
-                      void setState({
-                        seasonId,
-                        leaderMetric: null,
-                        workloadContext: null,
-                        workloadMetric: null,
-                        workloadComparison: null,
-                      })
-                    }
-                  >
-                    <SelectTrigger>
-                      <SelectValue>{season.name}</SelectValue>
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectGroup>
-                        {options.data?.seasons.map((item) => (
-                          <SelectItem key={item.id} value={item.id}>
-                            {item.name}
-                            {item.isArchived ? " (arhivirana)" : ""}
-                          </SelectItem>
-                        ))}
-                      </SelectGroup>
-                    </SelectContent>
-                  </Select>
-                </Field>
-                <Field>
-                  <FieldLabel className="sr-only">Osvježi pregled</FieldLabel>
-                  <Button
-                    variant="outline"
-                    disabled={overview.isFetching}
-                    onClick={() => void overview.refetch()}
-                  >
-                    <RefreshCw data-icon="inline-start" />
-                    {overview.isFetching ? "Osvježavanje…" : "Osvježi"}
-                  </Button>
-                </Field>
-              </FieldGroup>
-              <div className="text-muted-foreground mt-3 flex flex-wrap gap-2 text-sm">
-                <Badge variant="secondary">
-                  {team.status === "ACTIVE"
-                    ? "Aktivna selekcija"
-                    : "Neaktivna selekcija"}
-                </Badge>
-                {season.isArchived ? (
-                  <Badge variant="secondary">Arhivirana sezona</Badge>
-                ) : null}
-                <span>
-                  {formatDate(season.startDate)} – {formatDate(season.endDate)}
-                </span>
-              </div>
-            </CardContent>
-          </Card>
+                  />
+                  Osvježi
+                </Button>
+              </Field>
+            </FieldGroup>
+            <div className="text-muted-foreground mt-3 flex flex-wrap gap-2 text-sm">
+              <Badge variant="secondary">
+                {team.status === "ACTIVE"
+                  ? "Aktivna selekcija"
+                  : "Neaktivna selekcija"}
+              </Badge>
+              {season.isArchived ? (
+                <Badge variant="secondary">Arhivirana sezona</Badge>
+              ) : null}
+              <span>
+                {formatDate(season.startDate)} – {formatDate(season.endDate)}
+              </span>
+            </div>
+          </div>
           {overview.isLoading ? (
             <DashboardSkeleton />
           ) : overview.isError ? (
@@ -332,11 +344,11 @@ function DashboardContent({
       <p className="text-muted-foreground text-sm">
         Pregled je generisan: {formatUtcDateTime(data.generatedAtUtc)}
       </p>
-      <QualityAlerts data={data} />
-      <section className="grid gap-6 xl:grid-cols-2">
+      <section className="grid items-start gap-6 xl:grid-cols-2">
         <Recent data={data} />
         <Report data={data} />
       </section>
+      <QualityAlerts data={data} />
       <section className="grid gap-6 xl:grid-cols-2">
         <Availability data={data} />
         <Leaders
@@ -409,50 +421,104 @@ function QualityAlerts({ data }: { data: DashboardOverview }) {
   );
 }
 function Recent({ data }: { data: DashboardOverview }) {
+  const [latest, ...previous] = data.recentMatches;
   const chart = data.recentMatches.map((x) => ({
-    name: x.opponentName,
+    name: formatDate(x.kickoffAtUtc),
     za: x.teamScore,
     protiv: x.opponentScore,
   }));
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Posljednje utakmice</CardTitle>
+        <CardTitle className="font-heading text-xl font-medium">
+          Posljednje utakmice
+        </CardTitle>
         <CardDescription>
           Rezultati su prikazani iz perspektive FK Velež.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
-        {data.recentMatches.length ? (
+        {latest ? (
           <>
-            <div className="flex flex-col gap-2">
-              {data.recentMatches.map((match) => (
-                <Link
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-md border p-3"
-                  key={match.id}
-                  to={routePaths.matchDetail(match.id)}
-                  aria-label={`Otvori utakmicu protiv ${match.opponentName}`}
-                >
-                  <span>
-                    {formatDate(match.kickoffAtUtc)} · {match.competitionName} ·{" "}
-                    {match.opponentName}
-                  </span>
-                  <span className="flex items-center gap-2">
-                    <Badge variant="secondary">
-                      {labels[match.result] ?? match.result}
-                    </Badge>
-                    <strong>
-                      {match.teamScore} : {match.opponentScore}
-                    </strong>
-                    {match.reportStatus ? (
-                      <Badge variant="outline">
-                        {labels[match.reportStatus] ?? match.reportStatus}
-                      </Badge>
-                    ) : null}
-                  </span>
-                </Link>
-              ))}
-            </div>
+            <Link
+              to={routePaths.matchDetail(latest.id)}
+              className="app-control app-score-panel group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-lg p-4 transition-colors"
+              aria-label={`Otvori utakmicu protiv ${latest.opponentName}, rezultat ${latest.teamScore} : ${latest.opponentScore}`}
+            >
+              <span className="flex min-w-0 flex-1 flex-col gap-1">
+                <span className="text-muted-foreground text-xs">
+                  {data.context.team.name} · {data.context.season.name}
+                </span>
+                <span className="flex items-center gap-2 text-base font-semibold wrap-anywhere group-hover:underline">
+                  {latest.opponentName}
+                  <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+                </span>
+                <span className="text-muted-foreground text-xs leading-5">
+                  <time dateTime={latest.kickoffAtUtc}>
+                    {formatDate(latest.kickoffAtUtc)}
+                  </time>{" "}
+                  · {latest.competitionName}
+                </span>
+                {latest.reportStatus ? (
+                  <Badge
+                    className="self-start"
+                    variant={
+                      reportStatusVariants[
+                        latest.reportStatus as keyof typeof reportStatusVariants
+                      ] ?? "secondary"
+                    }
+                  >
+                    {reportStatusLabels[
+                      latest.reportStatus as keyof typeof reportStatusLabels
+                    ] ?? latest.reportStatus}
+                  </Badge>
+                ) : null}
+              </span>
+              <MatchScore
+                teamScore={latest.teamScore}
+                opponentScore={latest.opponentScore}
+              />
+            </Link>
+            {previous.length > 0 ? (
+              <ul className="divide-border divide-y">
+                {previous.map((match) => (
+                  <li key={match.id}>
+                    <Link
+                      className="app-control app-focus-inset hover:bg-accent group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-3 py-3"
+                      to={routePaths.matchDetail(match.id)}
+                      aria-label={`Otvori utakmicu protiv ${match.opponentName}`}
+                    >
+                      <span className="flex min-w-0 flex-col gap-1">
+                        <span className="flex items-center gap-2 font-semibold wrap-anywhere group-hover:underline">
+                          {match.opponentName}
+                          <ArrowRight
+                            aria-hidden="true"
+                            className="size-4 shrink-0"
+                          />
+                        </span>
+                        <span className="text-muted-foreground text-xs">
+                          {formatDate(match.kickoffAtUtc)} ·{" "}
+                          {match.competitionName}
+                        </span>
+                        {match.reportStatus ? (
+                          <span className="text-muted-foreground text-xs">
+                            {labels[match.reportStatus] ?? match.reportStatus}
+                          </span>
+                        ) : null}
+                      </span>
+                      <span className="flex flex-col items-end gap-1">
+                        <strong className="font-heading text-xl leading-none tabular-nums">
+                          {match.teamScore} : {match.opponentScore}
+                        </strong>
+                        <Badge variant="secondary">
+                          {labels[match.result] ?? match.result}
+                        </Badge>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
             {chart.length > 1 ? (
               <Chart title="Golovi u posljednjim utakmicama" data={chart} />
             ) : null}
@@ -462,7 +528,7 @@ function Recent({ data }: { data: DashboardOverview }) {
             Nema odigranih utakmica u odabranoj sezoni.
           </p>
         )}
-        <div className="grid grid-cols-3 gap-3 text-center">
+        <div className="bg-muted grid grid-cols-3 gap-1 rounded-lg text-center sm:gap-2">
           <Stat label="Pobjede" value={data.teamForm.wins} />
           <Stat label="Neriješeno" value={data.teamForm.draws} />
           <Stat label="Porazi" value={data.teamForm.losses} />
@@ -495,7 +561,7 @@ function Report({ data }: { data: DashboardOverview }) {
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
         {report.visibilityMode === "FULL_WORKFLOW" ? (
-          <>
+          <div className="bg-muted grid grid-cols-2 gap-2 rounded-lg">
             {report.playedMatchCount !== undefined ? (
               <Stat label="Odigrane utakmice" value={report.playedMatchCount} />
             ) : null}
@@ -505,7 +571,7 @@ function Report({ data }: { data: DashboardOverview }) {
                 value={report.missingReportCount}
               />
             ) : null}
-          </>
+          </div>
         ) : null}
         {report.statusCounts.map((item) => (
           <div className="flex justify-between" key={item.status}>
@@ -513,14 +579,16 @@ function Report({ data }: { data: DashboardOverview }) {
             <strong>{item.count}</strong>
           </div>
         ))}
-        <Button
-          variant="outline"
-          className="self-start"
-          nativeButton={false}
-          render={<Link to={routePaths.matchReports} />}
+        <Link
+          to={routePaths.matchReports}
+          className={buttonVariants({
+            variant: "secondary",
+            className: "self-start",
+          })}
         >
           Otvori izvještaje utakmica
-        </Button>
+          <ArrowRight aria-hidden="true" />
+        </Link>
       </CardContent>
     </Card>
   );
@@ -558,6 +626,7 @@ function Leaders({
   value: string | null;
   onChange: (v: string) => void;
 }) {
+  const metricId = useId();
   const reason: Record<string, string> = {
     NO_FINAL_REPORTS:
       "Nema verifikovanih ili arhiviranih izvještaja za odabrani kontekst.",
@@ -577,12 +646,12 @@ function Leaders({
         {groups.length ? (
           <>
             <Field>
-              <FieldLabel>Metrika</FieldLabel>
+              <FieldLabel htmlFor={metricId}>Metrika</FieldLabel>
               <Select
                 value={group?.metricCode ?? value ?? ""}
                 onValueChange={(v) => onChange(v ?? "")}
               >
-                <SelectTrigger>
+                <SelectTrigger id={metricId}>
                   <SelectValue>
                     {labels[group?.metricCode ?? ""] ?? group?.metricCode}
                   </SelectValue>
@@ -780,7 +849,7 @@ function Workloads({
           </p>
         )}
         <Button
-          variant="outline"
+          variant="secondary"
           className="self-start"
           nativeButton={false}
           render={<Link to={routePaths.trainingGps} />}
@@ -804,11 +873,12 @@ function Selector({
   formatter?: (x: string) => string;
   onChange: (x: string) => void;
 }) {
+  const id = useId();
   return (
     <Field>
-      <FieldLabel>{label}</FieldLabel>
+      <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <Select value={value} onValueChange={(x) => onChange(x ?? "")}>
-        <SelectTrigger>
+        <SelectTrigger id={id}>
           <SelectValue>{formatter(value)}</SelectValue>
         </SelectTrigger>
         <SelectContent>
@@ -825,7 +895,7 @@ function Selector({
   );
 }
 const goalsChartConfig = {
-  za: { label: "FK Velež", color: "var(--chart-1)" },
+  za: { label: "FK Velež", color: "var(--primary)" },
   protiv: { label: "Protivnik", color: "var(--chart-2)" },
 } satisfies ChartConfig;
 const leadersChartConfig = {
@@ -847,37 +917,82 @@ function Chart({
       aria-describedby={`${chartId}-description`}
       aria-labelledby={`${chartId}-title`}
     >
-      <figcaption id={`${chartId}-title`} className="sr-only">
+      <figcaption
+        id={`${chartId}-title`}
+        className={horizontal ? "sr-only" : "mb-2 text-sm font-semibold"}
+      >
         {title}
       </figcaption>
       <p id={`${chartId}-description`} className="sr-only">
         {title}. Tablica ili lista iznad sadrži isti podatak.
       </p>
       <ChartContainer
-        className="h-64 w-full"
+        className={
+          horizontal
+            ? "h-64 w-full"
+            : "bg-muted h-48 w-full rounded-lg p-2 sm:h-56"
+        }
         config={horizontal ? leadersChartConfig : goalsChartConfig}
       >
-        <BarChart data={data} layout={horizontal ? "vertical" : "horizontal"}>
+        <BarChart
+          data={data}
+          layout={horizontal ? "vertical" : "horizontal"}
+          barGap={5}
+          margin={{ top: 8, right: 8 }}
+        >
+          {horizontal ? null : (
+            <defs>
+              <pattern
+                id={`${chartId}-opponent`}
+                width="9"
+                height="9"
+                patternUnits="userSpaceOnUse"
+              >
+                <rect width="9" height="9" fill="var(--color-protiv)" />
+                <path d="M0 9 9 0" stroke="var(--background)" strokeWidth="1" />
+              </pattern>
+            </defs>
+          )}
+          {!horizontal && (
+            <CartesianGrid vertical={false} stroke="var(--border)" />
+          )}
           <XAxis
             type={horizontal ? "number" : "category"}
             dataKey={horizontal ? undefined : "name"}
+            tick={{ fill: "var(--foreground)" }}
+            tickMargin={8}
+            tickLine={false}
           />
           <YAxis
             type={horizontal ? "category" : "number"}
             dataKey={horizontal ? "name" : undefined}
-            width={horizontal ? 110 : undefined}
+            tick={{ fill: "var(--foreground)" }}
+            allowDecimals={horizontal}
+            width={horizontal ? 110 : 28}
+            tickLine={false}
+            axisLine={false}
           />
           <ChartTooltip content={<ChartTooltipContent />} />
+          {horizontal ? null : (
+            <ChartLegend
+              content={<ChartLegendContent />}
+              itemSorter={(item) => (item.dataKey === "za" ? 0 : 1)}
+            />
+          )}
           <Bar
             dataKey={horizontal ? "vrijednost" : "za"}
             fill={horizontal ? "var(--color-vrijednost)" : "var(--color-za)"}
             isAnimationActive={false}
+            maxBarSize={38}
+            radius={horizontal ? [0, 3, 3, 0] : [3, 3, 0, 0]}
           />
           {!horizontal ? (
             <Bar
               dataKey="protiv"
-              fill="var(--color-protiv)"
+              fill={`url(#${chartId}-opponent)`}
               isAnimationActive={false}
+              maxBarSize={38}
+              radius={[3, 3, 0, 0]}
             />
           ) : null}
         </BarChart>
@@ -887,9 +1002,9 @@ function Chart({
 }
 function Stat({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="rounded-md border p-3">
-      <p className="text-muted-foreground text-sm">{label}</p>
-      <p className="text-xl font-semibold">{value}</p>
+    <div className="min-w-0 px-2 py-3 sm:px-3">
+      <p className="text-muted-foreground text-sm wrap-anywhere">{label}</p>
+      <p className="text-xl font-semibold tabular-nums">{value}</p>
     </div>
   );
 }
@@ -910,20 +1025,67 @@ function Retry({ title, retry }: { title: string; retry: () => unknown }) {
     <Alert variant="destructive">
       <AlertTitle>{title}</AlertTitle>
       <AlertDescription>
-        <Button variant="outline" onClick={() => void retry()}>
+        <Button variant="secondary" onClick={() => void retry()}>
           Pokušaj ponovo
         </Button>
       </AlertDescription>
     </Alert>
   );
 }
-function DashboardSkeleton() {
+function DashboardSkeleton({
+  includeFilters = false,
+}: {
+  includeFilters?: boolean;
+}) {
   return (
-    <div className="grid gap-6 xl:grid-cols-2">
-      <Skeleton className="h-96 w-full" />
-      <Skeleton className="h-96 w-full" />
-      <Skeleton className="h-96 w-full" />
-      <Skeleton className="h-96 w-full" />
+    <div className="flex flex-col gap-6" role="status">
+      <span className="sr-only">Učitavanje pregleda…</span>
+      {includeFilters ? (
+        <div className="grid gap-3 md:grid-cols-[1fr_1fr_7rem]">
+          {[0, 1].map((field) => (
+            <div key={field} className="flex flex-col gap-2">
+              <Skeleton className="h-4 w-20" />
+              <Skeleton className="app-control w-full" />
+            </div>
+          ))}
+          <Skeleton className="app-control w-28 self-end" />
+          <Skeleton className="h-5 w-48" />
+        </div>
+      ) : null}
+      <Skeleton className="h-5 w-52 max-w-full" />
+      <div className="grid items-start gap-6 xl:grid-cols-2" aria-hidden="true">
+        <Card>
+          <CardHeader>
+            <Skeleton className="h-6 w-44" />
+            <Skeleton className="h-4 w-56 max-w-full" />
+          </CardHeader>
+          <CardContent className="flex flex-col gap-4">
+            <div className="bg-muted flex items-center justify-between gap-4 rounded-lg p-4">
+              <div className="flex min-w-0 flex-1 flex-col gap-2">
+                <Skeleton className="h-3 w-2/3" />
+                <Skeleton className="h-5 w-4/5" />
+                <Skeleton className="h-3 w-3/5" />
+                <Skeleton className="h-5 w-24 max-w-full" />
+              </div>
+              <Skeleton className="h-10 w-16" />
+            </div>
+            <Skeleton className="h-11 w-full" />
+            <Skeleton className="h-11 w-full" />
+            <Skeleton className="h-48 w-full sm:h-56" />
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <Skeleton className="h-6 w-44" />
+            <Skeleton className="h-4 w-56 max-w-full" />
+          </CardHeader>
+          <CardContent className="flex flex-col gap-3">
+            <Skeleton className="h-16 w-full" />
+            <Skeleton className="h-5 w-2/3" />
+            <Skeleton className="h-5 w-1/2" />
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }

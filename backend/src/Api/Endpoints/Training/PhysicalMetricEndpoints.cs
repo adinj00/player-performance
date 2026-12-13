@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Http.HttpResults;
 using PlayerPerformance.Domain.Physical;
 namespace PlayerPerformance.Api.Endpoints.Training;
+
 internal static class PhysicalMetricEndpoints
 {
     public static IEndpointRouteBuilder MapPhysicalMetricEndpoints(this IEndpointRouteBuilder endpoints)

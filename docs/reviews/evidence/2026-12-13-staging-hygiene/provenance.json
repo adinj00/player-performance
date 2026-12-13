@@ -1,0 +1,598 @@
+{
+  "format": 1,
+  "scope": "Repository publication copies. Original captured bytes remain in the restricted local archive. Historical before-hash ledgers still describe the original capture.",
+  "sanitized": [
+    {
+      "path": "docs/reviews/2026-11-29-application-foundation-error-verification.md",
+      "original_sha256": "76d79fbe3ccc0af380a9fbc76dec98fd4ee56843744ac28684f268799df0ffb3",
+      "original_bytes": 21360,
+      "published_sha256": "8c41e81d568f80ed671f39c9cbbad3d43038a51587aa132cffd8eac79e9d3226",
+      "published_bytes": 21316,
+      "changes": [
+        "disposable directory aliases"
+      ]
+    },
+    {
+      "path": "docs/reviews/2026-11-29-application-foundation-postgresql-verification.md",
+      "original_sha256": "bd2f27e81f55a2b44f71353215dcd6d41ac7c3aa910f18c76f9e1d4da4f79f08",
+      "original_bytes": 21921,
+      "published_sha256": "8c2087c44573b34265f24bb7d15ce781bdad0b97309c91f203b9d9cf0ed41c19",
+      "published_bytes": 21365,
+      "changes": [
+        "local profile and directory roots",
+        "host runtime identifiers"
+      ]
+    },
+    {
+      "path": "docs/reviews/2026-12-08-application-foundation-verification.md",
+      "original_sha256": "57b3775ccc04a558a38e83bbb832a0e631d0dddd8172364a3337f1edfc7ab470",
+      "original_bytes": 120429,
+      "published_sha256": "bdf951c6d1f1ab0d88cbcc1ec65d5c6660a1de0e96010f617116d65a99ce7051",
+      "published_bytes": 119242,
+      "changes": [
+        "local profile and directory roots",
+        "disposable directory aliases",
+        "host runtime identifiers",
+        "publication provenance link"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-11-29-application-foundation-configuration-verification/ac1-ac6-campaign.json",
+      "original_sha256": "48b2a1381782d5fd56f89241f0a2de3a4f96dfbb540e43bbad9dca1dbcefecc5",
+      "original_bytes": 11260,
+      "published_sha256": "a65e83719f13cc2fe65ac448df44c3676f08b75d390a6891ed128e311b80ba38",
+      "published_bytes": 10492,
+      "changes": [
+        "local profile and directory roots",
+        "disposable directory aliases",
+        "host runtime identifiers"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-11-29-application-foundation-configuration-verification/campaign.py.txt",
+      "original_sha256": "f39b0be6051b8ea199ea6e9b6b0edde1558d690fab98bc87cb87ca555f89cfd1",
+      "original_bytes": 17238,
+      "published_sha256": "ece1193a95517986ebae5a3189162e98184dad4c05853f7f8ab480c3330d1f2c",
+      "published_bytes": 17194,
+      "changes": [
+        "local profile and directory roots"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-11-29-application-foundation-configuration-verification/command-000.log",
+      "original_sha256": "ee5a0dbd3fd8c45fc63e60d62bbaa2094d3530925ae3586c864a56f71f81b75e",
+      "original_bytes": 1118,
+      "published_sha256": "268a008610ddc128d9a8fc01eb1384c1d8530b971b58915e062b2c35d64ab8e3",
+      "published_bytes": 782,
+      "changes": [
+        "local profile and directory roots",
+        "disposable directory aliases"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-11-29-application-foundation-configuration-verification/command-001.log",
+      "original_sha256": "2fa16bd0d8059325abf5b1b127270362db9cd931e9efb0440cfb89659e18f08c",
+      "original_bytes": 1295,
+      "published_sha256": "a1730dcbb5595414ff84edad4b64ed5e2394cdca092802d46867d07b72827163",
+      "published_bytes": 959,
+      "changes": [
+        "local profile and directory roots",
+        "disposable directory aliases"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-11-29-application-foundation-configuration-verification/command-002.log",
+      "original_sha256": "e19a4ccd34f43e0cd0f11d5d00b38a2eb68e04717b3babd690282212eebd7e80",
+      "original_bytes": 1302,
+      "published_sha256": "40aa183596940d5184257a86ed8143cc4e71a4e7ba30fef414eac79f5fa8dfe8",
+      "published_bytes": 966,
+      "changes": [
+        "local profile and directory roots",
+        "disposable directory aliases"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-11-29-application-foundation-configuration-verification/command-004.log",
+      "original_sha256": "3b8a50f143003bfd51608c9e178cbbf8ad89117415ff3fd6d14aa308bf2b76c5",
+      "original_bytes": 537,
+      "published_sha256": "8013f4ebb4a183dec74287262afc59a53c97f06a530724e7dd2091ecdc6a7e50",
+      "published_bytes": 351,
+      "changes": [
+        "local profile and directory roots",
+        "host runtime identifiers"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-11-29-application-foundation-configuration-verification/command-005.log",
+      "original_sha256": "7c37540540dd55edf7ecc84eb31c636cfaa16f547ee664c099ebf8c390899844",
+      "original_bytes": 84359,
+      "published_sha256": "6403a488e9d54e47ebe28bb498d6f4edfd63611ee95baa131ccb23a1d6e30cc5",
+      "published_bytes": 84315,
+      "changes": [
+        "local profile and directory roots"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-11-29-application-foundation-configuration-verification/continue-interactive.py.txt",
+      "original_sha256": "4c5a0561159fd62f245438e9eee0c8f169aa9b642b575bcf762efb848d5b58a9",
+      "original_bytes": 13296,
+      "published_sha256": "7d00fe031a905ddbbb74dc430043e581a6d849c72a90ba79f4e5c27834bdfa24",
+      "published_bytes": 13172,
+      "changes": [
+        "local profile and directory roots",
+        "disposable directory aliases"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-11-29-application-foundation-configuration-verification/interactive-api-redacted.log",
+      "original_sha256": "2a19e8cc7449a397ed104b01c4229bbdcb6fb9b9687dda05956c1aad908bf0dc",
+      "original_bytes": 15993,
+      "published_sha256": "2a9ff9a43b7a052cede8c002100404309bf6084f68803a3587b484d3f2533d8b",
+      "published_bytes": 15840,
+      "changes": [
+        "local profile and directory roots",
+        "host runtime identifiers"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-11-29-application-foundation-configuration-verification/interactive.py.txt",
+      "original_sha256": "8513ca3fd84331a4313155bf9029bf22c98fb9034e2145ee9d70a881af3b0e31",
+      "original_bytes": 10812,
+      "published_sha256": "d79a406cca804f2dc7e58dbbda71923c4673b5b74f9fae665d4567f2f7c10076",
+      "published_bytes": 10768,
+      "changes": [
+        "local profile and directory roots"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-11-29-application-foundation-configuration-verification/interrupted-start.log",
+      "original_sha256": "e64b8fc03b362c4f310e238860556b9fb4aaf688521a17607e3bcb1a300db596",
+      "original_bytes": 126,
+      "published_sha256": "3ef11be7750d60297ba5dfbc9a833535e9fb68f6328178e6ab6efb08c7af5971",
+      "published_bytes": 70,
+      "changes": [
+        "local profile and directory roots",
+        "disposable directory aliases"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-11-29-application-foundation-configuration-verification/retained-runtime-evidence.json",
+      "original_sha256": "2d11b380db7edde4466f5edaf6821458de38c37a90f9ebf48da60118b010daa2",
+      "original_bytes": 27418,
+      "published_sha256": "8c3d60727e3ebd4eab8fde837953fa39e4c7604f107e8932105339c00fc97adc",
+      "published_bytes": 26930,
+      "changes": [
+        "disposable directory aliases",
+        "host runtime identifiers"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-11-29-application-foundation-configuration-verification/success-only.py.txt",
+      "original_sha256": "513dd36e8785d66926674ec28a92d7e47a4336da3c2971262d6cf760c3988ced",
+      "original_bytes": 12139,
+      "published_sha256": "2d5734b64bb2711f0c6972f6f4f5b15a371e30e766e7afcd86a9506a752e491a",
+      "published_bytes": 12015,
+      "changes": [
+        "local profile and directory roots",
+        "disposable directory aliases"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-11-29-application-foundation-postgresql/fresh-commands.json",
+      "original_sha256": "4ae3bea37a5d93275f2cb124b62c801ebe34cf0dccb559d81739a17579d291a0",
+      "original_bytes": 96920,
+      "published_sha256": "d1925dcd712dfef4a51dce9cccb1031ca22ce6f0ae49d68fd02dc8ee60a9d4b1",
+      "published_bytes": 95056,
+      "changes": [
+        "local profile and directory roots",
+        "host runtime identifiers"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-11-29-application-foundation-postgresql/fresh-execution.json",
+      "original_sha256": "a21420338f7ff8b1e0dcd1cb7af872645133c60915a182802985e95747ee82a3",
+      "original_bytes": 102290,
+      "published_sha256": "bc00dde6497dff71e2678aeb5efcd70d86dbda1627129c9dc58bc93617566476",
+      "published_bytes": 101215,
+      "changes": [
+        "local profile and directory roots",
+        "host runtime identifiers"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-11-29-application-foundation-postgresql/reset-preflight.json",
+      "original_sha256": "7ff4ee79faeef540ef6a4e54cc1c34e8f4efc89cdc955b8e876ee5360cf03616",
+      "original_bytes": 7094,
+      "published_sha256": "4accf2021717b9f949eea8d5f488db127a2eebce69bb29591d6a6f4b72ac6d09",
+      "published_bytes": 6569,
+      "changes": [
+        "local profile and directory roots",
+        "host runtime identifiers"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-11-29-application-foundation-postgresql/resource-preservation.json",
+      "original_sha256": "e10e4f9aeda3bbc349e7281e188b6d4362adb432864d18924052d4b179e5dc26",
+      "original_bytes": 6799,
+      "published_sha256": "d7f7de7875d5d153ffb4164133638d55da2065ba7d3b29e4c8f8fbcd8fc6bc3d",
+      "published_bytes": 6350,
+      "changes": [
+        "local profile and directory roots",
+        "host runtime identifiers"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-11-29-application-foundation-postgresql/retained-independent-evidence.json",
+      "original_sha256": "b4ff9a16b22ec5765e3660242f0aa7a2a5f81b939931d2d25ddcaa4b0baa0e31",
+      "original_bytes": 44432,
+      "published_sha256": "d094371cddf3a9331f185fade31c73ee241f911043fe820b2045b9730af5a3e2",
+      "published_bytes": 42436,
+      "changes": [
+        "local profile and directory roots",
+        "disposable directory aliases",
+        "host runtime identifiers"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-11-29-application-foundation-postgresql/retained-quality-evidence.json",
+      "original_sha256": "04bb0c130bcdc2e792a220786b9ce6dfe1d88c83fb1f86ddf48fb1dadaeb6248",
+      "original_bytes": 3778,
+      "published_sha256": "85a6621527119724cea7951627c720a8d1e51464ae84c2798c488f5d90347923",
+      "published_bytes": 3190,
+      "changes": [
+        "local profile and directory roots"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-08-application-foundation-ga-resume/artifact-index.json",
+      "original_sha256": "07c7cc1589bb8af5a4acd38e10511ba63c5b7c5cc15ce43971f5e79558871f17",
+      "original_bytes": 3930,
+      "published_sha256": "da22dfb7d76d3698b35f63ef288cb88876f008f94827b728b71a985dfa297123",
+      "published_bytes": 3916,
+      "changes": [
+        "local profile and directory roots"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-08-application-foundation-ga-resume/final-fixtures.json",
+      "original_sha256": "8e3bedc204c918c35dbb8749fd31b063658d307bb1aca42b7638c6f13c458cb5",
+      "original_bytes": 1457,
+      "published_sha256": "21a41568060afd23c9215aab77822d04f4da98d36066424164d8341f95ec7c4e",
+      "published_bytes": 969,
+      "changes": [
+        "disposable directory aliases",
+        "host runtime identifiers"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-08-application-foundation-ga-resume/production-test.log",
+      "original_sha256": "7784ef46e83b0171799bcb95101136ec945eabe41ceed92a14e7bcd506ae05fe",
+      "original_bytes": 379,
+      "published_sha256": "5ba73a1a80e87e06bbf63e81ae5507e7a6391f15653751ec09bf519f6fd87ad4",
+      "published_bytes": 335,
+      "changes": [
+        "local profile and directory roots"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-08-application-foundation-ga-resume/scan-summary.json",
+      "original_sha256": "5c6ee256feef488fbc1f88d141578982135a56d0b3cd076223600fcd812ee8aa",
+      "original_bytes": 8024,
+      "published_sha256": "267db5282f19455f03459acd56219e8d52b74dc5430788f284deb46994eb81cc",
+      "published_bytes": 7982,
+      "changes": [
+        "local profile and directory roots",
+        "disposable directory aliases"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-08-application-foundation-ga-resume/staff-runtime.json",
+      "original_sha256": "4a3449882acfeadda08d2419f75b38a40c9ac6112f5c8330e04f7198226e120f",
+      "original_bytes": 97608,
+      "published_sha256": "68b5c16ed49ac81bff164617c82f608f64153756c42c1c20638c65fa37260114",
+      "published_bytes": 97510,
+      "changes": [
+        "local profile and directory roots"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/artifact-index.json",
+      "original_sha256": "e5f52faec23b9959eb28c12773816ed8e98b50f2394eb4e56ccc20ec8f47126c",
+      "original_bytes": 6043,
+      "published_sha256": "6082237954f53a6cdbbcbeefa6e3df394b835079eedc85db7232a03ce024bde6",
+      "published_bytes": 6043,
+      "changes": [
+        "published evidence index checksums"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/final-state.json",
+      "original_sha256": "9c5b1da42f953c523ba52976d5cea6176dc072533d9032631120ce9a617fb522",
+      "original_bytes": 1865,
+      "published_sha256": "f564349ddbb0315037237891d2f74936fcece80ee819507285a3e8ac680d0520",
+      "published_bytes": 1458,
+      "changes": [
+        "local profile and directory roots",
+        "disposable directory aliases",
+        "host runtime identifiers"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/finalize.py",
+      "original_sha256": "7fdacfd859f200d4c5fb06bbd2c0269e48e6dcc1ab5e3da1e471162fc7825a6b",
+      "original_bytes": 3668,
+      "published_sha256": "875706e64551b2d23b166f75a6c8f60785a297101af523d38e1c0d0c348daa18",
+      "published_bytes": 3579,
+      "changes": [
+        "local profile and directory roots",
+        "disposable directory aliases",
+        "host runtime identifiers"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-13-application-foundation-continuation/artifact-index.json",
+      "original_sha256": "2a98a60f2e124fd3fd74f139d91fc37107091d3f3cbc1dadd38fa06f08b81297",
+      "original_bytes": 19681,
+      "published_sha256": "15583d9301cb3725153670a0ee3aba9c6e64e6c90c87193c943a11b071502da1",
+      "published_bytes": 19599,
+      "changes": [
+        "local profile and directory roots",
+        "published evidence index checksums"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-13-application-foundation-continuation/browser-helpers.cjs",
+      "original_sha256": "77fd36dbe454a90d49435b0dd7df4ccd63673aef8fc8afd16c5f63aa77696350",
+      "original_bytes": 2218,
+      "published_sha256": "fd8156edb4eab1880d979b1cbf5cd6d158cb04eec258112cc4e0594e252efddc",
+      "published_bytes": 2173,
+      "changes": [
+        "local profile and directory roots",
+        "disposable directory aliases"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-13-application-foundation-continuation/checkpoint.md",
+      "original_sha256": "b9560c1ae218b3ae1c7a22d0b6e8eda2d74bbcc54db91b635dcf59954463b8d7",
+      "original_bytes": 3126,
+      "published_sha256": "069c71cd0c88f5fa0373e6974b9b73ac3c75e355915b9930a1cc9f608a4fd0d0",
+      "published_bytes": 3117,
+      "changes": [
+        "host runtime identifiers"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-13-application-foundation-continuation/cleanup-final.json",
+      "original_sha256": "76078d4c3f9023b8f3a056921685cb947f4bd89b0672883e40d21fb6b92e66d0",
+      "original_bytes": 1622,
+      "published_sha256": "f00b39cb993407cd9b52b312ad86457b159325c629e139780bd108d08e671d07",
+      "published_bytes": 1327,
+      "changes": [
+        "local profile and directory roots",
+        "disposable directory aliases"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-13-application-foundation-continuation/docker-ownership.json",
+      "original_sha256": "48aa85b917d6dd83b7eacf755171d3394436c66985ad6b762df408308d1a8ae0",
+      "original_bytes": 3749,
+      "published_sha256": "68ca1d5a78c8a5409123be289376b2f065b9ec5cd457fb36336dd53683eed1bd",
+      "published_bytes": 2138,
+      "changes": [
+        "local profile and directory roots",
+        "disposable directory aliases",
+        "host runtime identifiers"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-13-application-foundation-continuation/final-fixture.json",
+      "original_sha256": "193c1c4ade1c8c9e5f52cf905847248e5910059adea5e352b41e70e66c4f43ce",
+      "original_bytes": 1046,
+      "published_sha256": "55b94e53ee7a85b44c33fb6a25547b019b1015142fe120c10daafe880d26f995",
+      "published_bytes": 638,
+      "changes": [
+        "disposable directory aliases",
+        "host runtime identifiers"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-13-application-foundation-continuation/final-fixture.py",
+      "original_sha256": "f1f61cd4c5bfd2e798d8d80c42831e82b104fc6ef0c5ed3d01740a3d2eaac21b",
+      "original_bytes": 931,
+      "published_sha256": "8bcded8d0171617835978e404271c05fbced862b9d94a5cb14c96d41da50895e",
+      "published_bytes": 851,
+      "changes": [
+        "local profile and directory roots",
+        "disposable directory aliases"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-13-application-foundation-continuation/finalize.py",
+      "original_sha256": "9d73fab0b6fa34d49a3f6ce40c3258f3cf4e56509ddfa96a20c6569ccfaf74e4",
+      "original_bytes": 2962,
+      "published_sha256": "035dc73f90ba77b77d341d7c24e3a23ef638837ebff82643e4460aa604843432",
+      "published_bytes": 2830,
+      "changes": [
+        "disposable directory aliases"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-13-application-foundation-continuation/forms-runtime.json",
+      "original_sha256": "2df1dd3804e9f5aa68290c83b013d16758b08035ca527823d8978e3ee899ca5f",
+      "original_bytes": 18225,
+      "published_sha256": "2e9434cd255a7ba85061e86fea139e00db8047b587b2d11fa2e1ed75025edcd3",
+      "published_bytes": 17637,
+      "changes": [
+        "local profile and directory roots"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-13-application-foundation-continuation/forms.cjs",
+      "original_sha256": "9120f0cb156cce604ae0e90fff921de01ce34fac31b60fd1588b86bc8189806b",
+      "original_bytes": 8324,
+      "published_sha256": "9b718601b24ad3d806759da9c68313b64ce252a1b753f07ed3dd9f1a3a89d564",
+      "published_bytes": 8279,
+      "changes": [
+        "local profile and directory roots",
+        "disposable directory aliases"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-13-application-foundation-continuation/hybrid-probe.cjs",
+      "original_sha256": "2fedd12b1ef9ee712475148225e2118d6f2d0ead29f576c1bbfb0b1ce2960366",
+      "original_bytes": 989,
+      "published_sha256": "6f9f97e9d051e5e8f95016dec55350def7e9ba3dfb05f4ec891f463a46573df6",
+      "published_bytes": 984,
+      "changes": [
+        "local profile and directory roots"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-13-application-foundation-continuation/native-continuation.json",
+      "original_sha256": "215a0085a568d5c0644cba46a123b1bd9fa79154f41caa76ccbd979f3f16a598",
+      "original_bytes": 148918,
+      "published_sha256": "7d1dfdb54911011600310d5dcc022be3cc30f7c0df27fdbdab9af6fbca77c51c",
+      "published_bytes": 148771,
+      "changes": [
+        "local profile and directory roots"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-13-application-foundation-continuation/native-host.cjs",
+      "original_sha256": "02e155db575bff0baf10a2db52473573c84e99d8a9787ce5aae20a247c11d21d",
+      "original_bytes": 735,
+      "published_sha256": "a9cc585811888507ea8c69a718893df4edb71d15f341188c550ee20cc627710f",
+      "published_bytes": 730,
+      "changes": [
+        "local profile and directory roots"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-13-application-foundation-continuation/ownership.py",
+      "original_sha256": "ba8611630c235c65316efe816bb069d21dd467933e6fab72bc4af0cf3cbf372f",
+      "original_bytes": 1672,
+      "published_sha256": "719a11887b4b5687407b6b1277f27a5beaa651585dbfa7de4141d644b04341b8",
+      "published_bytes": 1628,
+      "changes": [
+        "local profile and directory roots"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-13-application-foundation-continuation/remaining-runtime.json",
+      "original_sha256": "290571b58c95f3b4e9341802ec1d400898535773543505772b445e33e8a587a3",
+      "original_bytes": 16639,
+      "published_sha256": "d073edcdb4c77e6fcf195b4f82ef14ae56b2991de4892f3765fa0202fa182a61",
+      "published_bytes": 16345,
+      "changes": [
+        "local profile and directory roots"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-13-application-foundation-continuation/states-continuation.json",
+      "original_sha256": "7dbc597c48e24b85ca27c4215ac31bf18c4b774cb8e28e43e79316687b07cf50",
+      "original_bytes": 26183,
+      "published_sha256": "de0957baa182086670f0bcd286a768fdd89fb910b080b381759f530565b933fe",
+      "published_bytes": 25889,
+      "changes": [
+        "local profile and directory roots"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-13-f5-verification/artifact-index.json",
+      "original_sha256": "52eaf10be039fb314f0e44f381a41208ebdce41865937488218582857827cdca",
+      "original_bytes": 7540,
+      "published_sha256": "c34067d13fc7923a4993142f01ac8c0d96afba3743bc6f5bf1bbfe424c2cb95b",
+      "published_bytes": 7539,
+      "changes": [
+        "published evidence index checksums"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-13-f5-verification/fixture-running.json",
+      "original_sha256": "8977ae92b7069d1f99df4032c343957b5a6906a8176b77139dea64e726003b75",
+      "original_bytes": 1066,
+      "published_sha256": "d3f101b8f1b03cf96bfd987761a0804fffb163d8c4accd555f5a1a81382132a8",
+      "published_bytes": 658,
+      "changes": [
+        "disposable directory aliases",
+        "host runtime identifiers"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-13-f5-verification/fixture-stopped.json",
+      "original_sha256": "88fb427ca10fffa5e2dd08d28dc64da0a3a86f1d4c23dbe07ee41f951c583bba",
+      "original_bytes": 913,
+      "published_sha256": "90aaa44155a5a117ac0652ae92745afc2f7f9e43b64fdc7694709ad5afd59ea5",
+      "published_bytes": 505,
+      "changes": [
+        "disposable directory aliases",
+        "host runtime identifiers"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-13-f5-verification/fixture.py",
+      "original_sha256": "543280d1fa8629d41cb7bd1509ba676d2b9d633ecad574a0b96822d027556d04",
+      "original_bytes": 1105,
+      "published_sha256": "81857496a26481fb7968104f2e9c38f453aff2c0397301691f8187b191cabf6f",
+      "published_bytes": 1016,
+      "changes": [
+        "local profile and directory roots",
+        "disposable directory aliases",
+        "host runtime identifiers"
+      ]
+    },
+    {
+      "path": "docs/reviews/evidence/2026-12-13-f5-verification/gate-test.log",
+      "original_sha256": "a2585f229079d4fcc4a3de98993466d7601071e7d146fab3cce354aee624daef",
+      "original_bytes": 352,
+      "published_sha256": "470888a558d80b8932c3f547112e6a82f54caa2e34c924cc3e28d2a71bc85701",
+      "published_bytes": 308,
+      "changes": [
+        "local profile and directory roots"
+      ]
+    },
+    {
+      "path": "docs/specs/0002-postgresql-docker-development/rationale.md",
+      "original_sha256": "d2ce2c87076aa6a78d6a91af175b3b3df741cb1eabfb4e11f6e89f179da7e142",
+      "original_bytes": 11307,
+      "published_sha256": "d6d8602694a2d87e7dcca6a4adb85a70a22c3c08547107ff66cb50121ff69250",
+      "published_bytes": 11272,
+      "changes": [
+        "local profile and directory roots",
+        "disposable directory aliases"
+      ]
+    }
+  ],
+  "identical_aliases": [
+    {
+      "historical_path": "docs/reviews/evidence/2026-11-29-application-foundation-configuration-verification/retained-browser-dev.png",
+      "published_path": "docs/reviews/evidence/2026-11-29-application-foundation-postgresql/prior-chromium.png",
+      "sha256": "8769ad169b81fe589bd334efb0d35e6e112694a378eead5f1cb794b1a364326b",
+      "bytes": 33589
+    },
+    {
+      "historical_path": "docs/reviews/evidence/2026-11-29-application-foundation-configuration-verification/retained-browser-production.png",
+      "published_path": "docs/reviews/evidence/2026-11-29-application-foundation-postgresql/prior-chromium.png",
+      "sha256": "8769ad169b81fe589bd334efb0d35e6e112694a378eead5f1cb794b1a364326b",
+      "bytes": 33589
+    },
+    {
+      "historical_path": "docs/reviews/evidence/2026-12-07-visual-polish/activated-loading-match-dark-390.png",
+      "published_path": "docs/reviews/evidence/2026-12-07-visual-polish/activated-loading-dashboard-dark-390.png",
+      "sha256": "619683b7f89b8d56a2a8cf73d31b616617944ebcc3069536e0fc3bff41d39bb8",
+      "bytes": 3936
+    },
+    {
+      "historical_path": "docs/reviews/evidence/2026-12-07-visual-polish/activated-loading-profile-dark-390.png",
+      "published_path": "docs/reviews/evidence/2026-12-07-visual-polish/activated-loading-dashboard-dark-390.png",
+      "sha256": "619683b7f89b8d56a2a8cf73d31b616617944ebcc3069536e0fc3bff41d39bb8",
+      "bytes": 3936
+    },
+    {
+      "historical_path": "docs/reviews/evidence/2026-12-07-visual-polish/activated-loading-reports-dark-390.png",
+      "published_path": "docs/reviews/evidence/2026-12-07-visual-polish/activated-loading-dashboard-dark-390.png",
+      "sha256": "619683b7f89b8d56a2a8cf73d31b616617944ebcc3069536e0fc3bff41d39bb8",
+      "bytes": 3936
+    }
+  ]
+}

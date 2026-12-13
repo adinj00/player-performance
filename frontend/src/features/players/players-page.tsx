@@ -1,3 +1,8 @@
+import { ArrowRight } from "lucide-react";
+import { ListPagination } from "@/components/common/list-pagination";
+import { FormErrorSummary } from "@/components/common/form-error-summary";
+import { FormFieldMessage } from "@/components/common/form-field-message";
+import { RequiredFieldsNote } from "@/components/common/required-fields-note";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   useMutation,
@@ -17,6 +22,7 @@ import { ErrorState } from "@/components/common/error-state";
 import { FilterSelect } from "@/components/common/filter-select";
 import { LoadingState } from "@/components/common/loading-state";
 import { PageHeader } from "@/components/common/page-header";
+import { PageBreadcrumb } from "@/components/common/page-breadcrumb";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -226,7 +232,7 @@ export function PlayersPage() {
         />
       </section>
       {data.isLoading ? (
-        <LoadingState />
+        <LoadingState layout="table" />
       ) : data.isError ? (
         <ErrorState
           description="Igrače nije moguće učitati."
@@ -267,87 +273,60 @@ export function PlayersPage() {
         />
       ) : (
         <>
-          <div className="border-border overflow-x-auto rounded-xl border">
-            <Table>
-              <TableHeader className="bg-muted">
-                <TableRow>
-                  <TableHead>Igrač</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Trenutne selekcije</TableHead>
-                  <TableHead>Datum rođenja</TableHead>
+          <Table regionLabel="Igrači">
+            <TableHeader>
+              <TableRow>
+                <TableHead>Igrač</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Trenutne selekcije</TableHead>
+                <TableHead>Datum rođenja</TableHead>
+                {admin && (
+                  <TableHead>
+                    <span className="sr-only">Radnje</span>
+                  </TableHead>
+                )}
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {data.data!.items.map((p) => (
+                <TableRow key={p.id}>
+                  <TableCell className="font-medium">
+                    <Link className="app-row-link" to={`/players/${p.id}`}>
+                      {p.displayName}
+                      <ArrowRight aria-hidden="true" />
+                    </Link>
+                  </TableCell>
+                  <TableCell>
+                    <Status status={p.status} />
+                  </TableCell>
+                  <TableCell>
+                    <Memberships items={p.currentAssignments} />
+                  </TableCell>
+                  <TableCell>
+                    {p.dateOfBirth ? formatDate(p.dateOfBirth) : "Nije uneseno"}
+                  </TableCell>
                   {admin && (
-                    <TableHead>
-                      <span className="sr-only">Radnje</span>
-                    </TableHead>
+                    <TableCell>
+                      <Menu
+                        player={p}
+                        edit={() => setEdit(p)}
+                        lifecycle={(a) => setLife({ p, a })}
+                      />
+                    </TableCell>
                   )}
                 </TableRow>
-              </TableHeader>
-              <TableBody>
-                {data.data!.items.map((p) => (
-                  <TableRow key={p.id}>
-                    <TableCell className="font-medium">
-                      <Link
-                        className="focus-visible:ring-ring rounded-sm hover:underline focus-visible:ring-2 focus-visible:outline-none"
-                        to={`/players/${p.id}`}
-                      >
-                        {p.displayName}
-                      </Link>
-                    </TableCell>
-                    <TableCell>
-                      <Status status={p.status} />
-                    </TableCell>
-                    <TableCell>
-                      <Memberships items={p.currentAssignments} />
-                    </TableCell>
-                    <TableCell>
-                      {p.dateOfBirth
-                        ? formatDate(p.dateOfBirth)
-                        : "Nije uneseno"}
-                    </TableCell>
-                    {admin && (
-                      <TableCell>
-                        <Menu
-                          player={p}
-                          edit={() => setEdit(p)}
-                          lifecycle={(a) => setLife({ p, a })}
-                        />
-                      </TableCell>
-                    )}
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-          <div className="flex items-center justify-between">
+              ))}
+            </TableBody>
+          </Table>
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-muted-foreground text-sm">
               Ukupno: {data.data!.totalCount}
             </p>
-            <div className="flex gap-2">
-              <Button
-                variant="outline"
-                disabled={filters.page <= 1}
-                onClick={() =>
-                  setFilters((current) => ({
-                    ...current,
-                    page: current.page - 1,
-                  }))
-                }
-              >
-                Prethodna
-              </Button>
-              <Button
-                variant="outline"
-                disabled={filters.page >= data.data!.totalPages}
-                onClick={() =>
-                  setFilters((current) => ({
-                    ...current,
-                    page: current.page + 1,
-                  }))
-                }
-              >
-                Sljedeća
-              </Button>
-            </div>
+            <ListPagination
+              page={filters.page}
+              total={data.data?.totalPages ?? 1}
+              onPage={(page) => setFilters((current) => ({ ...current, page }))}
+            />
           </div>
         </>
       )}
@@ -485,11 +464,16 @@ function ProfileDialog({
         </DialogHeader>
         <form
           id="player-form"
+          noValidate
           onSubmit={form.handleSubmit((v) => mutation.mutate(v))}
         >
           <FieldGroup>
-            <Text form={form} name="firstName" label="Ime" />
-            <Text form={form} name="lastName" label="Prezime" />
+            <FormErrorSummary
+              errors={mutation.error && message(mutation.error)}
+            />
+            <RequiredFieldsNote />
+            <Text form={form} name="firstName" label="Ime" required />
+            <Text form={form} name="lastName" label="Prezime" required />
             <Text form={form} name="preferredName" label="Preferirano ime" />
             <Text
               form={form}
@@ -497,9 +481,6 @@ function ProfileDialog({
               label="Datum rođenja"
               type="date"
             />
-            {mutation.error && (
-              <FieldError>{message(mutation.error)}</FieldError>
-            )}
           </FieldGroup>
         </form>
         <DialogFooter>
@@ -523,32 +504,40 @@ function Text({
   name,
   label,
   type = "text",
+  required,
 }: {
   form: ReturnType<typeof useForm<Values>>;
   name: keyof Values;
   label: string;
   type?: string;
+  required?: boolean;
 }) {
-  const e = form.formState.errors[name]?.message;
+  const error = form.formState.errors[name];
+  const errorId = `${name}-error`;
   return (
-    <Field data-invalid={Boolean(e)}>
-      <FieldLabel htmlFor={name}>{label}</FieldLabel>
+    <Field data-invalid={Boolean(error)}>
+      <FieldLabel htmlFor={name} required={required}>
+        {label}
+      </FieldLabel>
       {type === "date" ? (
         <DatePicker
           id={name}
           value={form.watch(name) as string}
           onChange={(value) => form.setValue(name, value)}
-          aria-invalid={Boolean(e)}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error?.message ? errorId : undefined}
         />
       ) : (
         <Input
           id={name}
           type={type}
-          aria-invalid={Boolean(e)}
+          required={required}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error?.message ? errorId : undefined}
           {...form.register(name)}
         />
       )}
-      {e && <FieldError>{e}</FieldError>}
+      <FormFieldMessage error={error} id={errorId} />
     </Field>
   );
 }
@@ -605,7 +594,7 @@ function Lifecycle({
             </AlertDescription>
           </Alert>
         ) : null}
-        {mutation.error && <FieldError>{message(mutation.error)}</FieldError>}
+        <FormErrorSummary errors={mutation.error && message(mutation.error)} />
         <DialogFooter>
           {blocked ? (
             <Button
@@ -669,7 +658,7 @@ export function PlayerDetailPage() {
       retry: false,
     })),
   });
-  if (player.isLoading) return <LoadingState />;
+  if (player.isLoading) return <LoadingState layout="detail" />;
   if (player.isError || !player.data)
     return (
       <ErrorState
@@ -685,6 +674,10 @@ export function PlayerDetailPage() {
   const p = player.data;
   return (
     <div className="flex flex-col gap-6">
+      <PageBreadcrumb
+        parent={{ label: "Igrači", to: routePaths.players }}
+        current={p.displayName}
+      />
       <PageHeader
         title={p.displayName}
         description="Profil igrača i historija pripadnosti selekcijama."
@@ -723,7 +716,9 @@ export function PlayerDetailPage() {
       </section>
       <section className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-heading text-xl">Dostupnost</h2>
+          <h2 className="text-lg leading-[1.625rem] font-semibold">
+            Dostupnost
+          </h2>
           {canViewMedicalDetails && p.currentAssignments.length ? (
             <div className="flex flex-wrap gap-2">
               {p.currentAssignments.map((assignment) => (
@@ -814,7 +809,7 @@ export function PlayerDetailPage() {
         id="pripadnosti-selekcijama"
         className="flex scroll-mt-6 flex-col gap-3"
       >
-        <h2 className="font-heading text-xl">
+        <h2 className="text-lg leading-[1.625rem] font-semibold">
           Historija pripadnosti selekcijama
         </h2>
         {history.isLoading ? (
@@ -879,7 +874,9 @@ export function PlayerDetailPage() {
         )}
       </section>
       <section className="flex flex-col gap-3">
-        <h2 className="font-heading text-xl">Fizički podaci</h2>
+        <h2 className="text-lg leading-[1.625rem] font-semibold">
+          Fizički podaci
+        </h2>
         {physical.isLoading ? (
           <LoadingState label="Učitavanje fizičkih podataka..." />
         ) : physical.isError ? (
@@ -986,7 +983,7 @@ function AssignmentDialog({
     retry: false,
     onSuccess: saved,
   });
-  const teamError = form.formState.errors.teamId?.message;
+  const teamError = form.formState.errors.teamId;
   const selectedTeamId = useWatch({ control: form.control, name: "teamId" });
   const selectedTeam = teams.data?.find((team) => team.id === selectedTeamId);
   return (
@@ -1000,18 +997,33 @@ function AssignmentDialog({
         </DialogHeader>
         <form
           id="assignment-form"
+          noValidate
           onSubmit={form.handleSubmit((v) => mutation.mutate(v))}
         >
           <FieldGroup>
+            <FormErrorSummary
+              errors={mutation.error && message(mutation.error)}
+            />
+            <RequiredFieldsNote />
             <Field data-invalid={Boolean(teamError)}>
-              <FieldLabel>Selekcija</FieldLabel>
+              <FieldLabel htmlFor="assignment-team" required>
+                Selekcija
+              </FieldLabel>
               <Select
                 value={selectedTeamId ?? ""}
                 onValueChange={(v) =>
                   form.setValue("teamId", v ?? "", { shouldValidate: true })
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger
+                  id="assignment-team"
+                  ref={(element) => form.register("teamId").ref(element)}
+                  aria-required="true"
+                  aria-invalid={Boolean(teamError)}
+                  aria-describedby={
+                    teamError?.message ? "assignment-team-error" : undefined
+                  }
+                >
                   <SelectValue>
                     {selectedTeam?.name ?? "Odaberite selekciju"}
                   </SelectValue>
@@ -1028,21 +1040,19 @@ function AssignmentDialog({
                   </SelectGroup>
                 </SelectContent>
               </Select>
-              {teamError && <FieldError>{teamError}</FieldError>}
+              <FormFieldMessage error={teamError} id="assignment-team-error" />
             </Field>
             <AssignmentInput
               form={form}
               name="startDate"
               label="Datum početka"
+              required
             />
             <AssignmentInput
               form={form}
               name="endDate"
               label="Datum završetka (opcionalno)"
             />
-            {mutation.error && (
-              <FieldError>{message(mutation.error)}</FieldError>
-            )}
           </FieldGroup>
         </form>
         <DialogFooter>
@@ -1065,24 +1075,32 @@ function AssignmentInput({
   form,
   name,
   label,
+  required,
 }: {
   form: ReturnType<typeof useForm<AssignmentValues>>;
-  name: keyof AssignmentValues;
+  name: "startDate" | "endDate";
   label: string;
+  required?: boolean;
 }) {
-  const error = form.formState.errors[name]?.message;
+  const error = form.formState.errors[name];
+  const errorId = `assignment-${name}-error`;
   return (
     <Field data-invalid={Boolean(error)}>
-      <FieldLabel htmlFor={name}>{label}</FieldLabel>
+      <FieldLabel htmlFor={name} required={required}>
+        {label}
+      </FieldLabel>
       <DatePicker
         id={name}
-        value={form.watch(name) as string}
+        ref={(element) => form.register(name).ref(element)}
+        value={form.watch(name)}
+        required={required}
         onChange={(value) =>
           form.setValue(name, value, { shouldValidate: true })
         }
         aria-invalid={Boolean(error)}
+        aria-describedby={error?.message ? errorId : undefined}
       />
-      {error && <FieldError>{error}</FieldError>}
+      <FormFieldMessage error={error} id={errorId} />
     </Field>
   );
 }
@@ -1096,7 +1114,7 @@ function EndDialog({
   saved: () => void;
 }) {
   const [date, setDate] = useState("");
-  const invalid = !date || date < assignment.startDate;
+  const dateTooEarly = Boolean(date && date < assignment.startDate);
   const mutation = useMutation({
     mutationFn: () =>
       playersApi.endAssignment(assignment.playerId, assignment.id, date),
@@ -1112,24 +1130,29 @@ function EndDialog({
             Odredite datum završetka za selekciju {assignment.teamName}.
           </DialogDescription>
         </DialogHeader>
-        <Field data-invalid={invalid}>
-          <FieldLabel htmlFor="end-date">Datum završetka</FieldLabel>
+        <FormErrorSummary errors={mutation.error && message(mutation.error)} />
+        <RequiredFieldsNote />
+        <Field data-invalid={dateTooEarly}>
+          <FieldLabel htmlFor="end-date" required>
+            Datum završetka
+          </FieldLabel>
           <DatePicker
             id="end-date"
             value={date}
             onChange={setDate}
-            aria-invalid={invalid}
+            required
+            aria-invalid={dateTooEarly}
+            aria-describedby={dateTooEarly ? "end-date-error" : undefined}
           />
-          {date && date < assignment.startDate && (
-            <FieldError>
+          {dateTooEarly && (
+            <FieldError id="end-date-error">
               Datum završetka ne može biti prije datuma početka.
             </FieldError>
           )}
-          {mutation.error && <FieldError>{message(mutation.error)}</FieldError>}
         </Field>
         <DialogFooter>
           <Button
-            disabled={invalid || mutation.isPending}
+            disabled={!date || dateTooEarly || mutation.isPending}
             onClick={() => mutation.mutate()}
           >
             {mutation.isPending ? "Spremanje..." : "Završi pripadnost"}

@@ -1,0 +1,63 @@
+{
+  "recorded_date": "2026-11-29",
+  "retention_basis": "No implementation, test, migration, dependency manifest, frontend or workflow source has changed since this independent run. See source-preservation.json.",
+  "commands": [
+    {
+      "command": "dotnet build PlayerPerformance.sln --no-restore",
+      "exit": 0
+    },
+    {
+      "command": "dotnet build tools/PostgresCheck/PostgresCheck.csproj --no-restore",
+      "exit": 0
+    },
+    {
+      "command": "dotnet test PlayerPerformance.sln --no-build --no-restore",
+      "exit": 0
+    },
+    {
+      "command": "dotnet format PlayerPerformance.sln whitespace --no-restore --verify-no-changes",
+      "exit": 2
+    },
+    {
+      "command": "git diff --check",
+      "exit": 0
+    },
+    {
+      "command": "npm.cmd run lint",
+      "exit": 0
+    },
+    {
+      "command": "npm.cmd run test",
+      "exit": 0
+    },
+    {
+      "command": "npm.cmd run build",
+      "exit": 0
+    },
+    {
+      "command": "npm.cmd run format:check",
+      "exit": 1
+    }
+  ],
+  "backend_test_observations": [
+    "[xUnit.net 00:00:03.77]     PlayerPerformance.IntegrationTests.PostgreSqlTests.OwnedPostgres_HasMigrationHistoryAndPersistsVenueThroughHost [SKIP]",
+    "Passed!  - Failed:     0, Passed:   112, Skipped:     0, Total:   112, Duration: 1 s - PlayerPerformance.UnitTests.dll (net8.0)",
+    "Passed!  - Failed:     0, Passed:    49, Skipped:     1, Total:    50, Duration: 44 s - PlayerPerformance.IntegrationTests.dll (net8.0)"
+  ],
+  "frontend_test_observations": [
+    " Test Files  5 passed (5)",
+    "      Tests  24 passed (24)"
+  ],
+  "backend_format_findings": [
+    "REPO_ROOT\\backend\\src\\Api\\Endpoints\\Training\\PhysicalMetricEndpoints.cs(4,1): error WHITESPACE: Fix whitespace formatting. Insert '\\r\\n'. [REPO_ROOT\\backend\\src\\Api\\PlayerPerformance.Api.csproj]",
+    "REPO_ROOT\\backend\\src\\Application\\Auditing\\AuditContracts.cs(4,1): error WHITESPACE: Fix whitespace formatting. Insert '\\r\\n'. [REPO_ROOT\\backend\\src\\Application\\PlayerPerformance.Application.csproj]",
+    "REPO_ROOT\\backend\\src\\Application\\Physical\\PhysicalWorkloadContracts.cs(3,1): error WHITESPACE: Fix whitespace formatting. Insert '\\r\\n'. [REPO_ROOT\\backend\\src\\Application\\PlayerPerformance.Application.csproj]",
+    "REPO_ROOT\\backend\\src\\Infrastructure\\Auditing\\AuditLogConfiguration.cs(6,1): error WHITESPACE: Fix whitespace formatting. Insert '\\r\\n'. [REPO_ROOT\\backend\\src\\Infrastructure\\PlayerPerformance.Infrastructure.csproj]",
+    "REPO_ROOT\\backend\\src\\Infrastructure\\Auditing\\AuditStore.cs(7,1): error WHITESPACE: Fix whitespace formatting. Insert '\\r\\n'. [REPO_ROOT\\backend\\src\\Infrastructure\\PlayerPerformance.Infrastructure.csproj]",
+    "REPO_ROOT\\backend\\src\\Infrastructure\\Imports\\ImportOptions.cs(2,1): error WHITESPACE: Fix whitespace formatting. Insert '\\r\\n'. [REPO_ROOT\\backend\\src\\Infrastructure\\PlayerPerformance.Infrastructure.csproj]"
+  ],
+  "frontend_format_findings": [
+    "[warn] AGENTS.md",
+    "[warn] Code style issues found in the above file. Run Prettier with --write to fix."
+  ]
+}

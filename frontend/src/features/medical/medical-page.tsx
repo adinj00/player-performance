@@ -1,3 +1,6 @@
+import { RequiredFieldsNote } from "@/components/common/required-fields-note";
+import { LoadingState } from "@/components/common/loading-state";
+import { ListPagination } from "@/components/common/list-pagination";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   getCoreRowModel,
@@ -294,9 +297,9 @@ function TeamSelect({
 }) {
   return (
     <Field>
-      <FieldLabel>Selekcija</FieldLabel>
+      <FieldLabel htmlFor="medical-team">Selekcija</FieldLabel>
       <Select value={value ?? ""} onValueChange={(id) => onChange(id ?? "")}>
-        <SelectTrigger className="w-full md:w-80">
+        <SelectTrigger id="medical-team" className="w-full md:w-80">
           <SelectValue>
             {teams.find((x) => x.id === value)?.name ?? "Odaberite selekciju"}
           </SelectValue>
@@ -461,7 +464,7 @@ function Availability({
         />
       </div>
       {data.isLoading ? (
-        <Skeleton className="h-72 w-full" />
+        <LoadingState layout="table" />
       ) : data.isError ? (
         <Alert variant="destructive">
           <AlertTitle>Nije moguće učitati dostupnost</AlertTitle>
@@ -548,10 +551,10 @@ function Availability({
               </AlertTitle>
             </Alert>
           ) : null}
-          <Pagination
+          <ListPagination
             page={page}
             total={data.data?.totalPages ?? 1}
-            onChange={(availabilityPage) => void setUrl({ availabilityPage })}
+            queryKey="availabilityPage"
           />
         </>
       )}
@@ -714,9 +717,7 @@ function AvailabilityHistorySheet({
                     {audit.data ? (
                       <AuditPagination
                         data={audit.data}
-                        onPage={(availabilityAuditPage) =>
-                          void setUrl({ availabilityAuditPage })
-                        }
+                        queryKey="availabilityAuditPage"
                       />
                     ) : null}
                   </div>
@@ -774,14 +775,17 @@ function AvailabilityDialog({
           <DialogTitle>Ažuriraj dostupnost</DialogTitle>
           <DialogDescription>{item.displayName}</DialogDescription>
         </DialogHeader>
+        <RequiredFieldsNote />
         <FieldGroup>
           <Field>
-            <FieldLabel>Status</FieldLabel>
+            <FieldLabel htmlFor="availability-status" required>
+              Status
+            </FieldLabel>
             <Select
               value={status}
               onValueChange={(value) => setStatus(value as AvailabilityStatus)}
             >
-              <SelectTrigger>
+              <SelectTrigger id="availability-status" aria-required="true">
                 <SelectValue>{statuses[status]}</SelectValue>
               </SelectTrigger>
               <SelectContent>
@@ -796,9 +800,12 @@ function AvailabilityDialog({
             </Select>
           </Field>
           <Field>
-            <FieldLabel htmlFor="effectiveOn">Datum važenja</FieldLabel>
+            <FieldLabel htmlFor="effectiveOn" required>
+              Datum važenja
+            </FieldLabel>
             <DatePicker
               id="effectiveOn"
+              required
               value={effectiveOn}
               onChange={setEffectiveOn}
             />
@@ -822,10 +829,11 @@ function AvailabilityDialog({
             </FieldLabel>
             <Textarea
               id="coachNote"
+              aria-describedby="coach-note-help"
               value={coachVisibleNote}
               onChange={(event) => setCoachVisibleNote(event.target.value)}
             />
-            <FieldDescription>
+            <FieldDescription id="coach-note-help">
               Ovu napomenu mogu vidjeti svi ovlašteni članovi stručnog štaba za
               selekciju. Ne unosite dijagnozu, rezultate pregleda, terapiju ili
               druge osjetljive medicinske detalje.
@@ -974,7 +982,7 @@ function Injuries({
         </AlertDescription>
       </Alert>
       {data.isLoading ? (
-        <Skeleton className="h-64 w-full" />
+        <LoadingState layout="table" />
       ) : data.isError ? (
         <Alert variant="destructive">
           <AlertTitle>Povrede nije moguće učitati.</AlertTitle>
@@ -1028,10 +1036,10 @@ function Injuries({
           </AlertTitle>
         </Alert>
       ) : null}
-      <Pagination
+      <ListPagination
         page={page}
         total={data.data?.totalPages ?? 1}
-        onChange={(injuryPage) => void setUrl({ injuryPage })}
+        queryKey="injuryPage"
       />
       {createPlayerId ? (
         <InjuryDialog
@@ -1104,7 +1112,7 @@ function InjuryDetailSheet({
             Detalji su dostupni samo ovlaštenim korisnicima.
           </SheetDescription>
         </SheetHeader>
-        {detail.isLoading ? <Skeleton className="mt-6 h-64 w-full" /> : null}
+        {detail.isLoading ? <LoadingState layout="detail" /> : null}
         {detail.isError || !detail.data ? (
           <Alert variant="destructive" className="mt-6">
             <AlertTitle>Zapis nije dostupan.</AlertTitle>
@@ -1201,14 +1209,12 @@ function InjuryDetailSheet({
                 ))}
                 {revisions.data &&
                 revisions.data.totalCount > revisions.data.pageSize ? (
-                  <Pagination
+                  <ListPagination
                     page={revisions.data.page}
                     total={Math.ceil(
                       revisions.data.totalCount / revisions.data.pageSize,
                     )}
-                    onChange={(injuryRevisionPage) =>
-                      void setUrl({ injuryRevisionPage })
-                    }
+                    queryKey="injuryRevisionPage"
                   />
                 ) : null}
               </section>
@@ -1238,9 +1244,7 @@ function InjuryDetailSheet({
                     {audit.data ? (
                       <AuditPagination
                         data={audit.data}
-                        onPage={(injuryAuditPage) =>
-                          void setUrl({ injuryAuditPage })
-                        }
+                        queryKey="injuryAuditPage"
                       />
                     ) : null}
                   </div>
@@ -1396,10 +1400,14 @@ function InjuryResolveDialog({
             Ova radnja ne mijenja automatski dostupnost igrača.
           </DialogDescription>
         </DialogHeader>
+        <RequiredFieldsNote />
         <Field>
-          <FieldLabel htmlFor="resolved-on">Datum rješenja</FieldLabel>
+          <FieldLabel htmlFor="resolved-on" required>
+            Datum rješenja
+          </FieldLabel>
           <DatePicker
             id="resolved-on"
+            required
             value={resolvedOn}
             onChange={setResolvedOn}
             disabledDates={{
@@ -1498,11 +1506,15 @@ function InjuryDialog({
             Dostupnost igrača se neće automatski promijeniti.
           </DialogDescription>
         </DialogHeader>
+        <RequiredFieldsNote />
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor="occurredOn">Datum nastanka</FieldLabel>
+            <FieldLabel htmlFor="occurredOn" required>
+              Datum nastanka
+            </FieldLabel>
             <DatePicker
               id="occurredOn"
+              required
               value={occurredOn}
               disabledDates={{ after: new Date(`${today}T00:00:00`) }}
               onChange={(value) => {
@@ -1512,7 +1524,9 @@ function InjuryDialog({
             />
           </Field>
           <Field>
-            <FieldLabel>Igrač</FieldLabel>
+            <FieldLabel htmlFor="injury-player" required>
+              Igrač
+            </FieldLabel>
             {!initialPlayerId ? (
               <Input
                 value={candidateSearch}
@@ -1528,7 +1542,7 @@ function InjuryDialog({
               value={playerId}
               onValueChange={(value) => setPlayerId(value ?? "")}
             >
-              <SelectTrigger>
+              <SelectTrigger id="injury-player" aria-required="true">
                 <SelectValue>Odaberite igrača</SelectValue>
               </SelectTrigger>
               <SelectContent>
@@ -1599,33 +1613,5 @@ function InjuryDialog({
         </DialogFooter>
       </DialogContent>
     </Dialog>
-  );
-}
-function Pagination({
-  page,
-  total,
-  onChange,
-}: {
-  page: number;
-  total: number;
-  onChange: (page: number) => void;
-}) {
-  return (
-    <div className="flex justify-end gap-2">
-      <Button
-        variant="outline"
-        disabled={page <= 1}
-        onClick={() => onChange(page - 1)}
-      >
-        Prethodna
-      </Button>
-      <Button
-        variant="outline"
-        disabled={page >= total}
-        onClick={() => onChange(page + 1)}
-      >
-        Sljedeća
-      </Button>
-    </div>
   );
 }

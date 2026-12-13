@@ -1,0 +1,136 @@
+- main:
+  - navigation "Putanja stranice":
+    - list:
+      - listitem:
+        - link "Kontrolna ploča":
+          - /url: /
+      - listitem:
+        - link "Utakmice":
+          - /url: /matches
+      - listitem: GA provjera selekcije – GA protivnik
+  - text: Odigrana Nacrt
+  - heading "GA provjera selekcije – GA protivnik" [level=1]
+  - paragraph: Rezultat
+  - strong: "2 : 1"
+  - paragraph:
+    - time: 01.12.2026. 17:00
+    - text: · GA provjera takmičenja · GA
+  - button "Uredi utakmicu"
+  - button "Arhiviraj"
+  - tablist "Sadržaj utakmice":
+    - tab "Pregled"
+    - tab "Sastav"
+    - tab "Statistika" [selected]
+    - tab "GPS / Fizički podaci"
+    - tab "Mediji"
+    - tab "Revizija"
+  - tabpanel "Statistika":
+    - region "Statistika":
+      - heading "Statistika" [level=2]
+      - text: Nacrt
+      - paragraph: "Nivo praćenja: Puni"
+      - button "Uredi statistiku"
+      - progressbar "Kompletnost statistike": Kompletnost statistike x
+      - paragraph: "Igrači: 2/3 · Golmani: 2/2"
+    - tablist:
+      - tab "Igrači (uključujući golmane)" [selected]
+      - tab "Golmani (dodatno)"
+    - tabpanel "Igrači (uključujući golmane)":
+      - region "Statistika igrača":
+        - table:
+          - rowgroup:
+            - row "Igrač Golovi Asistencije Žuti kartoni Crveni kartoni Udarci Udarci u okvir Pokušaji dodavanja Uspješna dodavanja Ključna dodavanja Dueli Osvojeni dueli Napravljeni prekršaji Iznuđeni prekršaji Zaleđa Osvojene lopte Izgubljene lopte":
+              - columnheader "Igrač"
+              - columnheader "Golovi":
+                - button "Golovi": GOL
+              - columnheader "Asistencije":
+                - button "Asistencije": AST
+              - columnheader "Žuti kartoni":
+                - button "Žuti kartoni": ŽK
+              - columnheader "Crveni kartoni":
+                - button "Crveni kartoni": CK
+              - columnheader "Udarci":
+                - button "Udarci": UD
+              - columnheader "Udarci u okvir":
+                - button "Udarci u okvir": UO
+              - columnheader "Pokušaji dodavanja":
+                - button "Pokušaji dodavanja": PD
+              - columnheader "Uspješna dodavanja":
+                - button "Uspješna dodavanja": UD
+              - columnheader "Ključna dodavanja":
+                - button "Ključna dodavanja": KD
+              - columnheader "Dueli":
+                - button "Dueli": DU
+              - columnheader "Osvojeni dueli":
+                - button "Osvojeni dueli": OD
+              - columnheader "Napravljeni prekršaji":
+                - button "Napravljeni prekršaji": NP
+              - columnheader "Iznuđeni prekršaji":
+                - button "Iznuđeni prekršaji": IP
+              - columnheader "Zaleđa":
+                - button "Zaleđa": ZAL
+              - columnheader "Osvojene lopte":
+                - button "Osvojene lopte": OL
+              - columnheader "Izgubljene lopte":
+                - button "Izgubljene lopte": IL
+          - rowgroup:
+            - row "Emir Drugi golman 90 min · Nedostaju podaci 23 — 0 0 0 0 0 0 0 0 0 0 0 0 0 0":
+              - rowheader "Emir Drugi golman 90 min · Nedostaju podaci":
+                - paragraph: Emir Drugi golman
+                - paragraph: 90 min · Nedostaju podaci
+              - cell "23"
+              - cell "—"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+            - row "Amar Golman 90 min · Kompletno 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0":
+              - rowheader "Amar Golman 90 min · Kompletno":
+                - paragraph: Amar Golman
+                - paragraph: 90 min · Kompletno
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+            - row "Dženan Šačić veoma dugo prezime za provjeru 90 min · Kompletno 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0":
+              - rowheader "Dženan Šačić veoma dugo prezime za provjeru 90 min · Kompletno":
+                - paragraph: Dženan Šačić veoma dugo prezime za provjeru
+                - paragraph: 90 min · Kompletno
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"
+              - cell "0"

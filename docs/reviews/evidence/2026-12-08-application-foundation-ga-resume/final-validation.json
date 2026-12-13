@@ -1,0 +1,12 @@
+{
+  "text_files_checked": 22,
+  "known_private_literals_absent": true,
+  "fresh_staff_passwords_were_process_only": true,
+  "report_links_checked": true,
+  "report_links_missing": [],
+  "verification_listener_count": 0,
+  "application_source_changes_by_verifier": false,
+  "scope_boxes_ticked": false,
+  "spec_statuses_changed": false,
+  "commit_push_or_hosted_ci": false
+}

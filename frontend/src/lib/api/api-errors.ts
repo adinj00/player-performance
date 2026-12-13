@@ -79,23 +79,26 @@ export function normalizeApiError(
   fallbackTitle = "Zahtjev nije uspio.",
 ): ApiError {
   const body = isRecord(responseBody) ? responseBody : null;
+  const extensions = isRecord(body?.extensions) ? body.extensions : null;
+  const isServerError = status >= 500;
   const errors =
     readValidationErrors(body?.errors) ??
-    readValidationErrors(body?.extensions) ??
-    null;
+    readValidationErrors(extensions?.errors) ??
+    readValidationErrors(extensions);
 
   return new ApiError({
     status,
-    title: readString(body?.title) ?? fallbackTitle,
-    detail: readString(body?.detail),
+    title: isServerError
+      ? fallbackTitle
+      : (readString(body?.title) ?? fallbackTitle),
+    detail: isServerError ? null : readString(body?.detail),
     traceId:
       readString(body?.traceId) ??
       readString(body?.requestId) ??
-      readString(body?.traceIdentifier),
-    validationErrors: errors,
-    code:
-      readString(body?.code) ??
-      readString(isRecord(body?.extensions) ? body.extensions.code : null),
+      readString(body?.traceIdentifier) ??
+      readString(extensions?.traceId),
+    validationErrors: isServerError ? null : errors,
+    code: readString(body?.code) ?? readString(extensions?.code),
     responseBody,
   });
 }

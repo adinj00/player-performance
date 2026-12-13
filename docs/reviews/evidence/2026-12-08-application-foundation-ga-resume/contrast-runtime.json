@@ -1,0 +1,334 @@
+[
+  {
+    "name": "rendered control contrast light",
+    "status": "PASS",
+    "data": {
+      "resting": {
+        "bg": "rgb(246, 248, 251)",
+        "color": "rgb(15, 23, 42)",
+        "border": "rgb(120, 134, 155)",
+        "outline": "rgb(15, 23, 42)",
+        "width": "3px",
+        "offset": "0px",
+        "rect": {
+          "x": 492,
+          "y": 476.5,
+          "width": 456,
+          "height": 40,
+          "top": 476.5,
+          "right": 948,
+          "bottom": 516.5,
+          "left": 492
+        }
+      },
+      "focused": {
+        "bg": "rgb(246, 248, 251)",
+        "color": "rgb(15, 23, 42)",
+        "border": "rgb(120, 134, 155)",
+        "outline": "rgb(15, 23, 42)",
+        "width": "2px",
+        "offset": "2px",
+        "rect": {
+          "x": 492,
+          "y": 476.5,
+          "width": 456,
+          "height": 40,
+          "top": 476.5,
+          "right": 948,
+          "bottom": 516.5,
+          "left": 492
+        }
+      },
+      "action": {
+        "bg": "rgb(211, 19, 44)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(255, 255, 255)",
+        "width": "3px",
+        "offset": "0px",
+        "rect": {
+          "x": 492,
+          "y": 623.75,
+          "width": 91.84375,
+          "height": 40,
+          "top": 623.75,
+          "right": 583.84375,
+          "bottom": 663.75,
+          "left": 492
+        }
+      },
+      "hover": {
+        "bg": "rgb(210, 19, 44)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(255, 255, 255)",
+        "width": "3px",
+        "offset": "0px",
+        "rect": {
+          "x": 492,
+          "y": 623.75,
+          "width": 91.84375,
+          "height": 40,
+          "top": 623.75,
+          "right": 583.84375,
+          "bottom": 663.75,
+          "left": 492
+        }
+      },
+      "primaryFocus": {
+        "bg": "rgb(205, 18, 42)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(255, 255, 255)",
+        "width": "2px",
+        "offset": "2px",
+        "rect": {
+          "x": 492,
+          "y": 623.75,
+          "width": 91.84375,
+          "height": 40,
+          "top": 623.75,
+          "right": 583.84375,
+          "bottom": 663.75,
+          "left": 492
+        }
+      },
+      "link": {
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(159, 18, 57)",
+        "border": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(159, 18, 57)",
+        "width": "3px",
+        "offset": "0px",
+        "rect": {
+          "x": 815.4375,
+          "y": 623.75,
+          "width": 132.5625,
+          "height": 40,
+          "top": 623.75,
+          "right": 948,
+          "bottom": 663.75,
+          "left": 815.4375
+        }
+      },
+      "ratios": {
+        "inputEdge": 3.4738925288306066,
+        "inputText": 16.78013629471514,
+        "inputFocus": 16.78013629471514,
+        "buttonText": 5.3855881843643445,
+        "buttonFocus": 5.651567713939424,
+        "linkText": 8.015910591562179
+      }
+    }
+  },
+  {
+    "name": "rendered control contrast dark",
+    "status": "PASS",
+    "data": {
+      "resting": {
+        "bg": "rgb(19, 29, 49)",
+        "color": "rgb(241, 245, 249)",
+        "border": "rgb(111, 127, 151)",
+        "outline": "rgb(241, 245, 249)",
+        "width": "3px",
+        "offset": "0px",
+        "rect": {
+          "x": 492,
+          "y": 476.5,
+          "width": 456,
+          "height": 40,
+          "top": 476.5,
+          "right": 948,
+          "bottom": 516.5,
+          "left": 492
+        }
+      },
+      "focused": {
+        "bg": "rgb(19, 29, 49)",
+        "color": "rgb(241, 245, 249)",
+        "border": "rgb(111, 127, 151)",
+        "outline": "rgb(241, 245, 249)",
+        "width": "2px",
+        "offset": "2px",
+        "rect": {
+          "x": 492,
+          "y": 476.5,
+          "width": 456,
+          "height": 40,
+          "top": 476.5,
+          "right": 948,
+          "bottom": 516.5,
+          "left": 492
+        }
+      },
+      "action": {
+        "bg": "rgb(211, 19, 44)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(255, 255, 255)",
+        "width": "3px",
+        "offset": "0px",
+        "rect": {
+          "x": 492,
+          "y": 623.75,
+          "width": 91.84375,
+          "height": 40,
+          "top": 623.75,
+          "right": 583.84375,
+          "bottom": 663.75,
+          "left": 492
+        }
+      },
+      "hover": {
+        "bg": "rgb(211, 19, 44)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(255, 255, 255)",
+        "width": "3px",
+        "offset": "0px",
+        "rect": {
+          "x": 492,
+          "y": 623.75,
+          "width": 91.84375,
+          "height": 40,
+          "top": 623.75,
+          "right": 583.84375,
+          "bottom": 663.75,
+          "left": 492
+        }
+      },
+      "primaryFocus": {
+        "bg": "rgb(205, 18, 42)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(255, 255, 255)",
+        "width": "2px",
+        "offset": "2px",
+        "rect": {
+          "x": 492,
+          "y": 623.75,
+          "width": 91.84375,
+          "height": 40,
+          "top": 623.75,
+          "right": 583.84375,
+          "bottom": 663.75,
+          "left": 492
+        }
+      },
+      "link": {
+        "bg": "rgb(29, 40, 64)",
+        "color": "rgb(254, 205, 211)",
+        "border": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(254, 205, 211)",
+        "width": "3px",
+        "offset": "0px",
+        "rect": {
+          "x": 815.4375,
+          "y": 623.75,
+          "width": 132.5625,
+          "height": 40,
+          "top": 623.75,
+          "right": 948,
+          "bottom": 663.75,
+          "left": 815.4375
+        }
+      },
+      "ratios": {
+        "inputEdge": 4.134142553537021,
+        "inputText": 15.3624380016072,
+        "inputFocus": 15.3624380016072,
+        "buttonText": 5.3855881843643445,
+        "buttonFocus": 5.651567713939424,
+        "linkText": 10.412231154036812
+      }
+    }
+  },
+  {
+    "name": "dashboard contrast, equivalent data and overlay light",
+    "status": "PASS",
+    "data": {
+      "selectedStyle": {
+        "bg": "rgb(211, 19, 44)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgba(0, 0, 0, 0)",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif"
+      },
+      "contrast": 5.3855881843643445,
+      "equivalentMatchData": true,
+      "menu": {
+        "bg": "rgb(255, 255, 255)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.207678 -0.00293915 -0.0397103 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.6) 0px 12px 32px -4px",
+        "items": [
+          {
+            "text": "Svijetla",
+            "selected": "true",
+            "color": "rgb(15, 23, 42)",
+            "bg": "rgb(228, 234, 243)"
+          },
+          {
+            "text": "Tamna",
+            "selected": "false",
+            "color": "rgb(15, 23, 42)",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Sistemska",
+            "selected": "false",
+            "color": "rgb(15, 23, 42)",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Odjava",
+            "selected": null,
+            "color": "rgb(153, 27, 27)",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "dashboard contrast, equivalent data and overlay dark",
+    "status": "PASS",
+    "data": {
+      "selectedStyle": {
+        "bg": "rgb(211, 19, 44)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgba(0, 0, 0, 0)",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif"
+      },
+      "contrast": 5.3855881843643445,
+      "equivalentMatchData": true,
+      "menu": {
+        "bg": "rgb(39, 53, 77)",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, oklab(0.968254 -0.00253484 -0.00633037 / 0.1) 0px 0px 0px 1px, rgba(0, 0, 0, 0.6) 0px 12px 32px -4px",
+        "items": [
+          {
+            "text": "Svijetla",
+            "selected": "false",
+            "color": "rgb(241, 245, 249)",
+            "bg": "rgb(40, 53, 77)"
+          },
+          {
+            "text": "Tamna",
+            "selected": "true",
+            "color": "rgb(241, 245, 249)",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Sistemska",
+            "selected": "false",
+            "color": "rgb(241, 245, 249)",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "text": "Odjava",
+            "selected": null,
+            "color": "rgb(253, 164, 175)",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      }
+    }
+  }
+]

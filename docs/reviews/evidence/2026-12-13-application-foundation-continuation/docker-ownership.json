@@ -1,0 +1,77 @@
+[
+  {
+    "project": "scratch-run-06",
+    "receipt": "TEMP_ROOT\\scratch-run-07\\receipt.json",
+    "verified": true,
+    "resources": {
+      "container": "container-16",
+      "network": "network-07",
+      "volume": "scratch-run-08"
+    },
+    "running": false,
+    "volumeCreated": "2026-12-07T23:25:12Z",
+    "target": {
+      "Project": "scratch-run-06",
+      "EngineId": "engine-01",
+      "ContainerId": "container-16",
+      "NetworkId": "network-07",
+      "Volume": "scratch-run-08",
+      "Host": "127.0.0.1",
+      "Port": 64033,
+      "Database": "player_performance",
+      "User": "app_user",
+      "SystemIdentifier": "cluster-13",
+      "DatabaseOid": 16385
+    }
+  },
+  {
+    "project": "scratch-run-09",
+    "receipt": "TEMP_ROOT\\scratch-run-10\\receipt.json",
+    "verified": true,
+    "resources": {
+      "container": "container-04",
+      "network": "network-13",
+      "volume": "scratch-run-11"
+    },
+    "running": true,
+    "volumeCreated": "2026-12-07T23:24:53Z",
+    "target": {
+      "Project": "scratch-run-09",
+      "EngineId": "engine-01",
+      "ContainerId": "container-04",
+      "NetworkId": "network-13",
+      "Volume": "scratch-run-11",
+      "Host": "127.0.0.1",
+      "Port": 62589,
+      "Database": "player_performance",
+      "User": "app_user",
+      "SystemIdentifier": "cluster-12",
+      "DatabaseOid": 16385
+    }
+  },
+  {
+    "project": "scratch-run-13",
+    "receipt": "TEMP_ROOT\\scratch-run-14\\receipt.json",
+    "verified": true,
+    "resources": {
+      "container": "container-01",
+      "network": "network-11",
+      "volume": "scratch-run-15"
+    },
+    "running": false,
+    "volumeCreated": "2026-12-06T16:09:52Z",
+    "target": {
+      "Project": "scratch-run-13",
+      "EngineId": "engine-01",
+      "ContainerId": "container-01",
+      "NetworkId": "network-11",
+      "Volume": "scratch-run-15",
+      "Host": "127.0.0.1",
+      "Port": 61959,
+      "Database": "player_performance",
+      "User": "app_user",
+      "SystemIdentifier": "cluster-11",
+      "DatabaseOid": 16385
+    }
+  }
+]

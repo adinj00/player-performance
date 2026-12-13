@@ -1,0 +1,29 @@
+{
+  "outer": "<button type=\"button\" id=\"base-ui-_r_1t_\" data-base-ui-tooltip-trigger=\"\" data-slot=\"tooltip-trigger\" aria-label=\"Golovi\" class=\"app-control app-compact app-focus-inset rounded-lg px-2\" data-popup-open=\"\">GOL</button>",
+  "rect": {
+    "x": 526.265625,
+    "y": 695.5,
+    "width": 41.5,
+    "height": 32,
+    "top": 695.5,
+    "right": 567.765625,
+    "bottom": 727.5,
+    "left": 526.265625
+  },
+  "focused": true,
+  "popups": [
+    {
+      "outer": "<div data-open=\"\" data-side=\"top\" data-align=\"center\" data-instant=\"focus\" tabindex=\"-1\" data-base-ui-focusable=\"\" data-slot=\"tooltip-content\" class=\"bg-foreground text-background data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 z-50 inline-flex w-fit max-w-xs origin-(--transform-origin) items-center gap-1.5 rounded-md px-3 py-1.5 text-xs has-data-[slot=kbd]:pr-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm\" style=\"\">Golovi: Postignuti golovi<div data-open=\"\" data-side=\"top\" data-align=\"center\" data-instant=\"focus\" aria-hidden=\"true\" class=\"bg-foreground fill-foreground z-50 size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-[2px] data-[side=bottom]:top-1 data-[side=inline-end]:top-1/2! data-[side=inline-end]:-left-1 data-[side=inline-end]:-translate-y-1/2 data-[side=inline-start]:top-1/2! data-[side=inline-start]:-right-1 data-[side=inline-start]:-translate-y-1/2 data-[side=left]:top-1/2! data-[side=left]:-right-1 data-[side=left]:-translate-y-1/2 data-[side=right]:top-1/2! data-[side=right]:-left-1 data-[side=right]:-translate-y-1/2 data-[side=top]:-bottom-2.5\" style=\"position: absolute; left: 72.5px;\"></div></div>",
+      "rect": {
+        "x": 469,
+        "y": 664,
+        "width": 155.21875,
+        "height": 28,
+        "top": 664,
+        "right": 624.21875,
+        "bottom": 692,
+        "left": 469
+      }
+    }
+  ]
+}

@@ -9,6 +9,7 @@
 !.env.example
 !**/.env.example
 /backend/src/Api/.local-storage/
+/backend/src/Api/.import-working/
 
 
 # =====================================================================

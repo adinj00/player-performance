@@ -1,0 +1,262 @@
+{
+  "raw_scan_exit": 23,
+  "raw_findings": 36,
+  "all_recomputed_source_hashes": true,
+  "exact_fingerprint_exclusions_only": true,
+  "reviewed": [
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 21,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:21"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 39,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:39"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 47,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:47"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 49,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:49"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 66,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:66"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 67,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:67"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 75,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:75"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 76,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:76"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 82,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:82"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 160,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:160"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 161,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:161"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 175,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:175"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 200,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:200"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 201,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:201"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 256,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:256"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 266,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:266"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 287,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:287"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 375,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:375"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 379,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:379"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 380,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:380"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 381,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:381"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 383,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:383"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 384,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:384"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 387,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:387"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 390,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:390"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 397,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:397"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 400,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:400"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 404,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:404"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 418,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:418"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 424,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:424"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 427,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:427"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 433,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:433"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 439,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:439"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 443,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:443"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 448,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:448"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json",
+      "line": 449,
+      "rule": "generic-api-key",
+      "classification": "SHA256 of an application source file, recomputed and matched. Not a credential.",
+      "fingerprint": "docs/reviews/evidence/2026-12-13-ac6-reconciliation/source-preservation.json:generic-api-key:449"
+    }
+  ],
+  "reviewed_scan_exit": 0,
+  "reviewed_remaining_findings": 0
+}

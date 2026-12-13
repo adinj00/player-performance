@@ -11,6 +11,14 @@ export const reportStatusLabels: Record<MatchReportStatus, string> = {
   ARCHIVED: "Arhivirano",
 };
 
+export const reportStatusVariants = {
+  DRAFT: "secondary",
+  READY_FOR_REVIEW: "info",
+  VERIFIED: "success",
+  NEEDS_CORRECTION: "warning",
+  ARCHIVED: "outline",
+} as const satisfies Record<MatchReportStatus, string>;
+
 export function hasReportAction(
   actions: MatchReportAction[] | undefined,
   action: MatchReportAction,

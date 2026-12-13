@@ -1,0 +1,67 @@
+- main:
+  - heading "Dostupnost igrača" [level=1]
+  - paragraph: Pratite operativnu dostupnost igrača i, kada imate dozvolu, vodite zaštićenu evidenciju povreda.
+  - group:
+    - text: Selekcija
+    - combobox "Selekcija": GA provjera selekcije
+  - tablist:
+    - tab "Dostupnost" [selected]
+    - tab "Povrede"
+  - tabpanel "Dostupnost":
+    - heading "Ukupno igrača" [level=2]
+    - text: "3"
+    - heading "Dostupni" [level=2]
+    - text: "0"
+    - heading "Ograničeno dostupni" [level=2]
+    - text: "0"
+    - heading "Nedostupni" [level=2]
+    - text: "0"
+    - heading "Rehabilitacija" [level=2]
+    - text: "0"
+    - heading "Nepoznato" [level=2]
+    - text: "3"
+    - textbox "Pretraži igrače"
+    - group:
+      - text: Dostupnost
+      - combobox "Dostupnost": Svi statusi
+    - table:
+      - rowgroup:
+        - row "Igrač Dostupnost Datum važenja Očekivani povratak Napomena vidljiva stručnom štabu Radnje":
+          - columnheader "Igrač"
+          - columnheader "Dostupnost"
+          - columnheader "Datum važenja"
+          - columnheader "Očekivani povratak"
+          - columnheader "Napomena vidljiva stručnom štabu"
+          - columnheader "Radnje"
+      - rowgroup:
+        - row "Emir Drugi golman Nepoznato Nije uneseno — — Ažuriraj":
+          - cell "Emir Drugi golman"
+          - cell "Nepoznato"
+          - cell "Nije uneseno"
+          - cell "—"
+          - cell "—"
+          - cell "Ažuriraj":
+            - button "Ažuriraj"
+        - row "Amar Golman Nepoznato Nije uneseno — — Ažuriraj":
+          - cell "Amar Golman"
+          - cell "Nepoznato"
+          - cell "Nije uneseno"
+          - cell "—"
+          - cell "—"
+          - cell "Ažuriraj":
+            - button "Ažuriraj"
+        - row "Dženan Šačić veoma dugo prezime za provjeru Nepoznato Nije uneseno — — Ažuriraj":
+          - cell "Dženan Šačić veoma dugo prezime za provjeru"
+          - cell "Nepoznato"
+          - cell "Nije uneseno"
+          - cell "—"
+          - cell "—"
+          - cell "Ažuriraj":
+            - button "Ažuriraj"
+    - navigation "Stranice rezultata":
+      - list:
+        - listitem: Stranica 1 od 1
+        - listitem:
+          - button "Prethodna" [disabled]
+        - listitem:
+          - button "Sljedeća" [disabled]

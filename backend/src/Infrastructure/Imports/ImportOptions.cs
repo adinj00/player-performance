@@ -1,4 +1,5 @@
 namespace PlayerPerformance.Infrastructure.Imports;
+
 public sealed class ImportOptions
 {
     public const string SectionName = "Imports";

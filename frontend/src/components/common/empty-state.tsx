@@ -1,5 +1,14 @@
 import type { ReactNode } from "react";
 
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
+
 interface EmptyStateProps {
   title?: string;
   description?: string;
@@ -14,19 +23,15 @@ export function EmptyState({
   action,
 }: EmptyStateProps) {
   return (
-    <section className="border-border bg-card flex min-h-72 flex-col items-center justify-center rounded-xl border px-6 py-10 text-center shadow-sm sm:px-8">
-      {icon ? <div className="text-muted-foreground mb-4">{icon}</div> : null}
-
-      <div className="max-w-2xl space-y-3">
-        <h2 className="font-heading text-foreground text-2xl leading-tight">
-          {title}
-        </h2>
-        <p className="text-muted-foreground text-sm leading-6 md:text-base">
-          {description}
-        </p>
-      </div>
-
-      {action ? <div className="mt-6 flex justify-center">{action}</div> : null}
-    </section>
+    <Empty className="bg-card min-h-64">
+      <EmptyHeader>
+        {icon ? <EmptyMedia variant="icon">{icon}</EmptyMedia> : null}
+        <EmptyTitle>
+          <h2 className="text-lg font-semibold">{title}</h2>
+        </EmptyTitle>
+        <EmptyDescription>{description}</EmptyDescription>
+      </EmptyHeader>
+      {action ? <EmptyContent>{action}</EmptyContent> : null}
+    </Empty>
   );
 }

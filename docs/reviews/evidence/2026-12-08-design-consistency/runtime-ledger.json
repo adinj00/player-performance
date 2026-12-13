@@ -1,0 +1,227 @@
+[
+  {
+    "surface": "dashboard light",
+    "url": "http://localhost:5173/?teamId=09a6c4b3-f569-4259-994c-bb1e1f4c6a7f&seasonId=b50ac989-a94a-4c6c-bc73-fef892d08f11",
+    "violations": []
+  },
+  {
+    "surface": "dashboard dark",
+    "url": "http://localhost:5173/?teamId=09a6c4b3-f569-4259-994c-bb1e1f4c6a7f&seasonId=b50ac989-a94a-4c6c-bc73-fef892d08f11",
+    "violations": []
+  },
+  {
+    "surface": "season dark invalid",
+    "url": "http://localhost:5173/settings/seasons",
+    "violations": []
+  },
+  {
+    "surface": "season dark mobile",
+    "url": "http://localhost:5173/settings/seasons",
+    "geometry": {
+      "width": 375.484375,
+      "padding": "18.69px",
+      "radius": "12px",
+      "title": "24.75px",
+      "footer": "0px"
+    },
+    "status": "Transient resize observation, superseded by settled geometry entries; not used for findings."
+  },
+  {
+    "surface": "statistics dark editable mobile",
+    "url": "http://localhost:5173/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+    "violations": []
+  },
+  {
+    "surface": "season dark mobile settled",
+    "url": "http://localhost:5173/settings/seasons",
+    "geometry": {
+      "viewport": 390,
+      "width": 358,
+      "padding": "16px",
+      "radius": "12px"
+    }
+  },
+  {
+    "surface": "season dark desktop settled",
+    "url": "http://localhost:5173/settings/seasons",
+    "geometry": {
+      "viewport": 1440,
+      "width": 384,
+      "padding": "20px",
+      "radius": "12px"
+    }
+  },
+  {
+    "surface": "season light desktop",
+    "url": "http://localhost:5173/settings/seasons",
+    "controls": [
+      {
+        "id": "setting-name",
+        "name": "",
+        "required": false,
+        "ariaRequired": null,
+        "height": 40,
+        "color": "rgb(15, 23, 42)",
+        "background": "rgb(246, 248, 251)",
+        "border": "1px solid rgb(120, 134, 155)"
+      },
+      {
+        "id": "start-date",
+        "name": "Odaberite datum",
+        "ariaRequired": null,
+        "height": 40,
+        "color": "rgb(15, 23, 42)",
+        "background": "rgb(226, 232, 242)",
+        "border": "1px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "id": "end-date",
+        "name": "Odaberite datum",
+        "ariaRequired": null,
+        "height": 40,
+        "color": "rgb(15, 23, 42)",
+        "background": "rgb(226, 232, 242)",
+        "border": "1px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "id": "",
+        "name": "Odustani",
+        "ariaRequired": null,
+        "height": 40,
+        "color": "rgb(15, 23, 42)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "1px solid rgb(120, 134, 155)"
+      },
+      {
+        "id": "",
+        "name": "Sačuvaj",
+        "ariaRequired": null,
+        "height": 40,
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(211, 19, 44)",
+        "border": "1px solid rgba(0, 0, 0, 0)"
+      },
+      {
+        "id": "",
+        "name": "Zatvori",
+        "ariaRequired": null,
+        "height": 32,
+        "color": "rgb(15, 23, 42)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "1px solid rgba(0, 0, 0, 0)"
+      }
+    ]
+  },
+  {
+    "surface": "season light mobile",
+    "url": "http://localhost:5173/settings/seasons",
+    "padding": "16px"
+  },
+  {
+    "surface": "dashboard dark populated",
+    "url": "http://localhost:5173/?teamId=09a6c4b3-f569-4259-994c-bb1e1f4c6a7f&seasonId=b50ac989-a94a-4c6c-bc73-fef892d08f11",
+    "actual": {
+      "heading": [
+        {
+          "text": "Kontrolna ploča",
+          "font": "\"Oswald Variable\", Oswald, ui-sans-serif, system-ui, sans-serif",
+          "size": "36px",
+          "line": "45px",
+          "weight": "400"
+        },
+        {
+          "text": "Posljednje utakmice",
+          "font": "\"Oswald Variable\", Oswald, ui-sans-serif, system-ui, sans-serif",
+          "size": "20px",
+          "line": "28px",
+          "weight": "500"
+        },
+        {
+          "text": "Izvještaji utakmica",
+          "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+          "size": "18px",
+          "line": "28px",
+          "weight": "600"
+        },
+        {
+          "text": "Upozorenja kvaliteta podataka",
+          "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+          "size": "18px",
+          "line": "28px",
+          "weight": "600"
+        }
+      ],
+      "card": [
+        {
+          "padding": "24px 0px",
+          "radius": "12px",
+          "border": "0px solid rgb(50, 60, 82)",
+          "bg": "rgb(29, 40, 64)"
+        },
+        {
+          "padding": "24px 0px",
+          "radius": "12px",
+          "border": "0px solid rgb(50, 60, 82)",
+          "bg": "rgb(29, 40, 64)"
+        }
+      ],
+      "chart": "Golovi u posljednjim utakmicamaGolovi u posljednjim utakmicama. Tablica ili lista iznad sadrži isti podatak.\n [data-chart=chart-_r_g_] {\n  --color-za: var(--primary);\n  --color-protiv: var(--chart-2);\n}\n\n\n.dark [data-chart=chart-_r_g_] {\n  --color-za: var(--primary);\n  --color-protiv: var(--chart-2);\n}\nFK VeležProtivnik01.12.2026.26.11.2026.25.11.2026.24.11.2026.23.11.2026.01234"
+    }
+  },
+  {
+    "surface": "auth manual measurements",
+    "url": "http://localhost:5173/sign-in",
+    "themes": [
+      "light",
+      "dark"
+    ],
+    "desktop": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "emailHeight": 40,
+      "passwordGroupHeight": 42,
+      "visibilityTarget": [
+        40,
+        40
+      ],
+      "recoveryTargetHeight": 20
+    },
+    "mobile": {
+      "viewport": [
+        390,
+        844
+      ],
+      "emailHeight": 44,
+      "passwordGroupHeight": 46,
+      "visibilityTarget": [
+        44,
+        44
+      ],
+      "recoveryTarget": [
+        316,
+        20
+      ]
+    },
+    "focus": {
+      "thickness": 2,
+      "offset": 2,
+      "light": "rgb(51, 65, 85)",
+      "dark": "rgb(241, 245, 249)",
+      "password": "One group outline, inner input none",
+      "visibility": "One button outline, inset 2px, group none",
+      "forcedColors": "System Highlight outline retained",
+      "emailGeometryStable": true
+    },
+    "required": {
+      "email": false,
+      "password": false,
+      "ariaRequired": null
+    },
+    "invalid": {
+      "emailDescription": "sign-in-email-error",
+      "passwordDescription": "sign-in-password-error"
+    }
+  }
+]

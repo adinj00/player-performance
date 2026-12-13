@@ -1,0 +1,3810 @@
+[
+  {
+    "name": "form /settings/teams light",
+    "status": "PASS",
+    "data": {
+      "before": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "setting-name",
+          "role": null,
+          "type": null,
+          "name": "Naziv*",
+          "required": true,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 138.25,
+          "width": 344
+        },
+        {
+          "tag": "BUTTON",
+          "id": "setting-tracking",
+          "role": "combobox",
+          "type": "button",
+          "name": "Nivo praćenja*",
+          "required": "true",
+          "invalid": "false",
+          "described": "setting-tracking-help",
+          "descriptions": [
+            {
+              "id": "setting-tracking-help",
+              "exists": true,
+              "text": "Osnovni obim praćenja i unosa podataka. Nivo određuje budući obim dostupnih podataka i tokova rada."
+            }
+          ],
+          "height": 40,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_v_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        }
+      ],
+      "after": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "setting-name",
+          "role": null,
+          "type": null,
+          "name": "Naziv*",
+          "required": true,
+          "invalid": "true",
+          "described": "setting-name-error",
+          "descriptions": [
+            {
+              "id": "setting-name-error",
+              "exists": true,
+              "text": "Unesite naziv."
+            }
+          ],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 138.25,
+          "width": 344
+        },
+        {
+          "tag": "BUTTON",
+          "id": "setting-tracking",
+          "role": "combobox",
+          "type": "button",
+          "name": "Nivo praćenja*",
+          "required": "true",
+          "invalid": "false",
+          "described": "setting-tracking-help",
+          "descriptions": [
+            {
+              "id": "setting-tracking-help",
+              "exists": true,
+              "text": "Osnovni obim praćenja i unosa podataka. Nivo određuje budući obim dostupnih podataka i tokova rada."
+            }
+          ],
+          "height": 40,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_v_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        }
+      ],
+      "focus": {
+        "id": "setting-name",
+        "role": null
+      },
+      "buttons": [
+        "synthetic-admin@example.testAdministrator",
+        "Nova selekcija",
+        "",
+        "",
+        "Deaktiviraj",
+        "Uredi",
+        "Arhiviraj",
+        "",
+        "",
+        "Deaktiviraj",
+        "Uredi",
+        "Arhiviraj",
+        "",
+        "",
+        "Deaktiviraj",
+        "Uredi",
+        "Arhiviraj",
+        "",
+        "",
+        "Deaktiviraj",
+        "Uredi",
+        "Arhiviraj",
+        "",
+        "",
+        "Deaktiviraj",
+        "Uredi",
+        "Arhiviraj",
+        "",
+        "",
+        "Deaktiviraj",
+        "Uredi",
+        "Arhiviraj",
+        "",
+        "",
+        "Deaktiviraj",
+        "Uredi",
+        "Arhiviraj",
+        "",
+        "",
+        "Deaktiviraj",
+        "Uredi",
+        "Arhiviraj"
+      ]
+    }
+  },
+  {
+    "name": "form /settings/seasons light",
+    "status": "PASS",
+    "data": {
+      "before": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "setting-name",
+          "role": null,
+          "type": null,
+          "name": "Naziv*",
+          "required": true,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        }
+      ],
+      "after": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "setting-name",
+          "role": null,
+          "type": null,
+          "name": "Naziv*",
+          "required": true,
+          "invalid": "true",
+          "described": "setting-name-error",
+          "descriptions": [
+            {
+              "id": "setting-name-error",
+              "exists": true,
+              "text": "Unesite naziv."
+            }
+          ],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 344
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 344
+        }
+      ],
+      "focus": {
+        "id": "setting-name",
+        "role": null
+      },
+      "buttons": [
+        "synthetic-admin@example.testAdministrator",
+        "Nova sezona",
+        "Uredi",
+        "Arhiviraj"
+      ]
+    }
+  },
+  {
+    "name": "form /matches light",
+    "status": "PASS",
+    "data": {
+      "before": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 308
+        },
+        {
+          "tag": "BUTTON",
+          "id": "seasonId",
+          "role": "combobox",
+          "type": "button",
+          "name": "Sezona*",
+          "required": "true",
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_91_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 308
+        },
+        {
+          "tag": "BUTTON",
+          "id": "competitionId",
+          "role": "combobox",
+          "type": "button",
+          "name": "Takmičenje*",
+          "required": "true",
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_94_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 308
+        },
+        {
+          "tag": "BUTTON",
+          "id": "teamId",
+          "role": "combobox",
+          "type": "button",
+          "name": "Selekcija*",
+          "required": "true",
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_97_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 308
+        },
+        {
+          "tag": "BUTTON",
+          "id": "opponentId",
+          "role": "combobox",
+          "type": "button",
+          "name": "Protivnik*",
+          "required": "true",
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_9a_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 308
+        },
+        {
+          "tag": "BUTTON",
+          "id": "venueId",
+          "role": "combobox",
+          "type": "button",
+          "name": "Mjesto",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_9d_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 308
+        },
+        {
+          "tag": "BUTTON",
+          "id": "locationType",
+          "role": "combobox",
+          "type": "button",
+          "name": "Lokacija*",
+          "required": "true",
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_9g_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 308
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 308
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "create-match-time",
+          "role": null,
+          "type": null,
+          "name": "Vrijeme početka*",
+          "required": true,
+          "invalid": "false",
+          "described": "create-match-time-help",
+          "descriptions": [
+            {
+              "id": "create-match-time-help",
+              "exists": true,
+              "text": "Koristite 24-satni format."
+            }
+          ],
+          "height": 40,
+          "width": 268,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 40
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "create-match-round",
+          "role": null,
+          "type": null,
+          "name": "Kolo / faza",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 308,
+          "autocomplete": ""
+        }
+      ],
+      "after": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 308
+        },
+        {
+          "tag": "BUTTON",
+          "id": "seasonId",
+          "role": "combobox",
+          "type": "button",
+          "name": "Sezona*",
+          "required": "true",
+          "invalid": "true",
+          "described": "seasonId-error",
+          "descriptions": [
+            {
+              "id": "seasonId-error",
+              "exists": true,
+              "text": "Odaberite sezonu."
+            }
+          ],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_91_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 308
+        },
+        {
+          "tag": "BUTTON",
+          "id": "competitionId",
+          "role": "combobox",
+          "type": "button",
+          "name": "Takmičenje*",
+          "required": "true",
+          "invalid": "true",
+          "described": "competitionId-error",
+          "descriptions": [
+            {
+              "id": "competitionId-error",
+              "exists": true,
+              "text": "Odaberite takmičenje."
+            }
+          ],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_94_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 308
+        },
+        {
+          "tag": "BUTTON",
+          "id": "teamId",
+          "role": "combobox",
+          "type": "button",
+          "name": "Selekcija*",
+          "required": "true",
+          "invalid": "true",
+          "described": "teamId-error",
+          "descriptions": [
+            {
+              "id": "teamId-error",
+              "exists": true,
+              "text": "Odaberite selekciju."
+            }
+          ],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_97_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 308
+        },
+        {
+          "tag": "BUTTON",
+          "id": "opponentId",
+          "role": "combobox",
+          "type": "button",
+          "name": "Protivnik*",
+          "required": "true",
+          "invalid": "true",
+          "described": "opponentId-error",
+          "descriptions": [
+            {
+              "id": "opponentId-error",
+              "exists": true,
+              "text": "Odaberite protivnika."
+            }
+          ],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_9a_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 308
+        },
+        {
+          "tag": "BUTTON",
+          "id": "venueId",
+          "role": "combobox",
+          "type": "button",
+          "name": "Mjesto",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_9d_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 308
+        },
+        {
+          "tag": "BUTTON",
+          "id": "locationType",
+          "role": "combobox",
+          "type": "button",
+          "name": "Lokacija*",
+          "required": "true",
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_9g_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 308
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 308
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "create-match-time",
+          "role": null,
+          "type": null,
+          "name": "Vrijeme početka*",
+          "required": true,
+          "invalid": "true",
+          "described": "create-match-time-help create-match-time-error",
+          "descriptions": [
+            {
+              "id": "create-match-time-help",
+              "exists": true,
+              "text": "Koristite 24-satni format."
+            },
+            {
+              "id": "create-match-time-error",
+              "exists": true,
+              "text": "Unesite vrijeme od 00:00 do 23:59."
+            }
+          ],
+          "height": 40,
+          "width": 268,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 40
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "create-match-round",
+          "role": null,
+          "type": null,
+          "name": "Kolo / faza",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 308,
+          "autocomplete": ""
+        }
+      ],
+      "focus": {
+        "id": "create-match-time",
+        "role": null
+      },
+      "buttons": [
+        "synthetic-admin@example.testAdministrator",
+        "Nova utakmica",
+        "Datum od",
+        "Datum do",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Prethodna"
+      ]
+    }
+  },
+  {
+    "name": "form /users light",
+    "status": "PASS",
+    "data": {
+      "before": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "invite-display-name",
+          "role": null,
+          "type": null,
+          "name": "Ime*",
+          "required": true,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "invite-email",
+          "role": null,
+          "type": "email",
+          "name": "E-mail*",
+          "required": true,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 96.25,
+          "width": 344
+        },
+        {
+          "tag": "BUTTON",
+          "id": "staff-role",
+          "role": "combobox",
+          "type": "button",
+          "name": "Uloga*",
+          "required": "true",
+          "invalid": null,
+          "described": "staff-role-help",
+          "descriptions": [
+            {
+              "id": "staff-role-help",
+              "exists": true,
+              "text": "Odaberite eksplicitne dozvole i pristup timovima."
+            }
+          ],
+          "height": 40,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_1a_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "role": null,
+          "type": "checkbox",
+          "name": "Može verifikovati izvještaje",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "role": null,
+          "type": "checkbox",
+          "name": "Može importovati podatke",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "role": null,
+          "type": "checkbox",
+          "name": "Može pregledati medicinske detalje",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "BUTTON",
+          "id": "staff-team-scope",
+          "role": "combobox",
+          "type": "button",
+          "name": "Obim timova*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_1m_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        }
+      ],
+      "after": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "invite-display-name",
+          "role": null,
+          "type": null,
+          "name": "Ime*",
+          "required": true,
+          "invalid": "true",
+          "described": "invite-display-name-error",
+          "descriptions": [
+            {
+              "id": "invite-display-name-error",
+              "exists": true,
+              "text": "Unesite ime."
+            }
+          ],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "invite-email",
+          "role": null,
+          "type": "email",
+          "name": "E-mail*",
+          "required": true,
+          "invalid": "true",
+          "described": "invite-email-error",
+          "descriptions": [
+            {
+              "id": "invite-email-error",
+              "exists": true,
+              "text": "Unesite ispravnu e-mail adresu."
+            }
+          ],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 96.25,
+          "width": 344
+        },
+        {
+          "tag": "BUTTON",
+          "id": "staff-role",
+          "role": "combobox",
+          "type": "button",
+          "name": "Uloga*",
+          "required": "true",
+          "invalid": null,
+          "described": "staff-role-help",
+          "descriptions": [
+            {
+              "id": "staff-role-help",
+              "exists": true,
+              "text": "Odaberite eksplicitne dozvole i pristup timovima."
+            }
+          ],
+          "height": 40,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_1a_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "role": null,
+          "type": "checkbox",
+          "name": "Može verifikovati izvještaje",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "role": null,
+          "type": "checkbox",
+          "name": "Može importovati podatke",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "role": null,
+          "type": "checkbox",
+          "name": "Može pregledati medicinske detalje",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "BUTTON",
+          "id": "staff-team-scope",
+          "role": "combobox",
+          "type": "button",
+          "name": "Obim timova*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_1m_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        }
+      ],
+      "focus": {
+        "id": "invite-display-name",
+        "role": null
+      },
+      "buttons": [
+        "synthetic-admin@example.testAdministrator",
+        "Pozovi korisnika",
+        "",
+        "",
+        ""
+      ]
+    }
+  },
+  {
+    "name": "form /availability light",
+    "status": "PASS",
+    "data": {
+      "needsProbe": true,
+      "buttons": [
+        "synthetic-admin@example.testAdministrator"
+      ]
+    }
+  },
+  {
+    "name": "form /media light",
+    "status": "UNRESOLVED",
+    "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').locator('button[type=submit]')\u001b[22m\n\u001b[2m    - locator resolved to <button disabled tabindex=\"0\" type=\"submit\" data-disabled=\"\" data-slot=\"button\" class=\"app-control group/button inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border px-4 py-1 text-center text-sm transition-colors select-none disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground aria-disabled:bg-muted aria-disabled:text-muted-foreground aria-invalid:border-destructive data-disabled:bg-muted data-disabled:text-muted-foreground [&_svg]:pointer-events-none [&_sv…>Učitaj</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    57 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not enabled\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at USER_PROFILE\\.codex\\visualizations\\2026\\12\\08\\01a2560e-481f-7552-8b5e-9f7a1f17c0c7\\staff.cjs:22:425\n    at async check (C:\\Use"
+  },
+  {
+    "name": "form /settings/teams dark",
+    "status": "PASS",
+    "data": {
+      "before": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "setting-name",
+          "role": null,
+          "type": null,
+          "name": "Naziv*",
+          "required": true,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 138.25,
+          "width": 344
+        },
+        {
+          "tag": "BUTTON",
+          "id": "setting-tracking",
+          "role": "combobox",
+          "type": "button",
+          "name": "Nivo praćenja*",
+          "required": "true",
+          "invalid": "false",
+          "described": "setting-tracking-help",
+          "descriptions": [
+            {
+              "id": "setting-tracking-help",
+              "exists": true,
+              "text": "Osnovni obim praćenja i unosa podataka. Nivo određuje budući obim dostupnih podataka i tokova rada."
+            }
+          ],
+          "height": 40,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_v_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        }
+      ],
+      "after": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "setting-name",
+          "role": null,
+          "type": null,
+          "name": "Naziv*",
+          "required": true,
+          "invalid": "true",
+          "described": "setting-name-error",
+          "descriptions": [
+            {
+              "id": "setting-name-error",
+              "exists": true,
+              "text": "Unesite naziv."
+            }
+          ],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 138.25,
+          "width": 344
+        },
+        {
+          "tag": "BUTTON",
+          "id": "setting-tracking",
+          "role": "combobox",
+          "type": "button",
+          "name": "Nivo praćenja*",
+          "required": "true",
+          "invalid": "false",
+          "described": "setting-tracking-help",
+          "descriptions": [
+            {
+              "id": "setting-tracking-help",
+              "exists": true,
+              "text": "Osnovni obim praćenja i unosa podataka. Nivo određuje budući obim dostupnih podataka i tokova rada."
+            }
+          ],
+          "height": 40,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_v_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        }
+      ],
+      "focus": {
+        "id": "setting-name",
+        "role": null
+      },
+      "buttons": [
+        "synthetic-admin@example.testAdministrator",
+        "Nova selekcija",
+        "",
+        "",
+        "Deaktiviraj",
+        "Uredi",
+        "Arhiviraj",
+        "",
+        "",
+        "Deaktiviraj",
+        "Uredi",
+        "Arhiviraj",
+        "",
+        "",
+        "Deaktiviraj",
+        "Uredi",
+        "Arhiviraj",
+        "",
+        "",
+        "Deaktiviraj",
+        "Uredi",
+        "Arhiviraj",
+        "",
+        "",
+        "Deaktiviraj",
+        "Uredi",
+        "Arhiviraj",
+        "",
+        "",
+        "Deaktiviraj",
+        "Uredi",
+        "Arhiviraj",
+        "",
+        "",
+        "Deaktiviraj",
+        "Uredi",
+        "Arhiviraj",
+        "",
+        "",
+        "Deaktiviraj",
+        "Uredi",
+        "Arhiviraj"
+      ]
+    }
+  },
+  {
+    "name": "form /settings/seasons dark",
+    "status": "PASS",
+    "data": {
+      "before": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "setting-name",
+          "role": null,
+          "type": null,
+          "name": "Naziv*",
+          "required": true,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        }
+      ],
+      "after": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "setting-name",
+          "role": null,
+          "type": null,
+          "name": "Naziv*",
+          "required": true,
+          "invalid": "true",
+          "described": "setting-name-error",
+          "descriptions": [
+            {
+              "id": "setting-name-error",
+              "exists": true,
+              "text": "Unesite naziv."
+            }
+          ],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 344
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 344
+        }
+      ],
+      "focus": {
+        "id": "setting-name",
+        "role": null
+      },
+      "buttons": [
+        "synthetic-admin@example.testAdministrator",
+        "Nova sezona",
+        "Uredi",
+        "Arhiviraj"
+      ]
+    }
+  },
+  {
+    "name": "form /matches dark",
+    "status": "PASS",
+    "data": {
+      "before": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 308
+        },
+        {
+          "tag": "BUTTON",
+          "id": "seasonId",
+          "role": "combobox",
+          "type": "button",
+          "name": "Sezona*",
+          "required": "true",
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_91_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 308
+        },
+        {
+          "tag": "BUTTON",
+          "id": "competitionId",
+          "role": "combobox",
+          "type": "button",
+          "name": "Takmičenje*",
+          "required": "true",
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_94_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 308
+        },
+        {
+          "tag": "BUTTON",
+          "id": "teamId",
+          "role": "combobox",
+          "type": "button",
+          "name": "Selekcija*",
+          "required": "true",
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_97_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 308
+        },
+        {
+          "tag": "BUTTON",
+          "id": "opponentId",
+          "role": "combobox",
+          "type": "button",
+          "name": "Protivnik*",
+          "required": "true",
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_9a_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 308
+        },
+        {
+          "tag": "BUTTON",
+          "id": "venueId",
+          "role": "combobox",
+          "type": "button",
+          "name": "Mjesto",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_9d_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 308
+        },
+        {
+          "tag": "BUTTON",
+          "id": "locationType",
+          "role": "combobox",
+          "type": "button",
+          "name": "Lokacija*",
+          "required": "true",
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_9g_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 308
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 308
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "create-match-time",
+          "role": null,
+          "type": null,
+          "name": "Vrijeme početka*",
+          "required": true,
+          "invalid": "false",
+          "described": "create-match-time-help",
+          "descriptions": [
+            {
+              "id": "create-match-time-help",
+              "exists": true,
+              "text": "Koristite 24-satni format."
+            }
+          ],
+          "height": 40,
+          "width": 268,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 40
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "create-match-round",
+          "role": null,
+          "type": null,
+          "name": "Kolo / faza",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 308,
+          "autocomplete": ""
+        }
+      ],
+      "after": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 308
+        },
+        {
+          "tag": "BUTTON",
+          "id": "seasonId",
+          "role": "combobox",
+          "type": "button",
+          "name": "Sezona*",
+          "required": "true",
+          "invalid": "true",
+          "described": "seasonId-error",
+          "descriptions": [
+            {
+              "id": "seasonId-error",
+              "exists": true,
+              "text": "Odaberite sezonu."
+            }
+          ],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_91_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 308
+        },
+        {
+          "tag": "BUTTON",
+          "id": "competitionId",
+          "role": "combobox",
+          "type": "button",
+          "name": "Takmičenje*",
+          "required": "true",
+          "invalid": "true",
+          "described": "competitionId-error",
+          "descriptions": [
+            {
+              "id": "competitionId-error",
+              "exists": true,
+              "text": "Odaberite takmičenje."
+            }
+          ],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_94_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 308
+        },
+        {
+          "tag": "BUTTON",
+          "id": "teamId",
+          "role": "combobox",
+          "type": "button",
+          "name": "Selekcija*",
+          "required": "true",
+          "invalid": "true",
+          "described": "teamId-error",
+          "descriptions": [
+            {
+              "id": "teamId-error",
+              "exists": true,
+              "text": "Odaberite selekciju."
+            }
+          ],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_97_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 308
+        },
+        {
+          "tag": "BUTTON",
+          "id": "opponentId",
+          "role": "combobox",
+          "type": "button",
+          "name": "Protivnik*",
+          "required": "true",
+          "invalid": "true",
+          "described": "opponentId-error",
+          "descriptions": [
+            {
+              "id": "opponentId-error",
+              "exists": true,
+              "text": "Odaberite protivnika."
+            }
+          ],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_9a_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 308
+        },
+        {
+          "tag": "BUTTON",
+          "id": "venueId",
+          "role": "combobox",
+          "type": "button",
+          "name": "Mjesto",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_9d_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 308
+        },
+        {
+          "tag": "BUTTON",
+          "id": "locationType",
+          "role": "combobox",
+          "type": "button",
+          "name": "Lokacija*",
+          "required": "true",
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_9g_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 308
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 308
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "create-match-time",
+          "role": null,
+          "type": null,
+          "name": "Vrijeme početka*",
+          "required": true,
+          "invalid": "true",
+          "described": "create-match-time-help create-match-time-error",
+          "descriptions": [
+            {
+              "id": "create-match-time-help",
+              "exists": true,
+              "text": "Koristite 24-satni format."
+            },
+            {
+              "id": "create-match-time-error",
+              "exists": true,
+              "text": "Unesite vrijeme od 00:00 do 23:59."
+            }
+          ],
+          "height": 40,
+          "width": 268,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 40
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 308
+        },
+        {
+          "tag": "INPUT",
+          "id": "create-match-round",
+          "role": null,
+          "type": null,
+          "name": "Kolo / faza",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 308,
+          "autocomplete": ""
+        }
+      ],
+      "focus": {
+        "id": "create-match-time",
+        "role": null
+      },
+      "buttons": [
+        "synthetic-admin@example.testAdministrator",
+        "Nova utakmica",
+        "Datum od",
+        "Datum do",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Prethodna"
+      ]
+    }
+  },
+  {
+    "name": "form /users dark",
+    "status": "PASS",
+    "data": {
+      "before": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "invite-display-name",
+          "role": null,
+          "type": null,
+          "name": "Ime*",
+          "required": true,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "invite-email",
+          "role": null,
+          "type": "email",
+          "name": "E-mail*",
+          "required": true,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 96.25,
+          "width": 344
+        },
+        {
+          "tag": "BUTTON",
+          "id": "staff-role",
+          "role": "combobox",
+          "type": "button",
+          "name": "Uloga*",
+          "required": "true",
+          "invalid": null,
+          "described": "staff-role-help",
+          "descriptions": [
+            {
+              "id": "staff-role-help",
+              "exists": true,
+              "text": "Odaberite eksplicitne dozvole i pristup timovima."
+            }
+          ],
+          "height": 40,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_1a_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "role": null,
+          "type": "checkbox",
+          "name": "Može verifikovati izvještaje",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "role": null,
+          "type": "checkbox",
+          "name": "Može importovati podatke",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "role": null,
+          "type": "checkbox",
+          "name": "Može pregledati medicinske detalje",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "BUTTON",
+          "id": "staff-team-scope",
+          "role": "combobox",
+          "type": "button",
+          "name": "Obim timova*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_1m_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        }
+      ],
+      "after": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "invite-display-name",
+          "role": null,
+          "type": null,
+          "name": "Ime*",
+          "required": true,
+          "invalid": "true",
+          "described": "invite-display-name-error",
+          "descriptions": [
+            {
+              "id": "invite-display-name-error",
+              "exists": true,
+              "text": "Unesite ime."
+            }
+          ],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "invite-email",
+          "role": null,
+          "type": "email",
+          "name": "E-mail*",
+          "required": true,
+          "invalid": "true",
+          "described": "invite-email-error",
+          "descriptions": [
+            {
+              "id": "invite-email-error",
+              "exists": true,
+              "text": "Unesite ispravnu e-mail adresu."
+            }
+          ],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 96.25,
+          "width": 344
+        },
+        {
+          "tag": "BUTTON",
+          "id": "staff-role",
+          "role": "combobox",
+          "type": "button",
+          "name": "Uloga*",
+          "required": "true",
+          "invalid": null,
+          "described": "staff-role-help",
+          "descriptions": [
+            {
+              "id": "staff-role-help",
+              "exists": true,
+              "text": "Odaberite eksplicitne dozvole i pristup timovima."
+            }
+          ],
+          "height": 40,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_1a_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "role": null,
+          "type": "checkbox",
+          "name": "Može verifikovati izvještaje",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "role": null,
+          "type": "checkbox",
+          "name": "Može importovati podatke",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "INPUT",
+          "id": "",
+          "role": null,
+          "type": "checkbox",
+          "name": "Može pregledati medicinske detalje",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "BUTTON",
+          "id": "staff-team-scope",
+          "role": "combobox",
+          "type": "button",
+          "name": "Obim timova*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_1m_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        }
+      ],
+      "focus": {
+        "id": "invite-display-name",
+        "role": null
+      },
+      "buttons": [
+        "synthetic-admin@example.testAdministrator",
+        "Pozovi korisnika",
+        "",
+        "",
+        ""
+      ]
+    }
+  },
+  {
+    "name": "form /availability dark",
+    "status": "PASS",
+    "data": {
+      "needsProbe": true,
+      "buttons": [
+        "synthetic-admin@example.testAdministrator"
+      ]
+    }
+  },
+  {
+    "name": "form /media dark",
+    "status": "UNRESOLVED",
+    "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').locator('button[type=submit]')\u001b[22m\n\u001b[2m    - locator resolved to <button disabled tabindex=\"0\" type=\"submit\" data-disabled=\"\" data-slot=\"button\" class=\"app-control group/button inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border px-4 py-1 text-center text-sm transition-colors select-none disabled:pointer-events-none disabled:bg-muted disabled:text-muted-foreground aria-disabled:bg-muted aria-disabled:text-muted-foreground aria-invalid:border-destructive data-disabled:bg-muted data-disabled:text-muted-foreground [&_svg]:pointer-events-none [&_sv…>Učitaj</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    57 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not enabled\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at USER_PROFILE\\.codex\\visualizations\\2026\\12\\08\\01a2560e-481f-7552-8b5e-9f7a1f17c0c7\\staff.cjs:22:425\n    at async check (C:\\Use"
+  },
+  {
+    "name": "breadcrumb /matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf light 1440",
+    "status": "PASS",
+    "data": {
+      "label": "Putanja stranice",
+      "text": "Kontrolna ploča\nUtakmice\nGA provjera selekcije – GA protivnik",
+      "leaf": [
+        {
+          "tag": "SPAN",
+          "tab": -1,
+          "role": null,
+          "href": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Kontrolna ploča",
+          "href": "/",
+          "visible": true
+        },
+        {
+          "text": "Utakmice",
+          "href": "/matches",
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "breadcrumb /players/70136836-497a-4e6c-8a33-2b250219bbf4 light 1440",
+    "status": "PASS",
+    "data": {
+      "label": "Putanja stranice",
+      "text": "Kontrolna ploča\nIgrači\nEmir Drugi golman",
+      "leaf": [
+        {
+          "tag": "SPAN",
+          "tab": -1,
+          "role": null,
+          "href": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Kontrolna ploča",
+          "href": "/",
+          "visible": true
+        },
+        {
+          "text": "Igrači",
+          "href": "/players",
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "breadcrumb /settings/seasons light 1440",
+    "status": "PASS",
+    "data": {
+      "label": "Putanja stranice",
+      "text": "Kontrolna ploča\nPostavke\nSezone",
+      "leaf": [
+        {
+          "tag": "SPAN",
+          "tab": -1,
+          "role": null,
+          "href": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Kontrolna ploča",
+          "href": "/",
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "breadcrumb /matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf light 767",
+    "status": "PASS",
+    "data": {
+      "label": "Putanja stranice",
+      "text": "Utakmice\nGA provjera selekcije – GA protivnik",
+      "leaf": [
+        {
+          "tag": "SPAN",
+          "tab": -1,
+          "role": null,
+          "href": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Kontrolna ploča",
+          "href": "/",
+          "visible": false
+        },
+        {
+          "text": "Utakmice",
+          "href": "/matches",
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "breadcrumb /players/70136836-497a-4e6c-8a33-2b250219bbf4 light 767",
+    "status": "PASS",
+    "data": {
+      "label": "Putanja stranice",
+      "text": "Igrači\nEmir Drugi golman",
+      "leaf": [
+        {
+          "tag": "SPAN",
+          "tab": -1,
+          "role": null,
+          "href": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Kontrolna ploča",
+          "href": "/",
+          "visible": false
+        },
+        {
+          "text": "Igrači",
+          "href": "/players",
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "breadcrumb /settings/seasons light 767",
+    "status": "PASS",
+    "data": {
+      "label": "Putanja stranice",
+      "text": "Postavke\nSezone",
+      "leaf": [
+        {
+          "tag": "SPAN",
+          "tab": -1,
+          "role": null,
+          "href": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Kontrolna ploča",
+          "href": "/",
+          "visible": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "breadcrumb /matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf light 768",
+    "status": "PASS",
+    "data": {
+      "label": "Putanja stranice",
+      "text": "Kontrolna ploča\nUtakmice\nGA provjera selekcije – GA protivnik",
+      "leaf": [
+        {
+          "tag": "SPAN",
+          "tab": -1,
+          "role": null,
+          "href": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Kontrolna ploča",
+          "href": "/",
+          "visible": true
+        },
+        {
+          "text": "Utakmice",
+          "href": "/matches",
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "breadcrumb /players/70136836-497a-4e6c-8a33-2b250219bbf4 light 768",
+    "status": "PASS",
+    "data": {
+      "label": "Putanja stranice",
+      "text": "Kontrolna ploča\nIgrači\nEmir Drugi golman",
+      "leaf": [
+        {
+          "tag": "SPAN",
+          "tab": -1,
+          "role": null,
+          "href": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Kontrolna ploča",
+          "href": "/",
+          "visible": true
+        },
+        {
+          "text": "Igrači",
+          "href": "/players",
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "breadcrumb /settings/seasons light 768",
+    "status": "PASS",
+    "data": {
+      "label": "Putanja stranice",
+      "text": "Kontrolna ploča\nPostavke\nSezone",
+      "leaf": [
+        {
+          "tag": "SPAN",
+          "tab": -1,
+          "role": null,
+          "href": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Kontrolna ploča",
+          "href": "/",
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "breadcrumb /matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf light 320",
+    "status": "PASS",
+    "data": {
+      "label": "Putanja stranice",
+      "text": "Utakmice\nGA provjera selekcije – GA protivnik",
+      "leaf": [
+        {
+          "tag": "SPAN",
+          "tab": -1,
+          "role": null,
+          "href": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Kontrolna ploča",
+          "href": "/",
+          "visible": false
+        },
+        {
+          "text": "Utakmice",
+          "href": "/matches",
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "breadcrumb /players/70136836-497a-4e6c-8a33-2b250219bbf4 light 320",
+    "status": "PASS",
+    "data": {
+      "label": "Putanja stranice",
+      "text": "Igrači\nEmir Drugi golman",
+      "leaf": [
+        {
+          "tag": "SPAN",
+          "tab": -1,
+          "role": null,
+          "href": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Kontrolna ploča",
+          "href": "/",
+          "visible": false
+        },
+        {
+          "text": "Igrači",
+          "href": "/players",
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "breadcrumb /settings/seasons light 320",
+    "status": "PASS",
+    "data": {
+      "label": "Putanja stranice",
+      "text": "Postavke\nSezone",
+      "leaf": [
+        {
+          "tag": "SPAN",
+          "tab": -1,
+          "role": null,
+          "href": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Kontrolna ploča",
+          "href": "/",
+          "visible": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "breadcrumb /matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf dark 1440",
+    "status": "PASS",
+    "data": {
+      "label": "Putanja stranice",
+      "text": "Kontrolna ploča\nUtakmice\nGA provjera selekcije – GA protivnik",
+      "leaf": [
+        {
+          "tag": "SPAN",
+          "tab": -1,
+          "role": null,
+          "href": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Kontrolna ploča",
+          "href": "/",
+          "visible": true
+        },
+        {
+          "text": "Utakmice",
+          "href": "/matches",
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "breadcrumb /players/70136836-497a-4e6c-8a33-2b250219bbf4 dark 1440",
+    "status": "PASS",
+    "data": {
+      "label": "Putanja stranice",
+      "text": "Kontrolna ploča\nIgrači\nEmir Drugi golman",
+      "leaf": [
+        {
+          "tag": "SPAN",
+          "tab": -1,
+          "role": null,
+          "href": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Kontrolna ploča",
+          "href": "/",
+          "visible": true
+        },
+        {
+          "text": "Igrači",
+          "href": "/players",
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "breadcrumb /settings/seasons dark 1440",
+    "status": "PASS",
+    "data": {
+      "label": "Putanja stranice",
+      "text": "Kontrolna ploča\nPostavke\nSezone",
+      "leaf": [
+        {
+          "tag": "SPAN",
+          "tab": -1,
+          "role": null,
+          "href": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Kontrolna ploča",
+          "href": "/",
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "breadcrumb /matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf dark 767",
+    "status": "PASS",
+    "data": {
+      "label": "Putanja stranice",
+      "text": "Utakmice\nGA provjera selekcije – GA protivnik",
+      "leaf": [
+        {
+          "tag": "SPAN",
+          "tab": -1,
+          "role": null,
+          "href": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Kontrolna ploča",
+          "href": "/",
+          "visible": false
+        },
+        {
+          "text": "Utakmice",
+          "href": "/matches",
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "breadcrumb /players/70136836-497a-4e6c-8a33-2b250219bbf4 dark 767",
+    "status": "PASS",
+    "data": {
+      "label": "Putanja stranice",
+      "text": "Igrači\nEmir Drugi golman",
+      "leaf": [
+        {
+          "tag": "SPAN",
+          "tab": -1,
+          "role": null,
+          "href": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Kontrolna ploča",
+          "href": "/",
+          "visible": false
+        },
+        {
+          "text": "Igrači",
+          "href": "/players",
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "breadcrumb /settings/seasons dark 767",
+    "status": "PASS",
+    "data": {
+      "label": "Putanja stranice",
+      "text": "Postavke\nSezone",
+      "leaf": [
+        {
+          "tag": "SPAN",
+          "tab": -1,
+          "role": null,
+          "href": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Kontrolna ploča",
+          "href": "/",
+          "visible": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "breadcrumb /matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf dark 768",
+    "status": "PASS",
+    "data": {
+      "label": "Putanja stranice",
+      "text": "Kontrolna ploča\nUtakmice\nGA provjera selekcije – GA protivnik",
+      "leaf": [
+        {
+          "tag": "SPAN",
+          "tab": -1,
+          "role": null,
+          "href": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Kontrolna ploča",
+          "href": "/",
+          "visible": true
+        },
+        {
+          "text": "Utakmice",
+          "href": "/matches",
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "breadcrumb /players/70136836-497a-4e6c-8a33-2b250219bbf4 dark 768",
+    "status": "PASS",
+    "data": {
+      "label": "Putanja stranice",
+      "text": "Kontrolna ploča\nIgrači\nEmir Drugi golman",
+      "leaf": [
+        {
+          "tag": "SPAN",
+          "tab": -1,
+          "role": null,
+          "href": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Kontrolna ploča",
+          "href": "/",
+          "visible": true
+        },
+        {
+          "text": "Igrači",
+          "href": "/players",
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "breadcrumb /settings/seasons dark 768",
+    "status": "PASS",
+    "data": {
+      "label": "Putanja stranice",
+      "text": "Kontrolna ploča\nPostavke\nSezone",
+      "leaf": [
+        {
+          "tag": "SPAN",
+          "tab": -1,
+          "role": null,
+          "href": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Kontrolna ploča",
+          "href": "/",
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "breadcrumb /matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf dark 320",
+    "status": "PASS",
+    "data": {
+      "label": "Putanja stranice",
+      "text": "Utakmice\nGA provjera selekcije – GA protivnik",
+      "leaf": [
+        {
+          "tag": "SPAN",
+          "tab": -1,
+          "role": null,
+          "href": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Kontrolna ploča",
+          "href": "/",
+          "visible": false
+        },
+        {
+          "text": "Utakmice",
+          "href": "/matches",
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "breadcrumb /players/70136836-497a-4e6c-8a33-2b250219bbf4 dark 320",
+    "status": "PASS",
+    "data": {
+      "label": "Putanja stranice",
+      "text": "Igrači\nEmir Drugi golman",
+      "leaf": [
+        {
+          "tag": "SPAN",
+          "tab": -1,
+          "role": null,
+          "href": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Kontrolna ploča",
+          "href": "/",
+          "visible": false
+        },
+        {
+          "text": "Igrači",
+          "href": "/players",
+          "visible": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "breadcrumb /settings/seasons dark 320",
+    "status": "PASS",
+    "data": {
+      "label": "Putanja stranice",
+      "text": "Postavke\nSezone",
+      "leaf": [
+        {
+          "tag": "SPAN",
+          "tab": -1,
+          "role": null,
+          "href": null
+        }
+      ],
+      "links": [
+        {
+          "text": "Kontrolna ploča",
+          "href": "/",
+          "visible": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "URL paging /media light",
+    "status": "UNRESOLVED",
+    "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'http://localhost:5173/settings/seasons'\n- 'http://localhost:5173/media?teamId=09a6c4b3-f569-4259-994c-bb1e1f4c6a7f&unrelated=keep'\n\n    at USER_PROFILE\\.codex\\visualizations\\2026\\12\\08\\01a2560e-481f-7552-8b5e-9f7a1f17c0c7\\staff.cjs:27:922\n    at async check (USER_PROFILE\\.codex\\visualizations\\2026\\12\\08\\01a2560e-481f-7552-8b5e-9f7a1f17c0c7\\staff.cjs:9:106)\n    at async USER_PROFILE\\.codex\\visualizations\\2026\\12\\08\\01a2560e-481f-7552-8b5e-9f7a1f17c0c7\\staff.cjs:26:81"
+  },
+  {
+    "name": "URL paging /match-reports light",
+    "status": "UNRESOLVED",
+    "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'http://localhost:5173/settings/seasons'\n- 'http://localhost:5173/match-reports?teamId=09a6c4b3-f569-4259-994c-bb1e1f4c6a7f&unrelated=keep'\n\n    at USER_PROFILE\\.codex\\visualizations\\2026\\12\\08\\01a2560e-481f-7552-8b5e-9f7a1f17c0c7\\staff.cjs:27:922\n    at async check (USER_PROFILE\\.codex\\visualizations\\2026\\12\\08\\01a2560e-481f-7552-8b5e-9f7a1f17c0c7\\staff.cjs:9:106)\n    at async USER_PROFILE\\.codex\\visualizations\\2026\\12\\08\\01a2560e-481f-7552-8b5e-9f7a1f17c0c7\\staff.cjs:26:81"
+  },
+  {
+    "name": "URL paging /media dark",
+    "status": "UNRESOLVED",
+    "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'http://localhost:5173/settings/seasons'\n- 'http://localhost:5173/media?teamId=09a6c4b3-f569-4259-994c-bb1e1f4c6a7f&unrelated=keep'\n\n    at USER_PROFILE\\.codex\\visualizations\\2026\\12\\08\\01a2560e-481f-7552-8b5e-9f7a1f17c0c7\\staff.cjs:27:922\n    at async check (USER_PROFILE\\.codex\\visualizations\\2026\\12\\08\\01a2560e-481f-7552-8b5e-9f7a1f17c0c7\\staff.cjs:9:106)\n    at async USER_PROFILE\\.codex\\visualizations\\2026\\12\\08\\01a2560e-481f-7552-8b5e-9f7a1f17c0c7\\staff.cjs:26:81"
+  },
+  {
+    "name": "URL paging /match-reports dark",
+    "status": "UNRESOLVED",
+    "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'http://localhost:5173/settings/seasons'\n- 'http://localhost:5173/match-reports?teamId=09a6c4b3-f569-4259-994c-bb1e1f4c6a7f&unrelated=keep'\n\n    at USER_PROFILE\\.codex\\visualizations\\2026\\12\\08\\01a2560e-481f-7552-8b5e-9f7a1f17c0c7\\staff.cjs:27:922\n    at async check (USER_PROFILE\\.codex\\visualizations\\2026\\12\\08\\01a2560e-481f-7552-8b5e-9f7a1f17c0c7\\staff.cjs:9:106)\n    at async USER_PROFILE\\.codex\\visualizations\\2026\\12\\08\\01a2560e-481f-7552-8b5e-9f7a1f17c0c7\\staff.cjs:26:81"
+  },
+  {
+    "name": "statistics scroll draft and save light",
+    "status": "PASS",
+    "data": {
+      "before": {
+        "y": 300,
+        "x": 310,
+        "route": "/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+        "values": [
+          "11",
+          ""
+        ]
+      },
+      "opened": {
+        "y": 300,
+        "x": 310,
+        "route": "/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+        "values": [
+          "11",
+          ""
+        ]
+      },
+      "after": {
+        "y": 300,
+        "x": 310,
+        "route": "/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+        "values": [
+          "11",
+          ""
+        ]
+      },
+      "saved": "11",
+      "cleared": ""
+    }
+  },
+  {
+    "name": "statistics scroll draft and save dark",
+    "status": "PASS",
+    "data": {
+      "before": {
+        "y": 300,
+        "x": 310,
+        "route": "/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+        "values": [
+          "12",
+          ""
+        ]
+      },
+      "opened": {
+        "y": 300,
+        "x": 310,
+        "route": "/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+        "values": [
+          "12",
+          ""
+        ]
+      },
+      "after": {
+        "y": 300,
+        "x": 310,
+        "route": "/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+        "values": [
+          "12",
+          ""
+        ]
+      },
+      "saved": "12",
+      "cleared": ""
+    }
+  },
+  {
+    "name": "inventory route discovery",
+    "status": "PASS",
+    "data": {
+      "buttons": [
+        "",
+        "Učitaj fajl",
+        "Dodaj vanjsku referencu",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Prethodna"
+      ],
+      "links": [
+        "Preskoči na glavni sadržaj",
+        "GA pregled 26",
+        "GA pregled 25",
+        "GA pregled 24",
+        "GA pregled 23",
+        "GA pregled 22",
+        "GA pregled 21",
+        "GA pregled 20",
+        "GA pregled 19",
+        "GA pregled 18",
+        "GA pregled 17",
+        "GA pregled 16",
+        "GA pregled 15",
+        "GA pregled 14",
+        "GA pregled 13",
+        "GA pregled 12",
+        "GA pregled 11",
+        "GA pregled 10",
+        "GA pregled 9",
+        "GA pregled 8",
+        "GA pregled 7",
+        "GA pregled 6",
+        "GA pregled 5",
+        "GA pregled 4",
+        "GA pregled 3",
+        "GA pregled 2",
+        "Sljedeća"
+      ],
+      "text": "Medijateka\n\nUčitani fajlovi i vanjske reference za selekcije.\n\nUčitaj fajl\nDodaj vanjsku referencu\nSelekcija\nSve selekcije\nKategorija\nSve kategorije\nIzvor\nSvi izvori\nPrikaži arhivirane\nNaziv\tSelekcija\tKategorija\tIzvor\tDatoteka / domena\tVeličina\t\nGA pregled 26\n\tGA provjera selekcije\tDokument\tVanjska referenca\texample.invalid\t—\t\n\nGA pregled 25\n\tGA provjera selekcije\tDokument\tVanjska referenca\texample.invalid\t—\t\n\nGA pregled 24\n\tGA provjera selekcije\tDokument\tVanjska referenca\texample.invalid\t—\t\n\nGA pregled 23\n\tGA provjera selekcije\tDokument\tVanjska referenca\texample.invalid\t—\t\n\nGA pregled 22\n\tGA provjera selekcije\tDokument\tVanjska referenca\texample.invalid\t—\t\n\nGA pregled 21\n\tGA provjera selekcije\tDokument\tVanjska referenca\texample.invalid\t—\t\n\nGA pregled 20\n\tGA provjera selekcije\tDokument\tVanjska referenca\texample.invalid\t—\t\n\nGA pregled 19\n\tGA provjera selekcije\tDokument\tVanjska referenca\texample.invalid\t—\t\n\nGA pregled 18\n\tGA provjera selekcije\tDokument\tVanjska referenca\texample.invalid\t—\t\n\nGA pregled 17\n\tGA provjera selekcije\tDokument\tVanjska referenca\texample.invalid\t—\t\n\nGA pregled 16\n\tGA provjera selekcije\tDokument\tVanjska referenca\texample.invalid\t—\t\n\nGA pregled 15\n\tGA provjera selekcije\tDokument\tVanjska referenca\texample.invalid\t—\t\n\nGA pregled 14\n\tGA provjera selekcije\tDokument\tVanjska referenca\texample.invalid\t—\t\n\nGA pregled 13\n\tGA provjera selekcije\tDokument\tVanjska referenca\texample.invalid\t—\t\n\nGA pregled 12\n\tGA provjera selekcije\tDokument\tVanjska referenca\texample.invalid\t—\t\n\nGA pregled 11\n\tGA provjera selekcije\tDokument\tVanjska referenca\texample.invalid\t—\t\n\nGA pregled 10\n\tGA provjera selekcije\tDokument\tVanjska referenca\texample.invalid\t—\t\n\nGA pregled 9\n\tGA provjera selekcije\tDokument\tVanjska referenca\texample.invalid\t—\t\n\nGA pregled 8\n\tGA provjera selekcije\tDokument\tVanjska referenca\texample.invalid\t—\t\n\nGA pregled 7\n\tGA provjera selekcije\tDokument\tVanjska referenca\texample.invalid\t—\t\n\nGA pregled 6\n\tGA provjera selekcije\tDokument\tVanjska referenca\texample.invalid\t—\t\n\nGA pregled 5\n\tGA provjera selekcije\tDokument\tVanjska referenca\texample.invalid\t—\t\n\nGA pregled 4\n\tGA provjera selekcije\tDokument\tVanjska referenca\texample.invalid\t—\t\n\nGA pregled 3\n\tGA provjera selekcije\tDokument\tVanjska referenca\texample.invalid\t—\t\n\nGA pregled 2\n\tGA provjera selekcije\tDokument\tVanjska referenca\texample.invalid\t—\t\nUkupno: 30\nStranica 1 od 2\nPrethodna\nSljedeća"
+    }
+  },
+  {
+    "name": "staff exceptions",
+    "status": "PASS",
+    "data": []
+  }
+]

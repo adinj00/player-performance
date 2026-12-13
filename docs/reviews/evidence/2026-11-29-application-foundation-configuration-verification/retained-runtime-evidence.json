@@ -1,0 +1,476 @@
+{
+  "overlap": [
+    {
+      "Project": "scratch-run-16",
+      "EngineId": "engine-01",
+      "ContainerId": "container-06",
+      "NetworkId": "network-10",
+      "Volume": "scratch-run-17",
+      "Host": "127.0.0.1",
+      "Port": 62302,
+      "Database": "player_performance",
+      "User": "app_user",
+      "SystemIdentifier": "cluster-07",
+      "DatabaseOid": 16385
+    },
+    {
+      "Project": "scratch-run-18",
+      "EngineId": "engine-01",
+      "ContainerId": "container-03",
+      "NetworkId": "network-06",
+      "Volume": "scratch-run-19",
+      "Host": "127.0.0.1",
+      "Port": 62309,
+      "Database": "player_performance",
+      "User": "app_user",
+      "SystemIdentifier": "cluster-08",
+      "DatabaseOid": 16385
+    }
+  ],
+  "resumed_private_preparation": true,
+  "empty_startup_failed_without_schema_writes": true,
+  "target_rejections": {
+    "missing metadata": {
+      "ef": 1,
+      "api": 3762504530,
+      "test": 1
+    },
+    "wrong host": {
+      "ef": 1,
+      "api": 3762504530,
+      "test": 1
+    },
+    "wrong port": {
+      "ef": 1,
+      "api": 3762504530,
+      "test": 1
+    },
+    "wrong database": {
+      "ef": 1,
+      "api": 3762504530,
+      "test": 1
+    },
+    "wrong user": {
+      "ef": 1,
+      "api": 3762504530,
+      "test": 1
+    },
+    "duplicate alias": {
+      "ef": 1,
+      "api": 3762504530,
+      "test": 1
+    },
+    "multiple hosts": {
+      "ef": 1,
+      "api": 3762504530,
+      "test": 1
+    },
+    "wrong cluster identity": {
+      "ef": 1,
+      "api": 3762504530,
+      "test": 1
+    },
+    "wrong database OID": {
+      "ef": 1,
+      "api": 3762504530,
+      "test": 1
+    },
+    "client fallback": {
+      "ef": 1,
+      "api": 3762504530,
+      "test": 1
+    }
+  },
+  "raw_ef_override_rejected": true,
+  "negative_trials_schemas_unchanged": true,
+  "inherited_settings_rejected": true,
+  "clean_history": [
+    [
+      "20260709232300_AddIdentityFoundation",
+      "8.0.10"
+    ],
+    [
+      "20260710120000_InitialPersistenceBaseline",
+      "8.0.10"
+    ],
+    [
+      "20260710124807_AddStaffAccessProfiles",
+      "8.0.10"
+    ],
+    [
+      "20260710125149_AddStaffAccessProfileUserForeignKey",
+      "8.0.10"
+    ],
+    [
+      "20260710131639_AddSettingsSeasonsAndCompetitions",
+      "8.0.10"
+    ],
+    [
+      "20260710143906_AddTeamsSelections",
+      "8.0.10"
+    ],
+    [
+      "20260710152754_AddStaffUsersTeamScopeLifecycle",
+      "8.0.10"
+    ],
+    [
+      "20260711082629_RepairVenuesAndOpponentsSchema",
+      "8.0.10"
+    ],
+    [
+      "20260711120000_AddPlayersBackendFoundation",
+      "8.0.10"
+    ],
+    [
+      "20260711120001_AddPlayerTeamAssignments",
+      "8.0.10"
+    ],
+    [
+      "20260711153539_AddMatchesBackendFoundation",
+      "8.0.10"
+    ],
+    [
+      "20260711184101_AddMatchLineupAppearances",
+      "8.0.10"
+    ],
+    [
+      "20260711194432_AddMatchReportWorkflow",
+      "8.0.10"
+    ],
+    [
+      "20260711213433_AddManualMatchStatistics",
+      "8.0.10"
+    ],
+    [
+      "20260712220859_AddAuditBackendFoundation",
+      "8.0.10"
+    ],
+    [
+      "20260712232513_AddFileStorageAbstraction",
+      "8.0.10"
+    ],
+    [
+      "20260713063758_AddMediaBackendFoundation",
+      "8.0.10"
+    ],
+    [
+      "20260713071719_AddMediaLinksAndAssets",
+      "8.0.10"
+    ],
+    [
+      "20260715233148_AddImportWorkflowBackendFoundation",
+      "8.0.10"
+    ],
+    [
+      "20260716184020_AddImportPreviewMetadata",
+      "8.0.10"
+    ],
+    [
+      "20260716190749_AddTrainingGpsBackendFoundation",
+      "8.0.10"
+    ],
+    [
+      "20260717140512_AddMedicalAvailabilityBackend",
+      "8.0.10"
+    ]
+  ],
+  "provider_test": "Passed",
+  "legacy": {
+    "base_update": "info: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      SELECT EXISTS (\n    SELECT 1 FROM pg_catalog.pg_class c\n    JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace\n    WHERE n.nspname='public' AND\n          c.relname='__EFMigrationsHistory'\n)\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      SELECT EXISTS (\n    SELECT 1 FROM pg_catalog.pg_class c\n    JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace\n    WHERE n.nspname='public' AND\n          c.relname='__EFMigrationsHistory'\n)\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (9ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      CREATE TABLE \"__EFMigrationsHistory\" (\n          \"MigrationId\" character varying(150) NOT NULL,\n          \"ProductVersion\" character varying(32) NOT NULL,\n          CONSTRAINT \"PK___EFMigrationsHistory\" PRIMARY KEY (\"MigrationId\")\n      );\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      SELECT EXISTS (\n    SELECT 1 FROM pg_catalog.pg_class c\n    JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace\n    WHERE n.nspname='public' AND\n          c.relname='__EFMigrationsHistory'\n)\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      SELECT \"MigrationId\", \"ProductVersion\"\n      FROM \"__EFMigrationsHistory\"\n      ORDER BY \"MigrationId\";\ninfo: Microsoft.EntityFrameworkCore.Migrations[20402]\n      Applying migration '20260709232300_AddIdentityFoundation'.\nApplying migration '20260709232300_AddIdentityFoundation'.\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (6ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      CREATE TABLE staff_users (\n          \"Id\" uuid NOT NULL,\n          \"AccountStatus\" character varying(32) NOT NULL,\n          \"RequiresPasswordChange\" boolean NOT NULL DEFAULT TRUE,\n          created_utc timestamp with time zone NOT NULL,\n          updated_utc timestamp with time zone,\n          \"UserName\" character varying(256),\n          \"NormalizedUserName\" character varying(256),\n          \"Email\" character varying(256),\n          \"NormalizedEmail\" character varying(256),\n          \"EmailConfirmed\" boolean NOT NULL,\n          \"PasswordHash\" text,\n          \"SecurityStamp\" text,\n          \"ConcurrencyStamp\" text,\n          \"PhoneNumber\" text,\n          \"PhoneNumberConfirmed\" boolean NOT NULL,\n          \"TwoFactorEnabled\" boolean NOT NULL,\n          \"LockoutEnd\" timestamp with time zone,\n          \"LockoutEnabled\" boolean NOT NULL,\n          \"AccessFailedCount\" integer NOT NULL,\n          CONSTRAINT \"PK_staff_users\" PRIMARY KEY (\"Id\")\n      );\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (6ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      CREATE TABLE staff_user_claims (\n          \"Id\" integer GENERATED BY DEFAULT AS IDENTITY,\n          \"UserId\" uuid NOT NULL,\n          \"ClaimType\" text,\n          \"ClaimValue\" text,\n          CONSTRAINT \"PK_staff_user_claims\" PRIMARY KEY (\"Id\"),\n          CONSTRAINT \"FK_staff_user_claims_staff_users_UserId\" FOREIGN KEY (\"UserId\") REFERENCES staff_users (\"Id\") ON DELETE CASCADE\n      );\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      CREATE TABLE staff_user_logins (\n          \"LoginProvider\" text NOT NULL,\n          \"ProviderKey\" text NOT NULL,\n          \"ProviderDisplayName\" text,\n          \"UserId\" uuid NOT NULL,\n          CONSTRAINT \"PK_staff_user_logins\" PRIMARY KEY (\"LoginProvider\", \"ProviderKey\"),\n          CONSTRAINT \"FK_staff_user_logins_staff_users_UserId\" FOREIGN KEY (\"UserId\") REFERENCES staff_users (\"Id\") ON DELETE CASCADE\n      );\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      CREATE TABLE staff_user_tokens (\n          \"UserId\" uuid NOT NULL,\n          \"LoginProvider\" text NOT NULL,\n          \"Name\" text NOT NULL,\n          \"Value\" text,\n          CONSTRAINT \"PK_staff_user_tokens\" PRIMARY KEY (\"UserId\", \"LoginProvider\", \"Name\"),\n          CONSTRAINT \"FK_staff_user_tokens_staff_users_UserId\" FOREIGN KEY (\"UserId\") REFERENCES staff_users (\"Id\") ON DELETE CASCADE\n      );\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      CREATE INDEX \"IX_staff_user_claims_UserId\" ON staff_user_claims (\"UserId\");\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      CREATE INDEX \"IX_staff_user_logins_UserId\" ON staff_user_logins (\"UserId\");\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      CREATE UNIQUE INDEX \"EmailIndex\" ON staff_users (\"NormalizedEmail\");\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      CREATE UNIQUE INDEX \"UserNameIndex\" ON staff_users (\"NormalizedUserName\");\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      INSERT INTO \"__EFMigrationsHistory\" (\"MigrationId\", \"ProductVersion\")\n      VALUES ('20260709232300_AddIdentityFoundation', '8.0.10');\ninfo: Microsoft.EntityFrameworkCore.Migrations[20402]\n      Applying migration '20260710120000_InitialPersistenceBaseline'.\nApplying migration '20260710120000_InitialPersistenceBaseline'.\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      INSERT INTO \"__EFMigrationsHistory\" (\"MigrationId\", \"ProductVersion\")\n      VALUES ('20260710120000_InitialPersistenceBaseline', '8.0.10');\nApplying migration '20260710124807_AddStaffAccessProfiles'.\ninfo: Microsoft.EntityFrameworkCore.Migrations[20402]\n      Applying migration '20260710124807_AddStaffAccessProfiles'.\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      CREATE TABLE staff_access_profiles (\n          \"UserId\" uuid NOT NULL,\n          \"PrimaryRole\" character varying(32) NOT NULL,\n          \"CanVerifyReports\" boolean NOT NULL DEFAULT FALSE,\n          \"CanImportData\" boolean NOT NULL DEFAULT FALSE,\n          \"CanViewMedicalDetails\" boolean NOT NULL DEFAULT FALSE,\n          created_utc timestamp with time zone NOT NULL,\n          updated_utc timestamp with time zone,\n          CONSTRAINT \"PK_staff_access_profiles\" PRIMARY KEY (\"UserId\")\n      );\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      INSERT INTO \"__EFMigrationsHistory\" (\"MigrationId\", \"ProductVersion\")\n      VALUES ('20260710124807_AddStaffAccessProfiles', '8.0.10');\nApplying migration '20260710125149_AddStaffAccessProfileUserForeignKey'.\ninfo: Microsoft.EntityFrameworkCore.Migrations[20402]\n      Applying migration '20260710125149_AddStaffAccessProfileUserForeignKey'.\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      ALTER TABLE staff_access_profiles ADD CONSTRAINT \"FK_staff_access_profiles_staff_users_UserId\" FOREIGN KEY (\"UserId\") REFERENCES staff_users (\"Id\") ON DELETE RESTRICT;\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      INSERT INTO \"__EFMigrationsHistory\" (\"MigrationId\", \"ProductVersion\")\n      VALUES ('20260710125149_AddStaffAccessProfileUserForeignKey', '8.0.10');\ninfo: Microsoft.EntityFrameworkCore.Migrations[20402]\n      Applying migration '20260710131639_AddSettingsSeasonsAndCompetitions'.\nApplying migration '20260710131639_AddSettingsSeasonsAndCompetitions'.\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      CREATE TABLE competitions (\n          \"Id\" uuid NOT NULL,\n          name character varying(120) NOT NULL,\n          normalized_name character varying(120) NOT NULL,\n          is_archived boolean NOT NULL DEFAULT FALSE,\n          created_at_utc timestamp with time zone NOT NULL,\n          updated_at_utc timestamp with time zone NOT NULL,\n          CONSTRAINT \"PK_competitions\" PRIMARY KEY (\"Id\")\n      );\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      CREATE TABLE seasons (\n          \"Id\" uuid NOT NULL,\n          name character varying(120) NOT NULL,\n          normalized_name character varying(120) NOT NULL,\n          start_date date NOT NULL,\n          end_date date NOT NULL,\n          is_archived boolean NOT NULL DEFAULT FALSE,\n          created_at_utc timestamp with time zone NOT NULL,\n          updated_at_utc timestamp with time zone NOT NULL,\n          CONSTRAINT \"PK_seasons\" PRIMARY KEY (\"Id\")\n      );\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      CREATE UNIQUE INDEX \"IX_competitions_normalized_name\" ON competitions (normalized_name);\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      CREATE UNIQUE INDEX \"IX_seasons_normalized_name\" ON seasons (normalized_name);\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      INSERT INTO \"__EFMigrationsHistory\" (\"MigrationId\", \"ProductVersion\")\n      VALUES ('20260710131639_AddSettingsSeasonsAndCompetitions', '8.0.10');\nApplying migration '20260710143906_AddTeamsSelections'.\ninfo: Microsoft.EntityFrameworkCore.Migrations[20402]\n      Applying migration '20260710143906_AddTeamsSelections'.\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      CREATE TABLE teams (\n          \"Id\" uuid NOT NULL,\n          name character varying(120) NOT NULL,\n          normalized_name character varying(120) NOT NULL,\n          tracking_level character varying(16) NOT NULL,\n          status character varying(16) NOT NULL,\n          display_order integer NOT NULL,\n          created_at_utc timestamp with time zone NOT NULL,\n          updated_at_utc timestamp with time zone NOT NULL,\n          CONSTRAINT \"PK_teams\" PRIMARY KEY (\"Id\"),\n          CONSTRAINT ck_teams_display_order_non_negative CHECK (display_order >= 0)\n      );\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      CREATE UNIQUE INDEX \"IX_teams_normalized_name\" ON teams (normalized_name);\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      CREATE INDEX \"IX_teams_status_display_order\" ON teams (status, display_order);\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      INSERT INTO \"__EFMigrationsHistory\" (\"MigrationId\", \"ProductVersion\")\n      VALUES ('20260710143906_AddTeamsSelections', '8.0.10');\nApplying migration '20260710152754_AddStaffUsersTeamScopeLifecycle'.\ninfo: Microsoft.EntityFrameworkCore.Migrations[20402]\n      Applying migration '20260710152754_AddStaffUsersTeamScopeLifecycle'.\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      ALTER TABLE staff_access_profiles ADD display_name character varying(120) NOT NULL DEFAULT '';\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      UPDATE staff_access_profiles AS profile\n      SET display_name = user_record.\"Email\"\n      FROM staff_users AS user_record\n      WHERE profile.\"UserId\" = user_record.\"Id\" AND profile.display_name = '';\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      ALTER TABLE staff_access_profiles ADD team_scope_type character varying(32) NOT NULL DEFAULT 'ALL_TEAMS';\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      CREATE TABLE staff_team_scopes (\n          \"UserId\" uuid NOT NULL,\n          \"TeamId\" uuid NOT NULL,\n          created_utc timestamp with time zone NOT NULL,\n          CONSTRAINT \"PK_staff_team_scopes\" PRIMARY KEY (\"UserId\", \"TeamId\"),\n          CONSTRAINT \"FK_staff_team_scopes_staff_access_profiles_UserId\" FOREIGN KEY (\"UserId\") REFERENCES staff_access_profiles (\"UserId\") ON DELETE RESTRICT,\n          CONSTRAINT \"FK_staff_team_scopes_teams_TeamId\" FOREIGN KEY (\"TeamId\") REFERENCES teams (\"Id\") ON DELETE RESTRICT\n      );\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      CREATE INDEX \"IX_staff_team_scopes_TeamId\" ON staff_team_scopes (\"TeamId\");\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      INSERT INTO \"__EFMigrationsHistory\" (\"MigrationId\", \"ProductVersion\")\n      VALUES ('20260710152754_AddStaffUsersTeamScopeLifecycle', '8.0.10');\nDone.",
+    "starting_history": [
+      [
+        "20260709232300_AddIdentityFoundation",
+        "8.0.10"
+      ],
+      [
+        "20260710120000_InitialPersistenceBaseline",
+        "8.0.10"
+      ],
+      [
+        "20260710124807_AddStaffAccessProfiles",
+        "8.0.10"
+      ],
+      [
+        "20260710125149_AddStaffAccessProfileUserForeignKey",
+        "8.0.10"
+      ],
+      [
+        "20260710131639_AddSettingsSeasonsAndCompetitions",
+        "8.0.10"
+      ],
+      [
+        "20260710143906_AddTeamsSelections",
+        "8.0.10"
+      ],
+      [
+        "20260710152754_AddStaffUsersTeamScopeLifecycle",
+        "8.0.10"
+      ],
+      [
+        "20260711110000_AddVenuesAndOpponents",
+        "8.0.10"
+      ]
+    ],
+    "final_history": [
+      [
+        "20260709232300_AddIdentityFoundation",
+        "8.0.10"
+      ],
+      [
+        "20260710120000_InitialPersistenceBaseline",
+        "8.0.10"
+      ],
+      [
+        "20260710124807_AddStaffAccessProfiles",
+        "8.0.10"
+      ],
+      [
+        "20260710125149_AddStaffAccessProfileUserForeignKey",
+        "8.0.10"
+      ],
+      [
+        "20260710131639_AddSettingsSeasonsAndCompetitions",
+        "8.0.10"
+      ],
+      [
+        "20260710143906_AddTeamsSelections",
+        "8.0.10"
+      ],
+      [
+        "20260710152754_AddStaffUsersTeamScopeLifecycle",
+        "8.0.10"
+      ],
+      [
+        "20260711082629_RepairVenuesAndOpponentsSchema",
+        "8.0.10"
+      ],
+      [
+        "20260711110000_AddVenuesAndOpponents",
+        "8.0.10"
+      ],
+      [
+        "20260711120000_AddPlayersBackendFoundation",
+        "8.0.10"
+      ],
+      [
+        "20260711120001_AddPlayerTeamAssignments",
+        "8.0.10"
+      ],
+      [
+        "20260711153539_AddMatchesBackendFoundation",
+        "8.0.10"
+      ],
+      [
+        "20260711184101_AddMatchLineupAppearances",
+        "8.0.10"
+      ],
+      [
+        "20260711194432_AddMatchReportWorkflow",
+        "8.0.10"
+      ],
+      [
+        "20260711213433_AddManualMatchStatistics",
+        "8.0.10"
+      ],
+      [
+        "20260712220859_AddAuditBackendFoundation",
+        "8.0.10"
+      ],
+      [
+        "20260712232513_AddFileStorageAbstraction",
+        "8.0.10"
+      ],
+      [
+        "20260713063758_AddMediaBackendFoundation",
+        "8.0.10"
+      ],
+      [
+        "20260713071719_AddMediaLinksAndAssets",
+        "8.0.10"
+      ],
+      [
+        "20260715233148_AddImportWorkflowBackendFoundation",
+        "8.0.10"
+      ],
+      [
+        "20260716184020_AddImportPreviewMetadata",
+        "8.0.10"
+      ],
+      [
+        "20260716190749_AddTrainingGpsBackendFoundation",
+        "8.0.10"
+      ],
+      [
+        "20260717140512_AddMedicalAvailabilityBackend",
+        "8.0.10"
+      ]
+    ],
+    "columns": [
+      [
+        "opponents",
+        "Id",
+        "uuid",
+        "NO",
+        null,
+        null
+      ],
+      [
+        "opponents",
+        "name",
+        "varchar",
+        "NO",
+        120,
+        null
+      ],
+      [
+        "opponents",
+        "normalized_name",
+        "varchar",
+        "NO",
+        120,
+        null
+      ],
+      [
+        "opponents",
+        "is_archived",
+        "bool",
+        "NO",
+        null,
+        "false"
+      ],
+      [
+        "opponents",
+        "created_at_utc",
+        "timestamptz",
+        "NO",
+        null,
+        null
+      ],
+      [
+        "opponents",
+        "updated_at_utc",
+        "timestamptz",
+        "NO",
+        null,
+        null
+      ],
+      [
+        "venues",
+        "Id",
+        "uuid",
+        "NO",
+        null,
+        null
+      ],
+      [
+        "venues",
+        "name",
+        "varchar",
+        "NO",
+        120,
+        null
+      ],
+      [
+        "venues",
+        "normalized_name",
+        "varchar",
+        "NO",
+        120,
+        null
+      ],
+      [
+        "venues",
+        "is_archived",
+        "bool",
+        "NO",
+        null,
+        "false"
+      ],
+      [
+        "venues",
+        "created_at_utc",
+        "timestamptz",
+        "NO",
+        null,
+        null
+      ],
+      [
+        "venues",
+        "updated_at_utc",
+        "timestamptz",
+        "NO",
+        null,
+        null
+      ]
+    ],
+    "constraints": [
+      [
+        "opponents",
+        "PK_opponents",
+        "PRIMARY KEY (\"Id\")"
+      ],
+      [
+        "venues",
+        "PK_venues",
+        "PRIMARY KEY (\"Id\")"
+      ]
+    ],
+    "indexes": [
+      [
+        "opponents",
+        "IX_opponents_normalized_name",
+        "CREATE UNIQUE INDEX \"IX_opponents_normalized_name\" ON public.opponents USING btree (normalized_name)"
+      ],
+      [
+        "opponents",
+        "PK_opponents",
+        "CREATE UNIQUE INDEX \"PK_opponents\" ON public.opponents USING btree (\"Id\")"
+      ],
+      [
+        "venues",
+        "IX_venues_normalized_name",
+        "CREATE UNIQUE INDEX \"IX_venues_normalized_name\" ON public.venues USING btree (normalized_name)"
+      ],
+      [
+        "venues",
+        "PK_venues",
+        "CREATE UNIQUE INDEX \"PK_venues\" ON public.venues USING btree (\"Id\")"
+      ]
+    ],
+    "repeat": "info: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (8ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      SELECT EXISTS (\n    SELECT 1 FROM pg_catalog.pg_class c\n    JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace\n    WHERE n.nspname='public' AND\n          c.relname='__EFMigrationsHistory'\n)\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      SELECT \"MigrationId\", \"ProductVersion\"\n      FROM \"__EFMigrationsHistory\"\n      ORDER BY \"MigrationId\";\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      SELECT EXISTS (\n    SELECT 1 FROM pg_catalog.pg_class c\n    JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace\n    WHERE n.nspname='public' AND\n          c.relname='__EFMigrationsHistory'\n)\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      SELECT EXISTS (\n    SELECT 1 FROM pg_catalog.pg_class c\n    JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace\n    WHERE n.nspname='public' AND\n          c.relname='__EFMigrationsHistory'\n)\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      SELECT \"MigrationId\", \"ProductVersion\"\n      FROM \"__EFMigrationsHistory\"\n      ORDER BY \"MigrationId\";\ninfo: Microsoft.EntityFrameworkCore.Migrations[20405]\n      No migrations were applied. The database is already up to date.\nNo migrations were applied. The database is already up to date.\nDone."
+  },
+  "cleanup_refusals": [
+    "missing receipt",
+    "ownership mismatch",
+    "foreign volume attachment",
+    "stopped and running foreign network attachments"
+  ],
+  "bootstrap_provider_rejections": [
+    "arguments",
+    "process environment",
+    "JSON",
+    "User Secrets",
+    "missing pipe"
+  ],
+  "bootstrap": "One user created through the pipe",
+  "bootstrap_access": "CSRF enforced, valid login, password change gate, ADMIN profile",
+  "health": {
+    "healthy": [
+      200,
+      200
+    ],
+    "outage": [
+      200,
+      503
+    ],
+    "recovered": [
+      200,
+      200
+    ]
+  },
+  "browser_observation_acknowledged": true,
+  "ordinary_relaunch": "Same administrator authenticated without bootstrap input",
+  "credentials": "Missing and bad inputs refused; both passwords rotated; original logins rejected",
+  "replacement": "Recovered interrupted replacement; new port and container; original database and history",
+  "cleanup_pending": []
+}

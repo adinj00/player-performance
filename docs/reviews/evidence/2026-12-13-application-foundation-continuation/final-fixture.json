@@ -1,0 +1,22 @@
+{
+  "target": {
+    "Project": "scratch-run-09",
+    "EngineId": "engine-01",
+    "ContainerId": "container-04",
+    "NetworkId": "network-13",
+    "Volume": "scratch-run-11",
+    "Host": "127.0.0.1",
+    "Port": 62589,
+    "Database": "player_performance",
+    "User": "app_user",
+    "SystemIdentifier": "cluster-12",
+    "DatabaseOid": 16385
+  },
+  "resources": {
+    "container": "container-04",
+    "network": "network-13",
+    "volume": "scratch-run-11"
+  },
+  "query": "SELECT (SELECT count(*) FROM \"__EFMigrationsHistory\") AS migrations, (SELECT count(*) FROM staff_users) AS staff;",
+  "result": "[22,5]"
+}

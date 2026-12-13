@@ -1,0 +1,13 @@
+{
+  "args": [
+    "--blink-settings=availablePointerTypes=6,primaryPointerType=4,availableHoverTypes=3,primaryHoverType=2"
+  ],
+  "data": {
+    "fine": true,
+    "anyFine": true,
+    "coarse": true,
+    "hover": true,
+    "emailHeight": 44,
+    "width": 1440
+  }
+}

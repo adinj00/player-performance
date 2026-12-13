@@ -3,12 +3,15 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { invalidateDashboardOverview } from "@/features/dashboard";
 import { Plus, Search } from "lucide-react";
 import { useState } from "react";
-import { useForm, useWatch } from "react-hook-form";
+import { useController, useForm } from "react-hook-form";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { z } from "zod";
 import { PageHeader } from "@/components/common/page-header";
 import { DatePicker } from "@/components/common/date-picker";
 import { FilterSelect } from "@/components/common/filter-select";
+import { FormErrorSummary } from "@/components/common/form-error-summary";
+import { FormFieldMessage } from "@/components/common/form-field-message";
+import { RequiredFieldsNote } from "@/components/common/required-fields-note";
 import { ErrorState } from "@/components/common/error-state";
 import { LoadingState } from "@/components/common/loading-state";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -22,12 +25,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  Field,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -309,11 +307,15 @@ function TrainingDialog({
       description: "",
     },
   });
-  const teamId = useWatch({ control: form.control, name: "teamId" });
-  const sessionDate = useWatch({
+  const { field: team } = useController({
+    control: form.control,
+    name: "teamId",
+  });
+  const { field: date } = useController({
     control: form.control,
     name: "sessionDate",
   });
+  const { errors } = form.formState;
   const mutation = useMutation({
     mutationFn: (v: Values) =>
       trainingApi.create({
@@ -337,15 +339,32 @@ function TrainingDialog({
             Trening se uvijek kreira sa statusom Planiran.
           </DialogDescription>
         </DialogHeader>
-        <form onSubmit={form.handleSubmit((v) => mutation.mutate(v))}>
+        <form
+          noValidate
+          onSubmit={form.handleSubmit((v) => mutation.mutate(v))}
+        >
           <FieldGroup>
-            <Field data-invalid={!!form.formState.errors.teamId}>
-              <FieldLabel>Selekcija</FieldLabel>
+            <FormErrorSummary
+              errors={mutation.error && errorText(mutation.error)}
+            />
+            <RequiredFieldsNote />
+            <Field data-invalid={Boolean(errors.teamId)}>
+              <FieldLabel htmlFor="training-team" required>
+                Selekcija
+              </FieldLabel>
               <Select
-                value={teamId}
-                onValueChange={(v) => form.setValue("teamId", v ?? "")}
+                value={team.value}
+                onValueChange={(value) => team.onChange(value ?? "")}
               >
-                <SelectTrigger aria-invalid={!!form.formState.errors.teamId}>
+                <SelectTrigger
+                  id="training-team"
+                  ref={(element) => team.ref(element)}
+                  aria-required="true"
+                  aria-invalid={Boolean(errors.teamId)}
+                  aria-describedby={
+                    errors.teamId?.message ? "training-team-error" : undefined
+                  }
+                >
                   <SelectValue>Odaberite selekciju</SelectValue>
                 </SelectTrigger>
                 <SelectContent>
@@ -358,13 +377,26 @@ function TrainingDialog({
                   </SelectGroup>
                 </SelectContent>
               </Select>
-              <FieldError>{form.formState.errors.teamId?.message}</FieldError>
+              <FormFieldMessage
+                error={errors.teamId}
+                id="training-team-error"
+              />
             </Field>
-            <Field>
-              <FieldLabel htmlFor="training-date">Datum</FieldLabel>
+            <Field data-invalid={Boolean(errors.sessionDate)}>
+              <FieldLabel htmlFor="training-date" required>
+                Datum
+              </FieldLabel>
               <DatePicker
                 id="training-date"
-                value={sessionDate}
+                ref={(element) => date.ref(element)}
+                required
+                aria-invalid={Boolean(errors.sessionDate)}
+                aria-describedby={
+                  errors.sessionDate?.message
+                    ? "training-date-error"
+                    : undefined
+                }
+                value={date.value}
                 onChange={(sessionDate) =>
                   form.setValue("sessionDate", sessionDate, {
                     shouldValidate: true,
@@ -372,15 +404,28 @@ function TrainingDialog({
                 }
                 placeholder="Odaberite datum"
               />
+              <FormFieldMessage
+                error={errors.sessionDate}
+                id="training-date-error"
+              />
             </Field>
-            <Field data-invalid={!!form.formState.errors.title}>
-              <FieldLabel htmlFor="training-title">Naziv</FieldLabel>
+            <Field data-invalid={Boolean(errors.title)}>
+              <FieldLabel htmlFor="training-title" required>
+                Naziv
+              </FieldLabel>
               <Input
                 id="training-title"
-                aria-invalid={!!form.formState.errors.title}
+                required
+                aria-invalid={Boolean(errors.title)}
+                aria-describedby={
+                  errors.title?.message ? "training-title-error" : undefined
+                }
                 {...form.register("title")}
               />
-              <FieldError>{form.formState.errors.title?.message}</FieldError>
+              <FormFieldMessage
+                error={errors.title}
+                id="training-title-error"
+              />
             </Field>
             <Field>
               <FieldLabel htmlFor="training-location">Lokacija</FieldLabel>
@@ -395,11 +440,6 @@ function TrainingDialog({
               Sačuvaj trening
             </Button>
           </DialogFooter>
-          {mutation.error ? (
-            <p className="text-destructive text-sm">
-              {errorText(mutation.error)}
-            </p>
-          ) : null}
         </form>
       </DialogContent>
     </Dialog>
@@ -672,7 +712,7 @@ export function TrainingSessionDetailPage() {
                 {sessionImports.data?.items.length ? (
                   sessionImports.data.items.map((item) => (
                     <Link
-                      className="text-primary text-sm"
+                      className="text-link hover:text-link-hover text-sm underline"
                       key={item.id}
                       to={`/imports?importJobId=${item.id}`}
                     >

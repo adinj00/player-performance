@@ -1,3 +1,6 @@
+import { RequiredFieldsNote } from "@/components/common/required-fields-note";
+import { ArrowRight } from "lucide-react";
+import { ListPagination } from "@/components/common/list-pagination";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   parseAsBoolean,
@@ -49,7 +52,13 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -117,18 +126,18 @@ export function MediaPage() {
     attachTargetType: parseAsString,
     attachTargetId: parseAsString,
   });
+  const filters = {
+    search: state.search,
+    teamId: state.teamId,
+    sourceType: state.source,
+    category: state.category,
+    includeArchived: state.archived,
+    page: state.page,
+    pageSize: 25,
+  };
   const media = useQuery({
-    queryKey: ["mediaList", state],
-    queryFn: () =>
-      mediaApi.list({
-        search: state.search,
-        teamId: state.teamId,
-        sourceType: state.source,
-        category: state.category,
-        includeArchived: state.archived,
-        page: state.page,
-        pageSize: 25,
-      }),
+    queryKey: ["mediaList", filters],
+    queryFn: () => mediaApi.list(filters),
   });
   const teams = useQuery({
     queryKey: ["media", "teams"],
@@ -195,11 +204,12 @@ export function MediaPage() {
       header: "Naziv",
       accessorKey: "title",
       cell: ({ row }) => (
-        <Link
-          className="font-medium hover:underline"
-          to={mediaDetailUrl(row.original.id)}
-        >
+        <Link className="app-row-link" to={mediaDetailUrl(row.original.id)}>
           {row.original.title}
+          <ArrowRight
+            aria-hidden="true"
+            className="inline size-3.5 align-text-bottom"
+          />
         </Link>
       ),
     },
@@ -271,7 +281,7 @@ export function MediaPage() {
         actions={
           canMutate(user?.primaryRole) ? (
             <div className="flex flex-wrap gap-2">
-              <Button variant="outline" onClick={() => setUploadOpen(true)}>
+              <Button variant="secondary" onClick={() => setUploadOpen(true)}>
                 <Upload data-icon="inline-start" />
                 Učitaj fajl
               </Button>
@@ -283,7 +293,7 @@ export function MediaPage() {
           ) : null
         }
       />
-      <section className="border-border bg-card grid gap-3 rounded-xl border p-4 md:flex md:flex-wrap">
+      <section className="bg-card grid items-end gap-3 rounded-xl p-5 md:flex md:flex-wrap lg:p-6">
         <Input
           aria-label="Pretraži medije"
           placeholder="Pretraži"
@@ -333,7 +343,7 @@ export function MediaPage() {
         ) : null}
       </section>
       {media.isLoading ? (
-        <LoadingState />
+        <LoadingState layout="table" />
       ) : media.isError ? (
         <ErrorState
           description="Medije nije moguće učitati."
@@ -357,7 +367,7 @@ export function MediaPage() {
           </EmptyHeader>
           <EmptyContent>
             {hasFilters ? (
-              <Button onClick={clearFilters} variant="outline">
+              <Button onClick={clearFilters} variant="ghost">
                 Poništi filtere
               </Button>
             ) : null}
@@ -365,53 +375,40 @@ export function MediaPage() {
         </Empty>
       ) : (
         <>
-          <div className="overflow-x-auto rounded-xl border">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  {table.getHeaderGroups()[0].headers.map((h) => (
-                    <TableHead key={h.id}>
-                      {flexRender(h.column.columnDef.header, h.getContext())}
-                    </TableHead>
+          <Table regionLabel="Medijateka">
+            <TableHeader>
+              <TableRow>
+                {table.getHeaderGroups()[0].headers.map((h) => (
+                  <TableHead key={h.id}>
+                    {flexRender(h.column.columnDef.header, h.getContext())}
+                  </TableHead>
+                ))}
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {table.getRowModel().rows.map((row) => (
+                <TableRow key={row.id}>
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell key={cell.id}>
+                      {flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext(),
+                      )}
+                    </TableCell>
                   ))}
                 </TableRow>
-              </TableHeader>
-              <TableBody>
-                {table.getRowModel().rows.map((row) => (
-                  <TableRow key={row.id}>
-                    {row.getVisibleCells().map((cell) => (
-                      <TableCell key={cell.id}>
-                        {flexRender(
-                          cell.column.columnDef.cell,
-                          cell.getContext(),
-                        )}
-                      </TableCell>
-                    ))}
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-          <div className="flex items-center justify-between">
+              ))}
+            </TableBody>
+          </Table>
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="text-muted-foreground text-sm">
               Ukupno: {media.data?.totalCount}
             </span>
-            <div className="flex gap-2">
-              <Button
-                variant="outline"
-                disabled={state.page <= 1}
-                onClick={() => change({ page: state.page - 1 })}
-              >
-                Prethodna
-              </Button>
-              <Button
-                variant="outline"
-                disabled={state.page >= (media.data?.totalPages ?? 1)}
-                onClick={() => change({ page: state.page + 1 })}
-              >
-                Sljedeća
-              </Button>
-            </div>
+            <ListPagination
+              page={state.page}
+              total={media.data?.totalPages ?? 1}
+              queryKey="page"
+            />
           </div>
         </>
       )}
@@ -737,22 +734,29 @@ function EditMediaDialog({
           }}
         >
           <FieldGroup>
+            <RequiredFieldsNote />
             <Field>
-              <FieldLabel>Naziv</FieldLabel>
+              <FieldLabel htmlFor="edit-media-title" required>
+                Naziv
+              </FieldLabel>
               <Input
+                id="edit-media-title"
+                required
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
               />
             </Field>
             <Field>
-              <FieldLabel>Kategorija</FieldLabel>
+              <FieldLabel htmlFor="edit-media-category" required>
+                Kategorija
+              </FieldLabel>
               <Select
                 value={category}
                 onValueChange={(value) =>
                   value && setCategory(value as MediaCategory)
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger id="edit-media-category" aria-required="true">
                   <SelectValue>{categoryLabels[category]}</SelectValue>
                 </SelectTrigger>
                 <SelectContent>
@@ -767,8 +771,9 @@ function EditMediaDialog({
               </Select>
             </Field>
             <Field>
-              <FieldLabel>Opis</FieldLabel>
+              <FieldLabel htmlFor="edit-media-description">Opis</FieldLabel>
               <Textarea
+                id="edit-media-description"
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
               />
@@ -863,7 +868,7 @@ function LinkMediaDialog({
           />
         </Field>
         <div className="flex max-h-72 flex-col gap-2 overflow-y-auto">
-          {candidates.isLoading || candidates.isFetching ? (
+          {candidates.isLoading ? (
             <p className="text-muted-foreground text-sm">Pretraga…</p>
           ) : candidates.isError ? (
             <p className="text-muted-foreground text-sm">
@@ -968,13 +973,16 @@ function UploadDialog({
           }}
         >
           <FieldGroup>
+            <RequiredFieldsNote />
             <Field>
-              <FieldLabel>Selekcija</FieldLabel>
+              <FieldLabel htmlFor="upload-team" required>
+                Selekcija
+              </FieldLabel>
               <Select
                 value={teamId}
                 onValueChange={(value) => setTeamId(value ?? "")}
               >
-                <SelectTrigger>
+                <SelectTrigger id="upload-team" aria-required="true">
                   <SelectValue>
                     {teams.find((team) => team.id === teamId)?.name ??
                       "Odaberite selekciju"}
@@ -994,14 +1002,16 @@ function UploadDialog({
               </Select>
             </Field>
             <Field>
-              <FieldLabel>Kategorija</FieldLabel>
+              <FieldLabel htmlFor="upload-category" required>
+                Kategorija
+              </FieldLabel>
               <Select
                 value={category}
                 onValueChange={(value) =>
                   value && setCategory(value as MediaCategory)
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger id="upload-category" aria-required="true">
                   <SelectValue>{categoryLabels[category]}</SelectValue>
                 </SelectTrigger>
                 <SelectContent>
@@ -1018,36 +1028,52 @@ function UploadDialog({
               </Select>
             </Field>
             <Field data-invalid={invalid}>
-              <FieldLabel htmlFor="media-file">Fajl</FieldLabel>
+              <FieldLabel htmlFor="media-file" required>
+                Fajl
+              </FieldLabel>
               <Input
                 id="media-file"
+                required
                 type="file"
                 accept={allowed?.extensions.join(",")}
                 onChange={(event) => setFile(event.target.files?.[0] ?? null)}
                 aria-invalid={invalid}
+                aria-describedby={
+                  invalid
+                    ? "media-file-help media-file-error"
+                    : "media-file-help"
+                }
               />
-              <p className="text-muted-foreground text-sm">
+              <FieldDescription id="media-file-help">
                 Maksimalna veličina:{" "}
                 {formatBytes(capabilities.data?.maxUploadSizeBytes ?? null)}
-              </p>
+              </FieldDescription>
               {invalid ? (
-                <p className="text-destructive text-sm">
+                <FieldError id="media-file-error">
                   Fajl je prazan, prevelik ili nepodržan.
-                </p>
+                </FieldError>
               ) : null}
             </Field>
             <Field>
-              <FieldLabel htmlFor="upload-title">Naziv</FieldLabel>
+              <FieldLabel htmlFor="upload-title" required>
+                Naziv
+              </FieldLabel>
               <Input
                 id="upload-title"
+                required
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
               />
             </Field>
             {progress !== null ? (
               <Field>
-                <FieldLabel>Upload u toku: {Math.round(progress)}%</FieldLabel>
-                <Progress value={progress} />
+                <p id="media-upload-progress">
+                  Upload u toku: {Math.round(progress)}%
+                </p>
+                <Progress
+                  aria-labelledby="media-upload-progress"
+                  value={progress}
+                />
               </Field>
             ) : null}
             <div className="flex justify-end gap-2">
@@ -1127,13 +1153,16 @@ function ExternalCreateDialog({
           }}
         >
           <FieldGroup>
+            <RequiredFieldsNote />
             <Field>
-              <FieldLabel htmlFor="media-team">Selekcija</FieldLabel>
+              <FieldLabel htmlFor="media-team" required>
+                Selekcija
+              </FieldLabel>
               <Select
                 value={teamId}
                 onValueChange={(value) => setTeamId(value ?? "")}
               >
-                <SelectTrigger id="media-team">
+                <SelectTrigger id="media-team" aria-required="true">
                   <SelectValue>
                     {teams.find((team) => team.id === teamId)?.name ??
                       "Odaberite selekciju"}
@@ -1153,14 +1182,16 @@ function ExternalCreateDialog({
               </Select>
             </Field>
             <Field>
-              <FieldLabel>Kategorija</FieldLabel>
+              <FieldLabel htmlFor="media-category" required>
+                Kategorija
+              </FieldLabel>
               <Select
                 value={category}
                 onValueChange={(value) =>
                   value && setCategory(value as MediaCategory)
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger id="media-category" aria-required="true">
                   <SelectValue>{categoryLabels[category]}</SelectValue>
                 </SelectTrigger>
                 <SelectContent>
@@ -1175,17 +1206,23 @@ function ExternalCreateDialog({
               </Select>
             </Field>
             <Field>
-              <FieldLabel htmlFor="media-title">Naziv</FieldLabel>
+              <FieldLabel htmlFor="media-title" required>
+                Naziv
+              </FieldLabel>
               <Input
                 id="media-title"
+                required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
               />
             </Field>
             <Field>
-              <FieldLabel htmlFor="media-url">URL</FieldLabel>
+              <FieldLabel htmlFor="media-url" required>
+                URL
+              </FieldLabel>
               <Input
                 id="media-url"
+                required
                 type="url"
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}

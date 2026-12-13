@@ -1,26 +1,21 @@
+import { LoadingState } from "@/components/common/loading-state";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useSearchParams, useParams } from "react-router-dom";
 
 import { routePaths } from "@/app/route-paths";
+import { MatchScore } from "@/components/common/match-score";
+import { PageBreadcrumb } from "@/components/common/page-breadcrumb";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import {
   Empty,
   EmptyDescription,
   EmptyHeader,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   Select,
   SelectContent,
@@ -47,11 +42,18 @@ import {
   importsApi,
 } from "@/features/imports/api/imports-api";
 import { settingsApi } from "@/features/settings/api";
-import type { MatchResponse } from "@/features/matches/types/match";
+import type {
+  MatchReportResponse,
+  MatchResponse,
+} from "@/features/matches/types/match";
 import {
   locationLabels,
   matchStatusLabels,
 } from "@/features/matches/utils/display";
+import {
+  reportStatusVariants,
+  reportStatusLabels,
+} from "@/features/matches/utils/reports";
 import { formatUtcDateTime } from "@/lib/date-format";
 
 const matchTabs = [
@@ -88,7 +90,14 @@ export function MatchDetailPage() {
     enabled: !!matchId,
     retry: false,
   });
-  if (match.isLoading) return <Skeleton className="h-96 w-full" />;
+  // The statistics and review tabs own the report request.
+  const report = useQuery<MatchReportResponse>({
+    queryKey: ["match-report", matchId],
+    queryFn: () => matchesApi.getReport(matchId!),
+    enabled: false,
+    retry: false,
+  });
+  if (match.isLoading) return <LoadingState layout="detail" />;
   if (match.isError || !match.data)
     return (
       <Alert variant="destructive">
@@ -106,60 +115,74 @@ export function MatchDetailPage() {
         user.teamScope.selectedTeamIds.includes(data.team.id)));
   return (
     <div className="flex flex-col gap-6">
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink render={<Link to={routePaths.matches} />}>
-              Utakmice
-            </BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>
+      <PageBreadcrumb
+        parent={{ label: "Utakmice", to: routePaths.matches }}
+        current={`${data.team.name} – ${data.opponent.name}`}
+      />
+      <Card className="gap-0 py-0">
+        <CardContent className="grid items-center gap-3 p-5 has-[[data-slot=match-score]]:grid-cols-[minmax(0,1fr)_auto] sm:gap-6 sm:p-6">
+          <header className="flex min-w-0 flex-col gap-2">
+            <div className="flex flex-wrap gap-2">
+              <Badge variant="secondary">
+                {matchStatusLabels[data.status]}
+              </Badge>
+              {report.data ? (
+                <Badge variant={reportStatusVariants[report.data.status]}>
+                  {reportStatusLabels[report.data.status]}
+                </Badge>
+              ) : null}
+              {data.isArchived ? (
+                <Badge variant="secondary">Arhivirana</Badge>
+              ) : null}
+            </div>
+            <h1
+              className="font-heading scroll-mt-24 text-2xl leading-tight wrap-anywhere outline-none sm:text-3xl lg:text-4xl"
+              data-route-heading
+              tabIndex={-1}
+            >
               {data.team.name} – {data.opponent.name}
-            </BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
-      <nav className="sr-only">
-        <Link to={routePaths.matches}>Utakmice</Link> / {data.team.name} –{" "}
-        {data.opponent.name}
-      </nav>
-      <header className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <h1 className="font-heading text-3xl">
-            {data.team.name} – {data.opponent.name}
-          </h1>
-          <Badge variant="secondary">{matchStatusLabels[data.status]}</Badge>
-          {data.isArchived ? <Badge variant="outline">Arhivirana</Badge> : null}
-        </div>
-        <p className="text-muted-foreground">
-          {formatUtcDateTime(data.kickoffAtUtc)} · {data.competition.name}
-          {data.round ? ` · ${data.round}` : ""}
-        </p>
-        {data.status === "PLAYED" ? (
-          <p className="font-mono text-xl">
-            {data.teamScore} : {data.opponentScore}
+            </h1>
+          </header>
+          {data.status === "PLAYED" ? (
+            <div
+              data-slot="match-score"
+              className="app-score-panel rounded-lg px-3 py-3 text-center sm:min-w-28 sm:px-4"
+            >
+              <p className="text-muted-foreground mb-1.5 text-xs font-medium">
+                Rezultat
+              </p>
+              <MatchScore
+                teamScore={data.teamScore}
+                opponentScore={data.opponentScore}
+              />
+            </div>
+          ) : null}
+          <p className="text-muted-foreground col-span-full text-sm leading-5">
+            <time dateTime={data.kickoffAtUtc}>
+              {formatUtcDateTime(data.kickoffAtUtc)}
+            </time>{" "}
+            · {data.competition.name}
+            {data.round ? ` · ${data.round}` : ""}
           </p>
-        ) : null}
+        </CardContent>
         {canEdit || user?.primaryRole === "ADMIN" ? (
-          <div className="flex flex-wrap gap-2">
+          <CardFooter className="flex flex-wrap gap-2 px-5 py-3 sm:px-6">
             {canEdit ? (
-              <Button onClick={() => setEditing(true)} variant="outline">
+              <Button onClick={() => setEditing(true)} variant="secondary">
                 Uredi utakmicu
               </Button>
             ) : null}
             {user?.primaryRole === "ADMIN" ? (
               <Button
                 onClick={() => setArchiveOpen(true)}
-                variant={data.isArchived ? "outline" : "destructive"}
+                variant={data.isArchived ? "secondary" : "destructive"}
               >
                 {data.isArchived ? "Vrati iz arhive" : "Arhiviraj"}
               </Button>
             ) : null}
-          </div>
+          </CardFooter>
         ) : null}
-      </header>
+      </Card>
       <Tabs
         value={activeTab}
         onValueChange={(tab) => selectTab(tab as typeof activeTab)}
@@ -198,32 +221,36 @@ export function MatchDetailPage() {
           ))}
         </TabsList>
         <TabsContent value="overview">
-          <dl className="grid gap-4 rounded-xl border p-5 sm:grid-cols-2">
-            <div>
-              <dt className="text-muted-foreground text-sm">Sezona</dt>
-              <dd>{data.season.name}</dd>
-            </div>
-            <div>
-              <dt className="text-muted-foreground text-sm">Takmičenje</dt>
-              <dd>{data.competition.name}</dd>
-            </div>
-            <div>
-              <dt className="text-muted-foreground text-sm">Selekcija</dt>
-              <dd>{data.team.name}</dd>
-            </div>
-            <div>
-              <dt className="text-muted-foreground text-sm">Protivnik</dt>
-              <dd>{data.opponent.name}</dd>
-            </div>
-            <div>
-              <dt className="text-muted-foreground text-sm">Lokacija</dt>
-              <dd>{locationLabels[data.locationType]}</dd>
-            </div>
-            <div>
-              <dt className="text-muted-foreground text-sm">Mjesto</dt>
-              <dd>{data.venue?.name ?? "Nije određeno"}</dd>
-            </div>
-          </dl>
+          <Card>
+            <CardContent>
+              <dl className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <dt className="text-muted-foreground text-sm">Sezona</dt>
+                  <dd>{data.season.name}</dd>
+                </div>
+                <div>
+                  <dt className="text-muted-foreground text-sm">Takmičenje</dt>
+                  <dd>{data.competition.name}</dd>
+                </div>
+                <div>
+                  <dt className="text-muted-foreground text-sm">Selekcija</dt>
+                  <dd>{data.team.name}</dd>
+                </div>
+                <div>
+                  <dt className="text-muted-foreground text-sm">Protivnik</dt>
+                  <dd>{data.opponent.name}</dd>
+                </div>
+                <div>
+                  <dt className="text-muted-foreground text-sm">Lokacija</dt>
+                  <dd>{locationLabels[data.locationType]}</dd>
+                </div>
+                <div>
+                  <dt className="text-muted-foreground text-sm">Mjesto</dt>
+                  <dd>{data.venue?.name ?? "Nije određeno"}</dd>
+                </div>
+              </dl>
+            </CardContent>
+          </Card>
         </TabsContent>
         <TabsContent value="lineup">
           <LineupTab match={data} />
@@ -301,7 +328,7 @@ function MatchPhysicalTab({ match }: { match: MatchResponse }) {
     queryKey: importQueryKeys.list({ matchId }),
     queryFn: () => importsApi.list({ matchId }),
   });
-  if (workloads.isLoading) return <Skeleton className="h-48 w-full" />;
+  if (workloads.isLoading) return <LoadingState layout="table" />;
   if (workloads.isError)
     return (
       <Alert variant="destructive">
@@ -331,7 +358,7 @@ function MatchPhysicalTab({ match }: { match: MatchResponse }) {
         {imports.data?.items.length ? (
           imports.data.items.map((item) => (
             <Link
-              className="text-primary text-sm"
+              className="text-link hover:text-link-hover text-sm underline"
               key={item.id}
               to={`/imports?importJobId=${item.id}`}
             >

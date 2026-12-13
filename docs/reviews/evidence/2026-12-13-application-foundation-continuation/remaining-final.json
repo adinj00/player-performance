@@ -1,0 +1,76 @@
+[
+  {
+    "name": "shared Player edit validation light",
+    "status": "PASS",
+    "data": {
+      "required": true,
+      "focused": true,
+      "error": "Unesite ime."
+    }
+  },
+  {
+    "name": "shared contextual Match import light",
+    "status": "PASS",
+    "data": {
+      "url": "http://localhost:5173/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=physical",
+      "snapshot": "- dialog \"Učitaj GPS podatke\":\n  - heading \"Učitaj GPS podatke\" [level=2]\n  - paragraph: Prvo odaberite izvorni fajl, zatim njegov nepromjenjivi kontekst.\n  - paragraph: \"* Obavezna polja\"\n  - group:\n    - text: Odaberite fajl\n    - button \"Odaberite fajl\"\n    - paragraph: \"Podržano: .csv,.xlsx. Maksimalno 512 MB.\"\n  - group:\n    - text: Vrsta importa\n    - paragraph: GPS / fizički podaci utakmice\n  - group:\n    - text: Izvor\n    - combobox \"Izvor\": Sve\n  - group:\n    - text: Selekcija\n    - paragraph: GA provjera selekcije\n  - group:\n    - text: Utakmica\n    - combobox \"Utakmica\": GA provjera selekcije – GA protivnik\n  - group:\n    - text: Opis\n    - textbox \"Opis\"\n  - button \"Odustani\"\n  - button \"Pokreni import\" [disabled]\n  - button \"Zatvori\""
+    }
+  },
+  {
+    "name": "shared Player edit validation dark",
+    "status": "PASS",
+    "data": {
+      "required": true,
+      "focused": true,
+      "error": "Unesite ime."
+    }
+  },
+  {
+    "name": "shared contextual Match import dark",
+    "status": "PASS",
+    "data": {
+      "url": "http://localhost:5173/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=physical",
+      "snapshot": "- dialog \"Učitaj GPS podatke\":\n  - heading \"Učitaj GPS podatke\" [level=2]\n  - paragraph: Prvo odaberite izvorni fajl, zatim njegov nepromjenjivi kontekst.\n  - paragraph: \"* Obavezna polja\"\n  - group:\n    - text: Odaberite fajl\n    - button \"Odaberite fajl\"\n    - paragraph: \"Podržano: .csv,.xlsx. Maksimalno 512 MB.\"\n  - group:\n    - text: Vrsta importa\n    - paragraph: GPS / fizički podaci utakmice\n  - group:\n    - text: Izvor\n    - combobox \"Izvor\": Sve\n  - group:\n    - text: Selekcija\n    - paragraph: GA provjera selekcije\n  - group:\n    - text: Utakmica\n    - combobox \"Utakmica\": GA provjera selekcije – GA protivnik\n  - group:\n    - text: Opis\n    - textbox \"Opis\"\n  - button \"Odustani\"\n  - button \"Pokreni import\" [disabled]\n  - button \"Zatvori\""
+    }
+  },
+  {
+    "name": "hybrid actual validation draft save reopen",
+    "status": "PASS",
+    "data": {
+      "before": {
+        "value": "invalid",
+        "invalid": null,
+        "description": null
+      },
+      "persisted": {
+        "players": [
+          {
+            "goals": 25,
+            "assists": null
+          },
+          {
+            "goals": 0,
+            "assists": 0
+          },
+          {
+            "goals": 0,
+            "assists": 0
+          }
+        ],
+        "keepers": [
+          {
+            "saves": 35
+          },
+          {
+            "saves": 2
+          }
+        ]
+      },
+      "F5Owner": "Feature 9",
+      "media": {
+        "fine": true,
+        "coarse": true
+      }
+    }
+  }
+]

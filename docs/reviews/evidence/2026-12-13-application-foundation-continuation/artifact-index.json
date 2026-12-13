@@ -1,0 +1,590 @@
+{
+  "date": "2026-12-13",
+  "timezone": "Europe/Sarajevo",
+  "report": "REPO_ROOT\\docs\\reviews\\2026-12-08-application-foundation-verification.md",
+  "files": [
+    {
+      "name": "assignment-invalid-dark.png",
+      "bytes": 52159,
+      "sha256": "46e72c68eeb3620378fa4a087a8c87231fee440f17b64ac1c5f56a9b1ce00dcf"
+    },
+    {
+      "name": "assignment-invalid-light.png",
+      "bytes": 55240,
+      "sha256": "e121e93dae5506575f21cdfac23b1cd3552d0daa9b52794c6b66955418226162"
+    },
+    {
+      "name": "audit-expanded-dark.png",
+      "bytes": 75993,
+      "sha256": "bfe444d57a750874378d132fbd4a08bda608324ef952acc4c871a29908f1e124"
+    },
+    {
+      "name": "audit-expanded-light.png",
+      "bytes": 74680,
+      "sha256": "6a6bdc4160030fe0257f6c1d2b9af0fa218fa8d0907ba137fa7ac2f38cbe0de7"
+    },
+    {
+      "name": "browser-helpers.cjs",
+      "bytes": 2173,
+      "sha256": "fd8156edb4eab1880d979b1cbf5cd6d158cb04eec258112cc4e0594e252efddc"
+    },
+    {
+      "name": "checkpoint.md",
+      "bytes": 3117,
+      "sha256": "069c71cd0c88f5fa0373e6974b9b73ac3c75e355915b9930a1cc9f608a4fd0d0"
+    },
+    {
+      "name": "cleanup-final.json",
+      "bytes": 1327,
+      "sha256": "f00b39cb993407cd9b52b312ad86457b159325c629e139780bd108d08e671d07"
+    },
+    {
+      "name": "contrast-final.json",
+      "bytes": 7483,
+      "sha256": "10c92f1cf6597c8ab9a851e42ed99d56ca54f7114a95815fb32530213db3e00b"
+    },
+    {
+      "name": "contrast.cjs",
+      "bytes": 3586,
+      "sha256": "c7bcd06c0f25596e1c1943cb9fdae3fc4808076e4db16fd4f9b7388c5f00b083"
+    },
+    {
+      "name": "dashboard-context-shape.json",
+      "bytes": 1662,
+      "sha256": "b84bd2ed4d8a9344277518bc7d2dee7f1ef6ff51563268205ec2f33d561d347b"
+    },
+    {
+      "name": "dashboard-network-error-dark.png",
+      "bytes": 67230,
+      "sha256": "023e995b47c4c20f25b39808fb347ed2cd7aa6176ae1f7235ecb418f11491503"
+    },
+    {
+      "name": "dashboard-network-error-light.png",
+      "bytes": 66447,
+      "sha256": "24e3d000c4d2d2690666670f4453ddd15890c0c2271fef8054ec2d71b9352199"
+    },
+    {
+      "name": "dashboard-pending-dark.png",
+      "bytes": 43399,
+      "sha256": "81a35cac14f673efd2239dd049744c2aa96b3f96dcaeda14431e85b128324879"
+    },
+    {
+      "name": "dashboard-pending-light.png",
+      "bytes": 7162,
+      "sha256": "e81993480a537dc2fb5f534754da823d9b5a6cb2f40f8ba97ca0e5cba344767f"
+    },
+    {
+      "name": "dashboard-refresh-dark.png",
+      "bytes": 120522,
+      "sha256": "65eb5710db6b20e4eb2db40c48e693a950bde5808532e5361de41f19d1869f5d"
+    },
+    {
+      "name": "dashboard-refresh-light.png",
+      "bytes": 119235,
+      "sha256": "1ce8a1738d7c04511e3a584c4d606514a2e5c8137af4a7a05f599ac57b987480"
+    },
+    {
+      "name": "destructive-grid-focus-dark.png",
+      "bytes": 107004,
+      "sha256": "9cc8c43d024a0037dabbd8d3032c2f6f9ae5593cc08c06f066b9e9f1bddac9cc"
+    },
+    {
+      "name": "destructive-grid-focus-light.png",
+      "bytes": 105845,
+      "sha256": "2846e86787375be730d5c939543ae7439da9b43c36845aec40dd8b03075d03e5"
+    },
+    {
+      "name": "docker-ownership.json",
+      "bytes": 2138,
+      "sha256": "68ca1d5a78c8a5409123be289376b2f065b9ec5cd457fb36336dd53683eed1bd"
+    },
+    {
+      "name": "end-assignment-dark.png",
+      "bytes": 70332,
+      "sha256": "f05c2ad46c814ba20b6852c8a4ef1f7684a88f0d16a59fd90398c0719ab76f11"
+    },
+    {
+      "name": "end-assignment-light.png",
+      "bytes": 75540,
+      "sha256": "7e94005ce2a9f7458221c5962b769eb2be77a45a6c5eec89d460f01fdaba210b"
+    },
+    {
+      "name": "evidence-secret-scan.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "name": "final-fixture.json",
+      "bytes": 638,
+      "sha256": "55b94e53ee7a85b44c33fb6a25547b019b1015142fe120c10daafe880d26f995"
+    },
+    {
+      "name": "final-fixture.py",
+      "bytes": 851,
+      "sha256": "8bcded8d0171617835978e404271c05fbced862b9d94a5cb14c96d41da50895e"
+    },
+    {
+      "name": "final-listeners.json",
+      "bytes": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+    },
+    {
+      "name": "finalize.py",
+      "bytes": 2830,
+      "sha256": "035dc73f90ba77b77d341d7c24e3a23ef638837ebff82643e4460aa604843432"
+    },
+    {
+      "name": "forms-continuation.json",
+      "bytes": 143299,
+      "sha256": "ff1ceb5b115b49604bb259e5b38870c7561daba8d99705b74489d28cf2d62580"
+    },
+    {
+      "name": "forms-runtime.json",
+      "bytes": 17637,
+      "sha256": "2e9434cd255a7ba85061e86fea139e00db8047b587b2d11fa2e1ed75025edcd3"
+    },
+    {
+      "name": "forms.cjs",
+      "bytes": 8279,
+      "sha256": "9b718601b24ad3d806759da9c68313b64ce252a1b753f07ed3dd9f1a3a89d564"
+    },
+    {
+      "name": "hybrid-auth-dark.png",
+      "bytes": 35504,
+      "sha256": "3cfcc1ee01c8128c376896986d51d9227d0b9151384ae5486a9920f619ecf378"
+    },
+    {
+      "name": "hybrid-auth-light.png",
+      "bytes": 35277,
+      "sha256": "cc67d084139c1ef2338e13366c2f29df05987443d59882d17daba239fb04be51"
+    },
+    {
+      "name": "hybrid-Golmanska-statistika-dark.png",
+      "bytes": 106572,
+      "sha256": "72e041855418fab8f48b804516e027ee27c73a897b4a3077d7d1a5b6e16ab17a"
+    },
+    {
+      "name": "hybrid-Golmanska-statistika-light.png",
+      "bytes": 109794,
+      "sha256": "acbc832c6c8120673904817392afafa0c28c10522c5f2449d34f9712ce4cf0ca"
+    },
+    {
+      "name": "hybrid-probe.cjs",
+      "bytes": 984,
+      "sha256": "6f9f97e9d051e5e8f95016dec55350def7e9ba3dfb05f4ec891f463a46573df6"
+    },
+    {
+      "name": "hybrid-probe.json",
+      "bytes": 264,
+      "sha256": "543794a3fa495765bbac24cbac18f2268d364a7dc0b2a94dc710d7ddc9dfb387"
+    },
+    {
+      "name": "hybrid-readonly-Golmanska-statistika-dark.png",
+      "bytes": 110297,
+      "sha256": "763be781e172b37f113f5cd06f5e38e1fe3b68d644d9a537667e71336401b1eb"
+    },
+    {
+      "name": "hybrid-readonly-Golmanska-statistika-light.png",
+      "bytes": 110284,
+      "sha256": "a1cd1195eaec3ec2df6bafa87743ca971f2459ef82004d504d636bcafba03a68"
+    },
+    {
+      "name": "hybrid-readonly-Statistika-igrača-dark.png",
+      "bytes": 112263,
+      "sha256": "5e99826bb6a40cf279ee55b6d7bc3f8d8457aec73318764816d8cf12e9d0bf3a"
+    },
+    {
+      "name": "hybrid-readonly-Statistika-igrača-light.png",
+      "bytes": 109770,
+      "sha256": "2f10bfd80f56ee055612132843b4f7dee8d0c5e14812627053d72132014bcc2d"
+    },
+    {
+      "name": "hybrid-runtime.json",
+      "bytes": 139239,
+      "sha256": "1572840a513690aff1bf765bf8d04c2e5c1cd43039680a36a94e8e3a6d67cd27"
+    },
+    {
+      "name": "hybrid-Statistika-igrača-dark.png",
+      "bytes": 111126,
+      "sha256": "cf0c1fa603adea40d1ad5e5220d822703fbc6bc8ca51eb007b228ac46dd55936"
+    },
+    {
+      "name": "hybrid-Statistika-igrača-light.png",
+      "bytes": 111752,
+      "sha256": "f6467ed9103adc8d3ee379dff40d92f1e1b4551a2a9d080cc7889ff680be6724"
+    },
+    {
+      "name": "hybrid.cjs",
+      "bytes": 3922,
+      "sha256": "050e527c53d1a791299b0db341f390a767f3dcc6cb18e8571454cd34c23303ea"
+    },
+    {
+      "name": "import-conditional-dark.png",
+      "bytes": 36107,
+      "sha256": "4526d7536ca9dde2399c64b5a7d959241183c112dcd5f4af47121bd3c9cde49f"
+    },
+    {
+      "name": "import-conditional-light.png",
+      "bytes": 36794,
+      "sha256": "661ead9b096d08507d4e86d3bc8735fae0abda227bf00df88afbf8e02efa4657"
+    },
+    {
+      "name": "import-invalid-dark.png",
+      "bytes": 42037,
+      "sha256": "7692e03caa4c875d8b63b03e48465a5106ada81c6154947223a81f52331c6a73"
+    },
+    {
+      "name": "import-invalid-light.png",
+      "bytes": 43617,
+      "sha256": "5f9548b069f255ddd6b7f0c9566dc4f3f67e23766c7a6e870dc4fe169b79f723"
+    },
+    {
+      "name": "inspect-audit.txt",
+      "bytes": 46387,
+      "sha256": "a04a33fb70389f6eb8721424a305a6c14bca376835db86a14596ba1f6fe9dbde"
+    },
+    {
+      "name": "inspect-availability.txt",
+      "bytes": 2318,
+      "sha256": "427143cbaad81773c4b23b15dfc775affd05697d385c2ab7343755f809657722"
+    },
+    {
+      "name": "inspect-statistics.txt",
+      "bytes": 5112,
+      "sha256": "7cfb098fe0a1b4b86591a6e0446c5e7ed3637bf74f1e3072d97148f338e1f6a9"
+    },
+    {
+      "name": "inspect.cjs",
+      "bytes": 648,
+      "sha256": "5c24438af62477e8e1b9a84e3b6908da2a3f776dbe169e4e44a9eaec8c0f35ac"
+    },
+    {
+      "name": "invalid-field-focus-dark.png",
+      "bytes": 140466,
+      "sha256": "300b25e2b81299c577f687f9110e1786d641b775d9cc74a0d229a6c3bb9d7467"
+    },
+    {
+      "name": "invalid-field-focus-light.png",
+      "bytes": 153486,
+      "sha256": "9204d339042c316f88c6751dc8c706da8012273272e9c7c484e34da03ae1e963"
+    },
+    {
+      "name": "loading-runtime.json",
+      "bytes": 9975,
+      "sha256": "0026ffce3079a2ac4f3e5a0a695f5179648d55bbf554994913b6c7fe2df85f56"
+    },
+    {
+      "name": "loading.cjs",
+      "bytes": 2429,
+      "sha256": "81da1765924942feb38195a17727c8a3fc6117e1e76b917a3434f935c4593bd0"
+    },
+    {
+      "name": "match-context-import-dark.png",
+      "bytes": 110086,
+      "sha256": "06a028c694fd517af0112b0c2f4ea2231b5f7ab077f24642525651a609ec018c"
+    },
+    {
+      "name": "match-context-import-light.png",
+      "bytes": 118000,
+      "sha256": "a02b9d43261250bc42176ab94fc138891daf0930c449b041321865517366cc68"
+    },
+    {
+      "name": "native-auth-dark.png",
+      "bytes": 53279,
+      "sha256": "838094e0b8af189de4f07c6c880b2b90923388da7e9543e885bfbabf99c9447c"
+    },
+    {
+      "name": "native-auth-light.png",
+      "bytes": 67607,
+      "sha256": "73335b66d0b140be7a94d8e476c9f4645379d43b3ad9fdaac108363ab6f80edb"
+    },
+    {
+      "name": "native-auth-toggle-dark.png",
+      "bytes": 49961,
+      "sha256": "02f8e471dd2ae3ebde02ee09fc0efc2caf7b92c9382a573a4465de4f9f4c3b83"
+    },
+    {
+      "name": "native-auth-toggle-light.png",
+      "bytes": 65440,
+      "sha256": "ea357b7b6e906c610073c3fce69548d5fc71bbfbc0a8284b95489933af04b8b6"
+    },
+    {
+      "name": "native-browser-200.png",
+      "bytes": 87181,
+      "sha256": "ca619a9d16a91e60f6c8d3a9fe9c38f9ec92381a1e23c8e38a2369967722e217"
+    },
+    {
+      "name": "native-continuation.cjs",
+      "bytes": 3466,
+      "sha256": "9c1866871a4739b13f83480a902038ce5561481a76c26cb4dd797728b13b298d"
+    },
+    {
+      "name": "native-continuation.json",
+      "bytes": 148771,
+      "sha256": "7d1dfdb54911011600310d5dcc022be3cc30f7c0df27fdbdab9af6fbca77c51c"
+    },
+    {
+      "name": "native-final-focus.png",
+      "bytes": 80634,
+      "sha256": "c0960cd920e7d2a57e730c5cb25d3ee2400512bf2a9afd18af26c3e9a7d2b920"
+    },
+    {
+      "name": "native-grid-Golmanska-statistika-dark.png",
+      "bytes": 86408,
+      "sha256": "a3149d75dac1bc81999af931347e35bd88b8430d618214cc3ce2e0d8d418b3b4"
+    },
+    {
+      "name": "native-grid-Golmanska-statistika-light.png",
+      "bytes": 85067,
+      "sha256": "23ea47ee0ecbe492592e091cf718dc455caac05d03890b0f636b615cff9e04d0"
+    },
+    {
+      "name": "native-grid-Statistika-igrača-dark.png",
+      "bytes": 87817,
+      "sha256": "99c8c2a63117a313914dfc81d45978a036dde851366eddfd9dc2e24d099c979e"
+    },
+    {
+      "name": "native-grid-Statistika-igrača-light.png",
+      "bytes": 86445,
+      "sha256": "5253256e24ef364003eb861eb1776803421aa0c85c5776046cf54ac8de24e59c"
+    },
+    {
+      "name": "native-host.cjs",
+      "bytes": 730,
+      "sha256": "a9cc585811888507ea8c69a718893df4edb71d15f341188c550ee20cc627710f"
+    },
+    {
+      "name": "native-menu-final.json",
+      "bytes": 4302,
+      "sha256": "eb3a1bf7c6b0fe502181da5ebfc40b3eccc887b45e8cdc3c3f327ea74c214cca"
+    },
+    {
+      "name": "native-menu.cjs",
+      "bytes": 1585,
+      "sha256": "bf7e537905ff4da148eb3044b0156ede01daf5cbab589891c1db6c1c3a9455c4"
+    },
+    {
+      "name": "native-readonly-Golmanska-statistika-dark.png",
+      "bytes": 77760,
+      "sha256": "64a461b3a0f75efea120e03bad3b4a9d6abcfe63b353c1073309dfac22d50c2f"
+    },
+    {
+      "name": "native-readonly-Golmanska-statistika-light.png",
+      "bytes": 76736,
+      "sha256": "228164fce9e0ef731a9182a0056376f44197d4140e13028b76989556b3f65e9e"
+    },
+    {
+      "name": "native-readonly-Statistika-igrača-dark.png",
+      "bytes": 83111,
+      "sha256": "22f434e3b2f859a95677f4bd942ce9059a2fedab573d3bb5b04b3fd7f6ffccea"
+    },
+    {
+      "name": "native-readonly-Statistika-igrača-light.png",
+      "bytes": 81898,
+      "sha256": "0fe57997ccc47c4c43be0473b41dc1c7dba3c6fd4ade8671bc6576bc37e98f2c"
+    },
+    {
+      "name": "native-staff-menu-final-dark.png",
+      "bytes": 96846,
+      "sha256": "bd17e6b28f016fc81da1f38eddcbe9537b7a367d6a40c6dc5f9bb8d050e5c26f"
+    },
+    {
+      "name": "native-staff-menu-final-light.png",
+      "bytes": 108471,
+      "sha256": "9beb07e2162221f5cd3c60b8a956eae78c2e3bfcca5c81308933c2adfc674c9a"
+    },
+    {
+      "name": "native-staff-menu-light.png",
+      "bytes": 138906,
+      "sha256": "c03c9a4a27fae7773e8373b33081abe5d4a514aea8c2120a9152d76d2b8f5af0"
+    },
+    {
+      "name": "overlay-field-contrast-dark.png",
+      "bytes": 140466,
+      "sha256": "300b25e2b81299c577f687f9110e1786d641b775d9cc74a0d229a6c3bb9d7467"
+    },
+    {
+      "name": "overlay-field-contrast-light.png",
+      "bytes": 153486,
+      "sha256": "9204d339042c316f88c6751dc8c706da8012273272e9c7c484e34da03ae1e963"
+    },
+    {
+      "name": "ownership.py",
+      "bytes": 1628,
+      "sha256": "719a11887b4b5687407b6b1277f27a5beaa651585dbfa7de4141d644b04341b8"
+    },
+    {
+      "name": "player-edit-invalid-dark.png",
+      "bytes": 122349,
+      "sha256": "c9c0dd32a521dc3075d38648d056477238d97b834f181ab8f9923f148a2c1401"
+    },
+    {
+      "name": "player-edit-invalid-light.png",
+      "bytes": 133250,
+      "sha256": "d1ca92412b5bebbede7ad5e0ae3efc951a6cdd688466f8b3ed6652ea22dd1c2a"
+    },
+    {
+      "name": "player-invalid-dark.png",
+      "bytes": 37566,
+      "sha256": "4db848697e85f6a039d39bb5aa03dd4ec17376abe0af0d07863f2f0c1e47dc1a"
+    },
+    {
+      "name": "player-invalid-light.png",
+      "bytes": 40377,
+      "sha256": "44f443d136c67d61003f0f4df19cc9878608c4956040920c6d62433787d35a48"
+    },
+    {
+      "name": "read-only.cjs",
+      "bytes": 1837,
+      "sha256": "7caeaaac35aba5499269f3fa299c196ab5d59aa980a63a49abdb7f7388669077"
+    },
+    {
+      "name": "readonly-extra-runtime.json",
+      "bytes": 73362,
+      "sha256": "525160c64f12a05a414daf851beba4e680a1e75782fd8f55e15216b51a46eee2"
+    },
+    {
+      "name": "remaining-final.json",
+      "bytes": 3147,
+      "sha256": "d82b3472c297a88cc7d58c2ec0e4e0ea3e20d69937ce73fb5848ffb8e3dd0f7f"
+    },
+    {
+      "name": "remaining-runtime.json",
+      "bytes": 16345,
+      "sha256": "d073edcdb4c77e6fcf195b4f82ef14ae56b2991de4892f3765fa0202fa182a61"
+    },
+    {
+      "name": "remaining.cjs",
+      "bytes": 4329,
+      "sha256": "c25613de52bb232db916e8730dc42385761a09858c4e730daaa6bad8524dab7d"
+    },
+    {
+      "name": "retained-quality-gates.json",
+      "bytes": 738,
+      "sha256": "75d3852612c4c736002dc828b64c92f594bebf7646f652565c1fc2e4d14e6e85"
+    },
+    {
+      "name": "retention-validation.json",
+      "bytes": 513,
+      "sha256": "ee5bf1203ca85d4b004cde4f9b2edc105095f050ee75885afb228d8fc97c2a8a"
+    },
+    {
+      "name": "select-keyboard-active-dark.png",
+      "bytes": 112116,
+      "sha256": "41d1aa1634b380451027d00f60bdebe7d446207b3e05ebfa9e9801d05ea6c0e9"
+    },
+    {
+      "name": "select-keyboard-active-light.png",
+      "bytes": 112618,
+      "sha256": "995d2d01536d92b5925bae69d56d582d68d3e02711eed22b391c1b96804d42e5"
+    },
+    {
+      "name": "selected-tab-focus-dark.png",
+      "bytes": 108315,
+      "sha256": "c3f132f6f41979f0fcb8925e93c62cf69b57e81b4bc7f1b6b8a24c27c13e1a79"
+    },
+    {
+      "name": "selected-tab-focus-light.png",
+      "bytes": 107109,
+      "sha256": "83faf1bfab0640d4f4620f08c48d95fe6c41df45d5b65c1e4aaa58a42bb3bcf9"
+    },
+    {
+      "name": "selected-tab-settled-dark.png",
+      "bytes": 111605,
+      "sha256": "a45152948b1056ce0fdd56735fc8dc969451227871ab97a2e70924740261df80"
+    },
+    {
+      "name": "selected-tab-settled-light.png",
+      "bytes": 109866,
+      "sha256": "c6a63769a91b2837487b01441de4173dc8f178c8a66b9d9b478a468f19b56bbe"
+    },
+    {
+      "name": "shared-settings-dark.png",
+      "bytes": 39148,
+      "sha256": "c988561325b426f6311bbfada6bed59ae8aa78497309ebdabcb7229fb9fb15a6"
+    },
+    {
+      "name": "shared-settings-light.png",
+      "bytes": 41492,
+      "sha256": "96e137175e50fdb5c582a17f74a7fa39f84c3947b1c9f0f6bd60e7bc789f464a"
+    },
+    {
+      "name": "state-contrast-summary.json",
+      "bytes": 674,
+      "sha256": "84167148ad11b26383810fe85437c49b7a62e70ce18cb2f7c46cb3601abf5aa0"
+    },
+    {
+      "name": "states-continuation.json",
+      "bytes": 25889,
+      "sha256": "de0957baa182086670f0bcd286a768fdd89fb910b080b381759f530565b933fe"
+    },
+    {
+      "name": "states-final.json",
+      "bytes": 27746,
+      "sha256": "61bfe2cc267727ce53794ee0a611f5b19955c9eda5975af232ef15495b5db8a4"
+    },
+    {
+      "name": "states.cjs",
+      "bytes": 3631,
+      "sha256": "2e8285dd12d6284c1541d31635fd37a6e7c8a1ec6847a919ba1396979a05f95f"
+    },
+    {
+      "name": "tab-focus-settled.json",
+      "bytes": 2563,
+      "sha256": "5c2a32b5082be1deb03a942bc5b71d0784144e816516c334287a9c43df474407"
+    },
+    {
+      "name": "tab-focus.cjs",
+      "bytes": 872,
+      "sha256": "7e7884b6af0b8a919822fd0b44452d07551238e79f2c0729e52f2f9fbef86c1d"
+    },
+    {
+      "name": "toast-success-dark.png",
+      "bytes": 110675,
+      "sha256": "87bb703f5305f2e361e7fcb8a1e491b171a8796de4bb05645f069532001a5b35"
+    },
+    {
+      "name": "toast-success-light.png",
+      "bytes": 110065,
+      "sha256": "0d2e8cacb9ef674993d081719bab315e524c0037d6805d47411b6a3b043f0c35"
+    },
+    {
+      "name": "tooltip-diagnostic.json",
+      "bytes": 2374,
+      "sha256": "6461aab3ebd63e5552a417a65685b42ede9a0bf8f54e03723e5bc11a49a5c0e2"
+    },
+    {
+      "name": "tooltip-diagnostic.png",
+      "bytes": 111649,
+      "sha256": "dd282e13de6e09ebf3bdcfdc6790c5a32474d668e99d63df9849297d617b4ce0"
+    },
+    {
+      "name": "tooltip-keyboard-dark.png",
+      "bytes": 115583,
+      "sha256": "2044eef6a7c16db5881cc7020b052097435530856d50e629644e0f297bf1317d"
+    },
+    {
+      "name": "tooltip-keyboard-light.png",
+      "bytes": 114196,
+      "sha256": "313a0c45f15894e3b44bae8eb26b956ee0c792c06a8fe38db1becf052bada812"
+    },
+    {
+      "name": "tooltip-pointer-dark.png",
+      "bytes": 113246,
+      "sha256": "cd41a8fa9d145c8fc0d13edd282a8734283d62c7cb2c99245510998567189098"
+    },
+    {
+      "name": "tooltip-pointer-light.png",
+      "bytes": 111756,
+      "sha256": "3f4bfb40c6046dce6404e0cf9941157ec8c25d8da588005030ea54bbc0a18f0e"
+    },
+    {
+      "name": "tooltip-probe.cjs",
+      "bytes": 869,
+      "sha256": "9e93f18024f3fd7859dabfe4e472e9a31162d4e64f4ccaa80d00951baff694c3"
+    }
+  ],
+  "missing_report_links": [],
+  "retained_evidence_root": "../2026-12-08-application-foundation-ga-resume",
+  "scope_or_spec_changes": false
+}

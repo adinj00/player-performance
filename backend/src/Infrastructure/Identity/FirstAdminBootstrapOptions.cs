@@ -18,7 +18,7 @@ public sealed class FirstAdminBootstrapOptions
     {
         if (!Enabled)
         {
-            return "First admin bootstrap is required while the user store is empty. Set Bootstrap:FirstAdmin:Enabled=true and provide the required first-admin configuration.";
+            return "First admin bootstrap is required while the user store is empty. Use the guarded local bootstrap command for Development.";
         }
 
         if (string.IsNullOrWhiteSpace(Email) || !new EmailAddressAttribute().IsValid(Email))

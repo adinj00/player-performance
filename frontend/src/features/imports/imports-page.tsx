@@ -1,13 +1,16 @@
+import { ListPagination } from "@/components/common/list-pagination";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { UploadIcon } from "lucide-react";
 import { invalidateDashboardOverview } from "@/features/dashboard";
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 import { useQueryStates, parseAsInteger, parseAsString } from "nuqs";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/common/page-header";
 import { TableRegion } from "@/components/common/table-region";
 import { DatePicker } from "@/components/common/date-picker";
 import { FilterSelect } from "@/components/common/filter-select";
+import { FormErrorSummary } from "@/components/common/form-error-summary";
+import { RequiredFieldsNote } from "@/components/common/required-fields-note";
 import { ErrorState } from "@/components/common/error-state";
 import { LoadingState } from "@/components/common/loading-state";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -21,7 +24,14 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldTitle,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
 import {
@@ -213,7 +223,7 @@ export function ImportsPage() {
           </AlertDescription>
         </Alert>
       ) : null}
-      <section className="border-border bg-card grid gap-3 rounded-xl border p-4 md:flex md:flex-wrap">
+      <section className="border-border bg-card grid items-end gap-3 rounded-xl border p-4 md:flex md:flex-wrap">
         <Input
           aria-label="Pretraži importe"
           className="w-full md:w-56"
@@ -293,22 +303,26 @@ export function ImportsPage() {
           className="w-full md:w-52"
           onChange={(matchId) => setFilter({ matchId })}
         />
-        <DatePicker
-          id="import-date-from"
-          aria-label="Datum od"
-          value={url.dateFrom ?? undefined}
-          onChange={(dateFrom) => setFilter({ dateFrom })}
-          placeholder="Datum od"
-          className="w-full md:w-40"
-        />
-        <DatePicker
-          id="import-date-to"
-          aria-label="Datum do"
-          value={url.dateTo ?? undefined}
-          onChange={(dateTo) => setFilter({ dateTo })}
-          placeholder="Datum do"
-          className="w-full md:w-40"
-        />
+        <Field className="w-full gap-2 md:w-40">
+          <FieldLabel htmlFor="import-date-from">Datum od</FieldLabel>
+          <DatePicker
+            id="import-date-from"
+            value={url.dateFrom ?? undefined}
+            onChange={(dateFrom) => setFilter({ dateFrom })}
+            placeholder="Datum od"
+            className="w-full"
+          />
+        </Field>
+        <Field className="w-full gap-2 md:w-40">
+          <FieldLabel htmlFor="import-date-to">Datum do</FieldLabel>
+          <DatePicker
+            id="import-date-to"
+            value={url.dateTo ?? undefined}
+            onChange={(dateTo) => setFilter({ dateTo })}
+            placeholder="Datum do"
+            className="w-full"
+          />
+        </Field>
         {Object.entries(url).some(
           ([key, value]) => key !== "page" && key !== "importJobId" && value,
         ) ? (
@@ -351,29 +365,13 @@ export function ImportsPage() {
         />
       ) : null}
       {list.data && list.data.totalPages > 1 ? (
-        <div className="flex justify-between">
-          <span className="text-muted-foreground text-sm">
-            Stranica {list.data.page} od {list.data.totalPages} ·{" "}
-            {list.data.totalCount} importa
-          </span>
-          <div className="flex gap-2">
-            <Button
-              size="sm"
-              variant="outline"
-              disabled={list.data.page <= 1}
-              onClick={() => setFilter({ page: list.data!.page - 1 })}
-            >
-              Prethodna
-            </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              disabled={list.data.page >= list.data.totalPages}
-              onClick={() => setFilter({ page: list.data!.page + 1 })}
-            >
-              Sljedeća
-            </Button>
-          </div>
+        <div className="flex justify-end">
+          <ListPagination
+            page={list.data.page}
+            total={list.data.totalPages}
+            queryKey="page"
+            label={`Stranica ${list.data.page} od ${list.data.totalPages} · ${list.data.totalCount} importa`}
+          />
         </div>
       ) : null}
       <ImportDetail
@@ -385,12 +383,11 @@ export function ImportsPage() {
         issueSeverity={url.issueSeverity}
         auditPage={url.auditPage}
         onTab={(detailTab) => void setUrl({ detailTab })}
-        onPreviewPage={(previewPage) => void setUrl({ previewPage })}
-        onIssuesPage={(issuesPage) => void setUrl({ issuesPage })}
+
         onSeverity={(issueSeverity) =>
           void setUrl({ issueSeverity, issuesPage: 1 })
         }
-        onAuditPage={(auditPage) => void setUrl({ auditPage })}
+
         onClose={() => void setUrl({ importJobId: null })}
       />
     </div>
@@ -398,23 +395,32 @@ export function ImportsPage() {
 }
 function Filter({
   label,
+  required,
   value,
   items,
   onChange,
 }: {
   label: string;
+  required?: boolean;
   value: string | null;
   items: Array<[string, string]>;
   onChange: (value: string | null) => void;
 }) {
+  const id = useId();
   return (
     <Field>
-      <FieldLabel>{label}</FieldLabel>
+      <FieldLabel htmlFor={id} required={required}>
+        {label}
+      </FieldLabel>
       <Select
         value={value ?? "all"}
         onValueChange={(next) => onChange(next === "all" ? null : next)}
       >
-        <SelectTrigger className="w-full">
+        <SelectTrigger
+          id={id}
+          aria-required={required || undefined}
+          className="w-full"
+        >
           <SelectValue>
             {value
               ? (items.find(([code]) => code === value)?.[1] ?? value)
@@ -548,6 +554,9 @@ export function CreateImport({
   const [description, setDescription] = useState("");
   const [progress, setProgress] = useState<number | null>(null);
   const [controller, setController] = useState<AbortController | null>(null);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+  const [emptyFileError, setEmptyFileError] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
   const client = useQueryClient();
   const matchOptions = useQuery({
     queryKey: ["matches", "import-create", teamId],
@@ -556,20 +565,28 @@ export function CreateImport({
   });
   const accepted =
     capabilities?.fileTypes.flatMap((item) => item.extensions).join(",") ?? "";
+  const fileTooLarge =
+    file !== null && file.size > (capabilities?.maxUploadSizeBytes ?? 0);
+  const fileError = fileTooLarge
+    ? "Odabrani fajl prelazi maksimalnu veličinu."
+    : emptyFileError
+      ? "Odabrani fajl je prazan. Odaberite CSV ili XLSX fajl sa sadržajem."
+      : null;
   const submit = async () => {
     if (
       !file ||
       !type ||
       !source ||
       !teamId ||
+      fileTooLarge ||
       (matchesRequired(type) && !matchId) ||
       (source === "OTHER" && !sourceLabel)
     )
       return;
+    setUploadError(null);
     if (file.size === 0) {
-      toast.error(
-        "Odabrani fajl je prazan. Odaberite CSV ili XLSX fajl sa sadržajem.",
-      );
+      setEmptyFileError(true);
+      fileInput.current?.focus();
       return;
     }
     const abort = new AbortController();
@@ -599,11 +616,13 @@ export function CreateImport({
       onCreated(job);
       toast.success("Izvorni fajl je učitan.");
     } catch (error) {
-      toast.error(
-        abort.signal.aborted
-          ? "Učitavanje je prekinuto. Server je možda završio zahtjev; historija je osvježena."
-          : errorMessage(error),
-      );
+      if (abort.signal.aborted) {
+        toast.error(
+          "Učitavanje je prekinuto. Server je možda završio zahtjev; historija je osvježena.",
+        );
+      } else {
+        setUploadError(errorMessage(error));
+      }
       await client.invalidateQueries({ queryKey: ["importList"] });
       await invalidateDashboardOverview(client);
     } finally {
@@ -613,7 +632,15 @@ export function CreateImport({
   };
   return (
     <>
-      <Button disabled={disabled} onClick={() => setOpen(true)}>
+      <Button
+        disabled={disabled}
+        onClick={() => {
+          setUploadError(null);
+          setEmptyFileError(false);
+          setFile(null);
+          setOpen(true);
+        }}
+      >
         <UploadIcon data-icon="inline-start" />
         {context ? "Učitaj GPS podatke" : "Novi import"}
       </Button>
@@ -634,27 +661,46 @@ export function CreateImport({
           </DialogHeader>
           <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4">
             <FieldGroup>
-              <Field>
-                <FieldLabel htmlFor="import-file">Odaberite fajl</FieldLabel>
+              <FormErrorSummary errors={uploadError} />
+              <RequiredFieldsNote />
+              <Field data-invalid={Boolean(fileError)}>
+                <FieldLabel htmlFor="import-file" required>
+                  Odaberite fajl
+                </FieldLabel>
                 <Input
                   id="import-file"
+                  ref={fileInput}
                   type="file"
+                  required
                   accept={accepted}
-                  onChange={(event) => setFile(event.target.files?.[0] ?? null)}
+                  aria-invalid={Boolean(fileError)}
+                  aria-describedby={
+                    fileError
+                      ? "import-file-help import-file-error"
+                      : "import-file-help"
+                  }
+                  onChange={(event) => {
+                    setEmptyFileError(false);
+                    setFile(event.target.files?.[0] ?? null);
+                  }}
                 />
-                <p className="text-muted-foreground text-xs">
+                <FieldDescription id="import-file-help" className="text-xs">
                   Podržano: {accepted || "nije dostupno"}. Maksimalno{" "}
                   {capabilities ? size(capabilities.maxUploadSizeBytes) : "—"}.
-                </p>
+                </FieldDescription>
+                {fileError && (
+                  <FieldError id="import-file-error">{fileError}</FieldError>
+                )}
               </Field>
               {context ? (
                 <Field>
-                  <FieldLabel>Vrsta importa</FieldLabel>
+                  <FieldTitle>Vrsta importa</FieldTitle>
                   <p className="text-sm">{types[context.importType]}</p>
                 </Field>
               ) : (
                 <Filter
                   label="Vrsta importa"
+                  required
                   value={type}
                   items={
                     capabilities?.importTypes.map((value) => [
@@ -667,6 +713,7 @@ export function CreateImport({
               )}
               <Filter
                 label="Izvor"
+                required
                 value={source}
                 items={
                   capabilities?.sourceSystems.map((value) => [
@@ -680,7 +727,7 @@ export function CreateImport({
               />
               {context ? (
                 <Field>
-                  <FieldLabel>Selekcija</FieldLabel>
+                  <FieldTitle>Selekcija</FieldTitle>
                   <p className="text-sm">
                     {teams.find((team) => team.id === context.teamId)?.name ??
                       "Nije dostupno"}
@@ -689,6 +736,7 @@ export function CreateImport({
               ) : (
                 <Filter
                   label="Selekcija"
+                  required
                   value={teamId || null}
                   items={teams.map((team) => [team.id, team.name])}
                   onChange={(value) => {
@@ -700,6 +748,7 @@ export function CreateImport({
               {matchesRequired(type) ? (
                 <Filter
                   label="Utakmica"
+                  required
                   value={matchId || null}
                   items={
                     matchOptions.data?.items.map((match) => [
@@ -712,9 +761,12 @@ export function CreateImport({
               ) : null}
               {source === "OTHER" ? (
                 <Field>
-                  <FieldLabel htmlFor="source-label">Naziv izvora</FieldLabel>
+                  <FieldLabel htmlFor="source-label" required>
+                    Naziv izvora
+                  </FieldLabel>
                   <Input
                     id="source-label"
+                    required
                     value={sourceLabel}
                     onChange={(event) => setSourceLabel(event.target.value)}
                   />
@@ -730,7 +782,7 @@ export function CreateImport({
               </Field>
               {progress !== null ? (
                 <Field>
-                  <FieldLabel>Učitavanje: {progress}%</FieldLabel>
+                  <FieldTitle>Učitavanje: {progress}%</FieldTitle>
                   <Progress value={progress} aria-label="Napredak učitavanja" />
                   <p
                     aria-live="polite"
@@ -763,9 +815,7 @@ export function CreateImport({
                   !teamId ||
                   (matchesRequired(type) && !matchId) ||
                   (source === "OTHER" && !sourceLabel) ||
-                  (file
-                    ? file.size > (capabilities?.maxUploadSizeBytes ?? 0)
-                    : false)
+                  fileTooLarge
                 }
                 onClick={() => void submit()}
               >
@@ -788,10 +838,9 @@ function ImportDetail({
   issueSeverity,
   auditPage,
   onTab,
-  onPreviewPage,
-  onIssuesPage,
+
   onSeverity,
-  onAuditPage,
+
   onClose,
 }: {
   id: string | null;
@@ -802,10 +851,9 @@ function ImportDetail({
   issueSeverity: string | null;
   auditPage: number;
   onTab: (value: string | null) => void;
-  onPreviewPage: (value: number) => void;
-  onIssuesPage: (value: number) => void;
+
   onSeverity: (value: string | null) => void;
-  onAuditPage: (value: number) => void;
+
   onClose: () => void;
 }) {
   const client = useQueryClient();
@@ -968,10 +1016,8 @@ function ImportDetail({
                   issueSeverity={issueSeverity}
                   auditPage={auditPage}
                   onTab={onTab}
-                  onPreviewPage={onPreviewPage}
-                  onIssuesPage={onIssuesPage}
+
                   onSeverity={onSeverity}
-                  onAuditPage={onAuditPage}
                 />
               </div>
             ) : null}
@@ -1071,10 +1117,8 @@ function ImportDetailTabs({
   issueSeverity,
   auditPage,
   onTab,
-  onPreviewPage,
-  onIssuesPage,
+
   onSeverity,
-  onAuditPage,
 }: {
   job: ImportJob;
   tab: string | null;
@@ -1083,10 +1127,8 @@ function ImportDetailTabs({
   issueSeverity: string | null;
   auditPage: number;
   onTab: (value: string | null) => void;
-  onPreviewPage: (value: number) => void;
-  onIssuesPage: (value: number) => void;
+
   onSeverity: (value: string | null) => void;
-  onAuditPage: (value: number) => void;
 }) {
   const active = tab === "validation" || tab === "audit" ? tab : "preview";
   const preview = useQuery({
@@ -1216,7 +1258,6 @@ function ImportDetailTabs({
             loading={preview.isLoading}
             error={preview.isError}
             retry={() => void preview.refetch()}
-            onPage={onPreviewPage}
           />
         ) : active === "validation" ? (
           <ValidationView
@@ -1227,7 +1268,6 @@ function ImportDetailTabs({
             severity={issueSeverity}
             onSeverity={onSeverity}
             retry={() => void issues.refetch()}
-            onPage={onIssuesPage}
           />
         ) : audit.isLoading ? (
           <AuditLoading />
@@ -1245,7 +1285,7 @@ function ImportDetailTabs({
             />
             <>
               {audit.data ? (
-                <AuditPagination data={audit.data} onPage={onAuditPage} />
+                <AuditPagination data={audit.data} queryKey="auditPage" />
               ) : null}
             </>
           </div>
@@ -1260,14 +1300,12 @@ function PreviewView({
   loading,
   error,
   retry,
-  onPage,
 }: {
   job: ImportJob;
   data: import("@/features/imports/types").Preview | undefined;
   loading: boolean;
   error: boolean;
   retry: () => void;
-  onPage: (page: number) => void;
 }) {
   if (!job.previewGeneratedAtUtc)
     return (
@@ -1321,24 +1359,11 @@ function PreviewView({
         </TableBody>
       </Table>
       {data.totalCount > data.pageSize ? (
-        <div className="flex justify-between p-3">
-          <Button
-            size="sm"
-            variant="outline"
-            disabled={data.page <= 1}
-            onClick={() => onPage(data.page - 1)}
-          >
-            Prethodna
-          </Button>
-          <Button
-            size="sm"
-            variant="outline"
-            disabled={data.page * data.pageSize >= data.totalCount}
-            onClick={() => onPage(data.page + 1)}
-          >
-            Sljedeća
-          </Button>
-        </div>
+        <ListPagination
+          page={data.page}
+          total={Math.ceil(data.totalCount / data.pageSize)}
+          queryKey="previewPage"
+        />
       ) : null}
     </div>
   );
@@ -1351,7 +1376,6 @@ function ValidationView({
   severity,
   onSeverity,
   retry,
-  onPage,
 }: {
   job: ImportJob;
   data: import("@/features/imports/types").ValidationIssues | undefined;
@@ -1360,7 +1384,6 @@ function ValidationView({
   severity: string | null;
   onSeverity: (value: string | null) => void;
   retry: () => void;
-  onPage: (page: number) => void;
 }) {
   if (!job.validationCompletedAtUtc)
     return (
@@ -1427,24 +1450,11 @@ function ValidationView({
         </Table>
       </div>
       {data && data.totalPages > 1 ? (
-        <div className="flex justify-between">
-          <Button
-            size="sm"
-            variant="outline"
-            disabled={data.page <= 1}
-            onClick={() => onPage(data.page - 1)}
-          >
-            Prethodna
-          </Button>
-          <Button
-            size="sm"
-            variant="outline"
-            disabled={data.page >= data.totalPages}
-            onClick={() => onPage(data.page + 1)}
-          >
-            Sljedeća
-          </Button>
-        </div>
+        <ListPagination
+          page={data.page}
+          total={data.totalPages}
+          queryKey="issuesPage"
+        />
       ) : null}
     </div>
   );

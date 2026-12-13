@@ -4,7 +4,7 @@ These features support every staff workflow. Their order reflects the real depen
 
 ## Foundation
 
-### 1. Application foundation · existing · GA
+### 1. Application foundation · done · GA
 
 The frontend, backend, database, error handling, forms, tests, file storage abstraction, and development configuration provide the working base for later features.
 
@@ -12,12 +12,43 @@ The frontend, backend, database, error handling, forms, tests, file storage abst
 
 Check the explicit PostgreSQL migration chain and live schema, including settings, venue and opponent repairs, Identity and player assignments. Carry that evidence into the dependent checks.
 
-- [ ] Verify it: `/check verify application foundation`
-- [ ] Test it: `/test application foundation`
-- [ ] Review it: `/check review application foundation`
-- [ ] Document it: `/document application foundation`
+Historical implementation remains recorded by legacy specs Units 01 to 13 and 40 and the [as-built inventory](../reviews/2026-11-23-as-built-feature-inventory.md#1-application-foundation--existing--beta). The accepted [spec 0003](../specs/0003-application-configuration/index.md) governs configuration and deployment readiness for Feature 1. Its [configuration verification](../reviews/2026-11-29-application-foundation-configuration-verification.md#acceptance-record) records PASS for AC-1 through AC-10.
+
+The accepted [spec 0004](../specs/0004-application-design-system-refinement.md) covers the design refinement published in [DESIGN.md](../../DESIGN.md). The [first build evidence](../reviews/evidence/2026-12-06-application-foundation-design-refinement/build-evidence.md) and [amendment build evidence](../reviews/evidence/2026-12-06-visual-refinement-build/build-evidence.md) record the implementation and browser self checks. The [independent critic handoff](../reviews/2026-12-06-application-visual-refinement-critic.md) records review of the amendment contract. The [final runtime assessment](../reviews/2026-12-08-application-foundation-verification.md#december-13-f5-repair-verification) records PASS for AC-1 through AC-10 after the approved AC-6 evidence reconciliation and the F5 numeric field repair.
+
+The [spec 0002 PostgreSQL verification report](../reviews/2026-11-29-application-foundation-postgresql-verification.md) records PASS for AC-1 through AC-8. Its overall foundation and inherited formatting verdicts remain part of the historical record. [Spec 0002](../specs/0002-postgresql-docker-development/index.md) is superseded by spec 0003 and remains a reference for compatible rollback.
+
+The November 24 baseline at `55528a6` recorded 17 passes, five failures and one unrun check. The [spec 0002 rationale](../specs/0002-postgresql-docker-development/rationale.md#context) summarizes it. The [November 29 focused error verification](../reviews/2026-11-29-application-foundation-error-verification.md) confirms three fixes: the frontend example API origin matches the native HTTP profile, malformed JSON returns a safe 400, and the shared browser client normalizes ProblemDetails. The regression suite covers the report's [test handoff](../reviews/2026-11-29-application-foundation-error-verification.md#regression-coverage-handoff-for-test) for safe backend errors and status paths, browser error normalization, the password change event, and authentication and CSRF. The November 29 report retains the native origin smoke. The [completed foundation verification](../reviews/2026-12-08-application-foundation-verification.md#december-13-f5-repair-verification) retains the successor Vite proxy and disposable PostgreSQL evidence.
+
+Backend whitespace and frontend formatting passed the current build checks. The broader authenticated Nuqs URL state campaign remains **NOT RUN**. The scoped URL paging checks in spec 0004 passed as part of its final runtime assessment.
+
+- [x] Design it (spec): `/architect application foundation` confirmed spec 0003.
+- [x] Build it: `/develop application foundation`
+  - [x] Prove the path on disposable PostgreSQL. Verify fresh and resumed credential preparation, owned Docker resources and guarded configuration, rejected write targets, explicit migrations, and browser access through Vite (AC-1 through AC-3 and AC-5).
+  - [x] Rehearse cutover and interrupted rollback on the same disposable database. Verify the compatible source snapshot, preserved volume and private path overrides, masked bootstrap and rejected input paths, legacy migration repair, scratch cleanup and credential rotation (AC-2 through AC-4 and AC-6 through AC-8).
+  - [x] Prove the local gates and update the Windows guide. Verify isolated Production settings binding and rejected inputs, the relative browser path in development and production builds, and pinned Gitleaks scans and fixture checks (AC-5 through AC-10).
+
+- [x] Build the design refinement in spec 0004 through `/develop application foundation`. Apply the shared theme and control rules, prove the path from sign in to saving match statistics, and cover the shared component inventory (spec 0004 AC-1 through AC-5).
+- [x] Build the approved visual amendment in spec 0004 through `/develop application foundation`. Apply the shared composition and responsive breadcrumb plan, and keep player and goalkeeper context visible throughout horizontal entry (AC-6 through AC-10).
+- [x] Build the December 8 resolution items assigned to `/develop`. See the [amendment build evidence](../reviews/evidence/2026-12-08-application-foundation-amendments/build-evidence.md).
+- [x] Verify the design refinement and visual amendment in spec 0004 through `/check verify application foundation`. See the [browser and regression evidence for AC-1 through AC-10](../reviews/2026-12-08-application-foundation-verification.md#december-13-f5-repair-verification).
+
+For GA verification, record fresh outcomes for all ten criteria with redacted PostgreSQL, Playwright and configuration evidence. Capture a baseline before edits and require zero new failures. Run backend build, whitespace verification and xUnit, plus frontend build, lint, formatting verification and Vitest locally. Exercise ordinary tests without Docker or development secrets and the explicit scratch PostgreSQL tests separately. Use the checksum verified Gitleaks 8.30.1 locally on reachable history and intended staged changes before commit. Keep redacted evidence for the detecting and clean fixture runs. A hosted workflow requires separate engineer approval.
+
+- [x] Verify it: `/check verify application foundation`. See the [final foundation runtime verdict](../reviews/2026-12-08-application-foundation-verification.md#december-13-f5-repair-verification).
+- [x] Test it: `/test application foundation`
+- [x] Review it: `/check review application foundation`. The [independent review](../reviews/2026-12-13-chore-application-foundation.md) approved with nits. Its date label finding was resolved before `/sync`, and `/sync` reconciled the remaining [backend guidance](../../backend/AGENTS.md#gotchas).
+- [x] Document it: `/document application foundation`. See the [foundation documentation](../development/application-foundation.md) for rollout, the final verification and review outcomes, and open items.
+
+**Feature handoffs.** Feature 2 owns staff sign in, CSRF, first password change, protected reload and logout. Feature 3 owns explicit provisioning, legacy recovery and retirement of interim startup bootstrap after verification. Feature 5 owns club reference data initialization. Feature 11 owns an application audit actor for operator provisioning if required. Feature 19 owns hosting, approved adapters and deployed readiness, including proxy trust, storage, Data Protection and production operations.
 
 Legacy specs Units 01 to 13 and 40 · code in `backend/`, `frontend/`, and root configuration
+
+Docker enhancement code in [compose.yaml](../../compose.yaml), [owned launcher and self checks](../../scripts/), [shared target guard](../../backend/src/Infrastructure/Persistence/PostgresTargetGuard.cs), [guarded SQL tool](../../backend/tools/PostgresCheck/), and [PostgreSQL integration entry point](../../backend/tests/IntegrationTests/PostgreSqlTests.cs). Setup and recovery commands are in the [Windows guide](../development/postgresql.md).
+
+The [spec 0003 build evidence](../reviews/evidence/2026-11-29-application-foundation-configuration/build-evidence.md) records the local gates, Chromium smoke and disposable PostgreSQL results.
+
+The authorized reset proved fresh persistent PostgreSQL startup on port 5433, credential recovery, explicit migrations, persistence, masked administrator bootstrap and the Chromium session request through Vite.
 
 ### 2. Staff authentication and sessions · existing · GA
 
@@ -54,7 +85,7 @@ The Bosnian Latin staff interface provides the club shell, responsive navigation
 
 **Done when:** protected routes retain clear landmarks and headings, keyboard and narrow viewport use remains practical, and privacy restricted content never leaks through hidden or focusable interface state.
 
-The intended dark theme and the current light shell remain unresolved under spec 0001. Verify the current shell and route any design reconciliation through `/architect`.
+Feature 1 owns implementation of the approved theme and shared control rules under [spec 0004](../specs/0004-application-design-system-refinement.md). Verify the shell against [DESIGN.md](../../DESIGN.md) as part of the existing responsive and accessibility checks.
 
 - [ ] Verify it: `/check verify responsive shell and accessibility`
 - [ ] Test it: `/test responsive shell and accessibility`

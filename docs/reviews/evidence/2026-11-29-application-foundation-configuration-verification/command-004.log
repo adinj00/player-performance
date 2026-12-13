@@ -1,0 +1,2 @@
+Receipt: REPO_ROOT\.env.postgres-receipt
+{"Project": "player-performance", "EngineId": "engine-01", "ContainerId": "container-07", "NetworkId": "network-01", "Volume": "player-performance_postgres-data", "Host": "127.0.0.1", "Port": 5433, "Database": "player_performance", "User": "app_user", "SystemIdentifier": "cluster-10", "DatabaseOid": 16385}

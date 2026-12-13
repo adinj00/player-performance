@@ -1,4 +1,4 @@
-import { ChevronsUpDown, CircleUserRound, LogOut } from "lucide-react";
+import { CircleUserRound, LogOut } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 import { routePaths } from "@/app/route-paths";
@@ -9,10 +9,15 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useLogout } from "@/features/auth/hooks/use-logout";
 import { useSession } from "@/features/auth/hooks/use-session";
+import { themeIcons } from "@/features/auth/components/theme-options";
+import { themeOptions, useTheme } from "@/lib/theme";
 
 const roleLabels: Record<string, string> = {
   ADMIN: "Administrator",
@@ -27,6 +32,7 @@ export function UserMenu() {
   const navigate = useNavigate();
   const { user, isAuthenticated } = useSession();
   const logoutMutation = useLogout();
+  const { mode, setMode } = useTheme();
 
   if (!isAuthenticated || !user) {
     return null;
@@ -35,6 +41,8 @@ export function UserMenu() {
   const roleLabel = user.primaryRole
     ? (roleLabels[user.primaryRole] ?? "Osoblje")
     : "Osoblje";
+
+  const ThemeIcon = themeIcons[mode];
 
   const logout = () => {
     logoutMutation.mutate(undefined, {
@@ -46,12 +54,12 @@ export function UserMenu() {
 
   return (
     <div className="flex min-w-0 flex-col gap-2">
-      <DropdownMenu>
+      <DropdownMenu modal={false}>
         <DropdownMenuTrigger
           render={
             <Button
               aria-label={`Otvori korisnički meni za ${user.email}`}
-              className="h-auto w-full min-w-0 justify-start px-2 py-2 text-left"
+              className="w-full min-w-0 justify-start px-3 py-2 text-left"
               variant="ghost"
             />
           }
@@ -65,11 +73,36 @@ export function UserMenu() {
               {roleLabel}
             </span>
           </span>
-          <ChevronsUpDown className="ml-auto" data-icon="inline-end" />
+          <ThemeIcon
+            aria-hidden="true"
+            className="ml-auto"
+            data-icon="inline-end"
+          />
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" side="top" sideOffset={8}>
+        <DropdownMenuContent
+          align="start"
+          positionMethod="fixed"
+          side="top"
+          sideOffset={8}
+        >
+          <DropdownMenuRadioGroup
+            aria-label="Tema"
+            value={mode}
+            onValueChange={setMode}
+          >
+            <DropdownMenuLabel>Tema</DropdownMenuLabel>
+            {themeOptions.map(({ value, label }) => {
+              const Icon = themeIcons[value];
+              return (
+                <DropdownMenuRadioItem key={value} value={value} closeOnClick>
+                  <Icon aria-hidden="true" />
+                  {label}
+                </DropdownMenuRadioItem>
+              );
+            })}
+          </DropdownMenuRadioGroup>
+          <DropdownMenuSeparator />
           <DropdownMenuGroup>
-            <DropdownMenuLabel>Korisnički meni</DropdownMenuLabel>
             <DropdownMenuItem
               disabled={logoutMutation.isPending}
               onClick={logout}

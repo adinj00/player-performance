@@ -1,0 +1,15 @@
+{
+  "baseline": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+  "compared": 276,
+  "byte_identical": 270,
+  "only_added_blank_line_after_namespace": [
+    "backend\\src\\Api\\Endpoints\\Training\\PhysicalMetricEndpoints.cs",
+    "backend\\src\\Application\\Auditing\\AuditContracts.cs",
+    "backend\\src\\Application\\Physical\\PhysicalWorkloadContracts.cs",
+    "backend\\src\\Infrastructure\\Auditing\\AuditLogConfiguration.cs",
+    "backend\\src\\Infrastructure\\Auditing\\AuditStore.cs",
+    "backend\\src\\Infrastructure\\Imports\\ImportOptions.cs"
+  ],
+  "other_changes": [],
+  "retained_runtime_sha256": "2d11b380db7edde4466f5edaf6821458de38c37a90f9ebf48da60118b010daa2"
+}

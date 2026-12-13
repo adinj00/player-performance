@@ -2,9 +2,93 @@
 <html lang="bs">
   <head>
     <meta charset="UTF-8" />
+    <meta name="theme-color" content="#eef1f5" />
+    <style>
+      html {
+        color-scheme: light;
+        background: #eef1f5;
+      }
+      html.dark {
+        color-scheme: dark;
+        background: #0b1326;
+      }
+      html[data-theme-changing] *,
+      html[data-theme-changing] *::before,
+      html[data-theme-changing] *::after {
+        transition: none !important;
+      }
+    </style>
+    <script>
+      (() => {
+        const key = "player-performance.theme";
+        let mode = "light";
+        try {
+          const saved = localStorage.getItem(key);
+          if (saved === "dark" || saved === "system") mode = saved;
+        } catch {
+          // Unavailable storage leaves the document in Light.
+        }
+
+        let system;
+        try {
+          system = window.matchMedia("(prefers-color-scheme: dark)");
+        } catch {
+          // Without a system preference, System resolves to Light.
+        }
+
+        const root = document.documentElement;
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        const listeners = new Set();
+        let snapshot;
+        let themeFrame;
+
+        function apply() {
+          const resolved =
+            mode === "dark" || (mode === "system" && system?.matches)
+              ? "dark"
+              : "light";
+          if (snapshot?.mode === mode && snapshot.resolved === resolved) return;
+
+          if (snapshot && snapshot.resolved !== resolved) {
+            cancelAnimationFrame(themeFrame);
+            root.dataset.themeChanging = "";
+            themeFrame = requestAnimationFrame(() => {
+              themeFrame = requestAnimationFrame(() => {
+                delete root.dataset.themeChanging;
+              });
+            });
+          }
+          snapshot = { mode, resolved };
+          root.classList.toggle("dark", resolved === "dark");
+          themeColor.content = resolved === "dark" ? "#0b1326" : "#eef1f5";
+          listeners.forEach((listener) => listener());
+        }
+
+        apply();
+        system?.addEventListener?.("change", apply);
+        window.playerPerformanceTheme = {
+          getSnapshot: () => snapshot,
+          subscribe(listener) {
+            listeners.add(listener);
+            return () => listeners.delete(listener);
+          },
+          setMode(next) {
+            if (next !== "light" && next !== "dark" && next !== "system")
+              return;
+            mode = next;
+            try {
+              localStorage.setItem(key, mode);
+            } catch {
+              // Keep the selection for this document when persistence fails.
+            }
+            apply();
+          },
+        };
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/fk-velez-mostar-logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FK Velež Mostar | Performance Data System</title>
+    <title>FK Velež Mostar | Analitika učinka</title>
   </head>
   <body>
     <div id="root"></div>

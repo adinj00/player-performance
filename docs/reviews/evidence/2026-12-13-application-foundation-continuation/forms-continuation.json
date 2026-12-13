@@ -1,0 +1,1717 @@
+[
+  {
+    "name": "F8 Player required validation correction light",
+    "status": "PASS",
+    "data": {
+      "before": [
+        {
+          "id": "firstName",
+          "type": "text",
+          "label": "Ime*",
+          "required": true,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "lastName",
+          "type": "text",
+          "label": "Prezime*",
+          "required": true,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "preferredName",
+          "type": "text",
+          "label": "Preferirano ime",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "dateOfBirth",
+          "type": "button",
+          "label": "Datum rođenja",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        }
+      ],
+      "invalid": [
+        {
+          "id": "firstName",
+          "type": "text",
+          "label": "Ime*",
+          "required": true,
+          "invalid": "true",
+          "described": "firstName-error",
+          "description": [
+            {
+              "id": "firstName-error",
+              "text": "Unesite ime.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "lastName",
+          "type": "text",
+          "label": "Prezime*",
+          "required": true,
+          "invalid": "true",
+          "described": "lastName-error",
+          "description": [
+            {
+              "id": "lastName-error",
+              "text": "Unesite prezime.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "preferredName",
+          "type": "text",
+          "label": "Preferirano ime",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "dateOfBirth",
+          "type": "button",
+          "label": "Datum rođenja",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        }
+      ],
+      "snapshot": "- dialog \"Novi igrač\":\n  - heading \"Novi igrač\" [level=2]\n  - paragraph: Pripadnosti selekcijama vode se zasebno.\n  - paragraph: \"* Obavezna polja\"\n  - group:\n    - text: Ime\n    - textbox \"Ime\": Amar\n  - group:\n    - text: Prezime\n    - textbox \"Prezime\" [invalid]\n    - alert: Unesite prezime.\n  - group:\n    - text: Preferirano ime\n    - textbox \"Preferirano ime\"\n  - group:\n    - text: Datum rođenja\n    - button \"Datum rođenja\": Odaberite datum\n  - button \"Sačuvaj\"\n  - button \"Odustani\"\n  - button \"Zatvori\""
+    }
+  },
+  {
+    "name": "F8 Import names file feedback conditional requirements light",
+    "status": "PASS",
+    "data": {
+      "capabilities": {
+        "maxUploadSizeBytes": 536870912,
+        "previewRowLimit": 100,
+        "processingLeaseTimeoutMinutes": 30,
+        "fileTypes": [
+          {
+            "fileFormat": "CSV",
+            "extensions": [
+              ".csv"
+            ],
+            "contentTypes": [
+              "application/csv",
+              "application/vnd.ms-excel",
+              "text/csv"
+            ]
+          },
+          {
+            "fileFormat": "XLSX",
+            "extensions": [
+              ".xlsx"
+            ],
+            "contentTypes": [
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            ]
+          }
+        ],
+        "importTypes": [
+          "PLAYER_ROSTER",
+          "MATCH_PLAYER_STATISTICS",
+          "MATCH_GPS",
+          "TRAINING_GPS"
+        ],
+        "sourceSystems": [
+          "GENERIC",
+          "GPEXE",
+          "ZONE14",
+          "OTHER"
+        ],
+        "processorCapabilities": [
+          {
+            "importType": "PLAYER_ROSTER",
+            "sourceSystem": "GENERIC",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "PLAYER_ROSTER",
+            "sourceSystem": "GENERIC",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "PLAYER_ROSTER",
+            "sourceSystem": "GPEXE",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "PLAYER_ROSTER",
+            "sourceSystem": "GPEXE",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "PLAYER_ROSTER",
+            "sourceSystem": "ZONE14",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "PLAYER_ROSTER",
+            "sourceSystem": "ZONE14",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "PLAYER_ROSTER",
+            "sourceSystem": "OTHER",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "PLAYER_ROSTER",
+            "sourceSystem": "OTHER",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_PLAYER_STATISTICS",
+            "sourceSystem": "GENERIC",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_PLAYER_STATISTICS",
+            "sourceSystem": "GENERIC",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_PLAYER_STATISTICS",
+            "sourceSystem": "GPEXE",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_PLAYER_STATISTICS",
+            "sourceSystem": "GPEXE",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_PLAYER_STATISTICS",
+            "sourceSystem": "ZONE14",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_PLAYER_STATISTICS",
+            "sourceSystem": "ZONE14",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_PLAYER_STATISTICS",
+            "sourceSystem": "OTHER",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_PLAYER_STATISTICS",
+            "sourceSystem": "OTHER",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_GPS",
+            "sourceSystem": "GENERIC",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_GPS",
+            "sourceSystem": "GENERIC",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_GPS",
+            "sourceSystem": "GPEXE",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_GPS",
+            "sourceSystem": "GPEXE",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_GPS",
+            "sourceSystem": "ZONE14",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_GPS",
+            "sourceSystem": "ZONE14",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_GPS",
+            "sourceSystem": "OTHER",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_GPS",
+            "sourceSystem": "OTHER",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "TRAINING_GPS",
+            "sourceSystem": "GENERIC",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "TRAINING_GPS",
+            "sourceSystem": "GENERIC",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "TRAINING_GPS",
+            "sourceSystem": "GPEXE",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "TRAINING_GPS",
+            "sourceSystem": "GPEXE",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "TRAINING_GPS",
+            "sourceSystem": "ZONE14",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "TRAINING_GPS",
+            "sourceSystem": "ZONE14",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "TRAINING_GPS",
+            "sourceSystem": "OTHER",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "TRAINING_GPS",
+            "sourceSystem": "OTHER",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          }
+        ]
+      },
+      "before": [
+        {
+          "id": "import-file",
+          "type": "file",
+          "label": "Odaberite fajl*",
+          "required": true,
+          "invalid": "false",
+          "described": "import-file-help",
+          "description": [
+            {
+              "id": "import-file-help",
+              "text": "Podržano: .csv,.xlsx. Maksimalno 512 MB.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "_r_1c_",
+          "type": "button",
+          "label": "Vrsta importa*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "_r_1g_",
+          "type": "button",
+          "label": "Izvor*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "_r_1k_",
+          "type": "button",
+          "label": "Selekcija*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "import-description",
+          "type": "text",
+          "label": "Opis",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        }
+      ],
+      "invalid": [
+        {
+          "id": "import-file",
+          "type": "file",
+          "label": "Odaberite fajl*",
+          "required": true,
+          "invalid": "true",
+          "described": "import-file-help import-file-error",
+          "description": [
+            {
+              "id": "import-file-help",
+              "text": "Podržano: .csv,.xlsx. Maksimalno 512 MB.",
+              "exists": true
+            },
+            {
+              "id": "import-file-error",
+              "text": "Odabrani fajl prelazi maksimalnu veličinu.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "_r_1c_",
+          "type": "button",
+          "label": "Vrsta importa*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "_r_1g_",
+          "type": "button",
+          "label": "Izvor*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "_r_1k_",
+          "type": "button",
+          "label": "Selekcija*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "import-description",
+          "type": "text",
+          "label": "Opis",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        }
+      ],
+      "conditional": [
+        {
+          "id": "import-file",
+          "type": "file",
+          "label": "Odaberite fajl*",
+          "required": true,
+          "invalid": "false",
+          "described": "import-file-help",
+          "description": [
+            {
+              "id": "import-file-help",
+              "text": "Podržano: .csv,.xlsx. Maksimalno 512 MB.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "_r_1c_",
+          "type": "button",
+          "label": "Vrsta importa*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "_r_1g_",
+          "type": "button",
+          "label": "Izvor*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "_r_1k_",
+          "type": "button",
+          "label": "Selekcija*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "_r_1u_",
+          "type": "button",
+          "label": "Utakmica*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "source-label",
+          "type": "text",
+          "label": "Naziv izvora*",
+          "required": true,
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "import-description",
+          "type": "text",
+          "label": "Opis",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        }
+      ]
+    }
+  },
+  {
+    "name": "Shared Settings fields light",
+    "status": "PASS",
+    "data": [
+      {
+        "id": "setting-name",
+        "type": "text",
+        "label": "Naziv*",
+        "required": true,
+        "invalid": "true",
+        "described": "setting-name-error",
+        "description": [
+          {
+            "id": "setting-name-error",
+            "text": "Unesite naziv.",
+            "exists": true
+          }
+        ],
+        "height": 44
+      },
+      {
+        "id": "start-date",
+        "type": "button",
+        "label": "Datum početka*",
+        "required": null,
+        "invalid": "true",
+        "described": "start-date-required start-date-error",
+        "description": [
+          {
+            "id": "start-date-required",
+            "text": "Obavezno polje.",
+            "exists": true
+          },
+          {
+            "id": "start-date-error",
+            "text": "Unesite datum početka.",
+            "exists": true
+          }
+        ],
+        "height": 44
+      },
+      {
+        "id": "end-date",
+        "type": "button",
+        "label": "Datum završetka*",
+        "required": null,
+        "invalid": "true",
+        "described": "end-date-required end-date-error",
+        "description": [
+          {
+            "id": "end-date-required",
+            "text": "Obavezno polje.",
+            "exists": true
+          },
+          {
+            "id": "end-date-error",
+            "text": "Unesite datum završetka.",
+            "exists": true
+          }
+        ],
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "Shared Player edit assignment and end date light",
+    "status": "PASS",
+    "data": {
+      "href": "/players/70136836-497a-4e6c-8a33-2b250219bbf4",
+      "before": [
+        {
+          "id": "assignment-team",
+          "type": "button",
+          "label": "Selekcija*",
+          "required": "true",
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "startDate",
+          "type": "button",
+          "label": "Datum početka*",
+          "required": null,
+          "invalid": "false",
+          "described": "startDate-required",
+          "description": [
+            {
+              "id": "startDate-required",
+              "text": "Obavezno polje.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "endDate",
+          "type": "button",
+          "label": "Datum završetka (opcionalno)",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        }
+      ],
+      "invalid": [
+        {
+          "id": "assignment-team",
+          "type": "button",
+          "label": "Selekcija*",
+          "required": "true",
+          "invalid": "true",
+          "described": "assignment-team-error",
+          "description": [
+            {
+              "id": "assignment-team-error",
+              "text": "Odaberite selekciju.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "startDate",
+          "type": "button",
+          "label": "Datum početka*",
+          "required": null,
+          "invalid": "true",
+          "described": "startDate-required assignment-startDate-error",
+          "description": [
+            {
+              "id": "startDate-required",
+              "text": "Obavezno polje.",
+              "exists": true
+            },
+            {
+              "id": "assignment-startDate-error",
+              "text": "Unesite datum početka.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "endDate",
+          "type": "button",
+          "label": "Datum završetka (opcionalno)",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        }
+      ],
+      "endFields": [
+        {
+          "id": "end-date",
+          "type": "button",
+          "label": "Datum završetka*",
+          "required": null,
+          "invalid": "false",
+          "described": "end-date-required",
+          "description": [
+            {
+              "id": "end-date-required",
+              "text": "Obavezno polje.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        }
+      ]
+    }
+  },
+  {
+    "name": "Audit expanded collapsed light",
+    "status": "PASS",
+    "data": {
+      "expanded": "- main:\n  - navigation \"Putanja stranice\":\n    - list:\n      - listitem:\n        - link \"Utakmice\":\n          - /url: /matches\n      - listitem: GA provjera selekcije – GA protivnik\n  - text: Odigrana Nacrt\n  - heading \"GA provjera selekcije – GA protivnik\" [level=1]\n  - paragraph: Rezultat\n  - strong: \"2 : 1\"\n  - paragraph:\n    - time: 01.12.2026. 17:00\n    - text: · GA provjera takmičenja · GA\n  - button \"Uredi utakmicu\"\n  - button \"Arhiviraj\"\n  - combobox \"Odaberite sadržaj utakmice\": Revizija\n  - tabpanel \"Revizija\":\n    - tablist:\n      - tab \"Tok izvještaja\"\n      - tab \"Historija promjena\" [selected]\n    - heading \"Historija promjena\" [level=2]\n    - paragraph: Audit zapisi su prikazani najnoviji prvo.\n    - group:\n      - text: Radnja\n      - combobox \"Radnja\": Sve radnje\n    - group:\n      - text: Datum od\n      - button \"Datum od\": Odaberite datum\n    - group:\n      - text: Datum do\n      - button \"Datum do\": Odaberite datum\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 16:00\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 23, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 23, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 33, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 33, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\" [expanded]\n      - text: \"matchId: 9fb227e4-f531-4d7c-afff-daa0640a0ecf; appliedTrackingLevel: FULL; affectedPlayerAppearanceIds: 30bc6b85-6687-44cf-8c31-22992da04a60, 510bce32-db04-4950-ab4e-258c1816f869, 672d2759-f1aa-47f6-9ce1-178cd5edfb22; affectedGoalkeeperAppearanceIds: 510bce32-db04-4950-ab4e-258c1816f869, 672d2759-f1aa-47f6-9ce1-178cd5edfb22\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 16:00\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 22, Udarci: 0, Asistencije: 2, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 22, Udarci: 0, Asistencije: 2, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 32, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 32, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 16:00\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 22, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 22, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 32, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 32, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 16:00\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 21, Udarci: 0, Asistencije: 2, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 21, Udarci: 0, Asistencije: 2, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 31, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 31, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 16:00\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 21, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 21, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 31, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 31, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 16:00\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 13, Udarci: 0, Asistencije: 2, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 13, Udarci: 0, Asistencije: 2, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 15:52\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 13, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 13, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 15:52\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 13, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 13, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 15:40\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 12, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 12, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 15:39\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 11, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 11, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 15:14\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 8, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 8, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 14:51\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 7, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 7, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 9, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 9, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 14:51\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 8, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 8, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 9, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 9, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 00:38\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 7, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 7, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 9, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 9, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 00:36\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 6, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 6, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 9, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 9, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 00:35\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije:\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: Nije postavljeno\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije:\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Izvještaj je kreiran\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 00:35\n      - text: Izvještaj je kreiran\n      - term: Status\n      - definition: \"Prije: Nije postavljeno\"\n      - definition: \"Poslije: DRAFT\"\n      - button \"Detalji promjene\""
+    }
+  },
+  {
+    "name": "F8 Player required validation correction dark",
+    "status": "PASS",
+    "data": {
+      "before": [
+        {
+          "id": "firstName",
+          "type": "text",
+          "label": "Ime*",
+          "required": true,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "lastName",
+          "type": "text",
+          "label": "Prezime*",
+          "required": true,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "preferredName",
+          "type": "text",
+          "label": "Preferirano ime",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "dateOfBirth",
+          "type": "button",
+          "label": "Datum rođenja",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        }
+      ],
+      "invalid": [
+        {
+          "id": "firstName",
+          "type": "text",
+          "label": "Ime*",
+          "required": true,
+          "invalid": "true",
+          "described": "firstName-error",
+          "description": [
+            {
+              "id": "firstName-error",
+              "text": "Unesite ime.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "lastName",
+          "type": "text",
+          "label": "Prezime*",
+          "required": true,
+          "invalid": "true",
+          "described": "lastName-error",
+          "description": [
+            {
+              "id": "lastName-error",
+              "text": "Unesite prezime.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "preferredName",
+          "type": "text",
+          "label": "Preferirano ime",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "dateOfBirth",
+          "type": "button",
+          "label": "Datum rođenja",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        }
+      ],
+      "snapshot": "- dialog \"Novi igrač\":\n  - heading \"Novi igrač\" [level=2]\n  - paragraph: Pripadnosti selekcijama vode se zasebno.\n  - paragraph: \"* Obavezna polja\"\n  - group:\n    - text: Ime\n    - textbox \"Ime\": Amar\n  - group:\n    - text: Prezime\n    - textbox \"Prezime\" [invalid]\n    - alert: Unesite prezime.\n  - group:\n    - text: Preferirano ime\n    - textbox \"Preferirano ime\"\n  - group:\n    - text: Datum rođenja\n    - button \"Datum rođenja\": Odaberite datum\n  - button \"Sačuvaj\"\n  - button \"Odustani\"\n  - button \"Zatvori\""
+    }
+  },
+  {
+    "name": "F8 Import names file feedback conditional requirements dark",
+    "status": "PASS",
+    "data": {
+      "capabilities": {
+        "maxUploadSizeBytes": 536870912,
+        "previewRowLimit": 100,
+        "processingLeaseTimeoutMinutes": 30,
+        "fileTypes": [
+          {
+            "fileFormat": "CSV",
+            "extensions": [
+              ".csv"
+            ],
+            "contentTypes": [
+              "application/csv",
+              "application/vnd.ms-excel",
+              "text/csv"
+            ]
+          },
+          {
+            "fileFormat": "XLSX",
+            "extensions": [
+              ".xlsx"
+            ],
+            "contentTypes": [
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            ]
+          }
+        ],
+        "importTypes": [
+          "PLAYER_ROSTER",
+          "MATCH_PLAYER_STATISTICS",
+          "MATCH_GPS",
+          "TRAINING_GPS"
+        ],
+        "sourceSystems": [
+          "GENERIC",
+          "GPEXE",
+          "ZONE14",
+          "OTHER"
+        ],
+        "processorCapabilities": [
+          {
+            "importType": "PLAYER_ROSTER",
+            "sourceSystem": "GENERIC",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "PLAYER_ROSTER",
+            "sourceSystem": "GENERIC",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "PLAYER_ROSTER",
+            "sourceSystem": "GPEXE",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "PLAYER_ROSTER",
+            "sourceSystem": "GPEXE",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "PLAYER_ROSTER",
+            "sourceSystem": "ZONE14",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "PLAYER_ROSTER",
+            "sourceSystem": "ZONE14",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "PLAYER_ROSTER",
+            "sourceSystem": "OTHER",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "PLAYER_ROSTER",
+            "sourceSystem": "OTHER",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_PLAYER_STATISTICS",
+            "sourceSystem": "GENERIC",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_PLAYER_STATISTICS",
+            "sourceSystem": "GENERIC",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_PLAYER_STATISTICS",
+            "sourceSystem": "GPEXE",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_PLAYER_STATISTICS",
+            "sourceSystem": "GPEXE",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_PLAYER_STATISTICS",
+            "sourceSystem": "ZONE14",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_PLAYER_STATISTICS",
+            "sourceSystem": "ZONE14",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_PLAYER_STATISTICS",
+            "sourceSystem": "OTHER",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_PLAYER_STATISTICS",
+            "sourceSystem": "OTHER",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_GPS",
+            "sourceSystem": "GENERIC",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_GPS",
+            "sourceSystem": "GENERIC",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_GPS",
+            "sourceSystem": "GPEXE",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_GPS",
+            "sourceSystem": "GPEXE",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_GPS",
+            "sourceSystem": "ZONE14",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_GPS",
+            "sourceSystem": "ZONE14",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_GPS",
+            "sourceSystem": "OTHER",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "MATCH_GPS",
+            "sourceSystem": "OTHER",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "TRAINING_GPS",
+            "sourceSystem": "GENERIC",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "TRAINING_GPS",
+            "sourceSystem": "GENERIC",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "TRAINING_GPS",
+            "sourceSystem": "GPEXE",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "TRAINING_GPS",
+            "sourceSystem": "GPEXE",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "TRAINING_GPS",
+            "sourceSystem": "ZONE14",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "TRAINING_GPS",
+            "sourceSystem": "ZONE14",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "TRAINING_GPS",
+            "sourceSystem": "OTHER",
+            "fileFormat": "CSV",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-csv-preview",
+            "processorVersion": "1.0.0"
+          },
+          {
+            "importType": "TRAINING_GPS",
+            "sourceSystem": "OTHER",
+            "fileFormat": "XLSX",
+            "canPreview": true,
+            "canValidate": false,
+            "canConfirm": false,
+            "processorKey": "generic-xlsx-preview",
+            "processorVersion": "1.0.0"
+          }
+        ]
+      },
+      "before": [
+        {
+          "id": "import-file",
+          "type": "file",
+          "label": "Odaberite fajl*",
+          "required": true,
+          "invalid": "false",
+          "described": "import-file-help",
+          "description": [
+            {
+              "id": "import-file-help",
+              "text": "Podržano: .csv,.xlsx. Maksimalno 512 MB.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "_r_1c_",
+          "type": "button",
+          "label": "Vrsta importa*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "_r_1g_",
+          "type": "button",
+          "label": "Izvor*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "_r_1k_",
+          "type": "button",
+          "label": "Selekcija*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "import-description",
+          "type": "text",
+          "label": "Opis",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        }
+      ],
+      "invalid": [
+        {
+          "id": "import-file",
+          "type": "file",
+          "label": "Odaberite fajl*",
+          "required": true,
+          "invalid": "true",
+          "described": "import-file-help import-file-error",
+          "description": [
+            {
+              "id": "import-file-help",
+              "text": "Podržano: .csv,.xlsx. Maksimalno 512 MB.",
+              "exists": true
+            },
+            {
+              "id": "import-file-error",
+              "text": "Odabrani fajl prelazi maksimalnu veličinu.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "_r_1c_",
+          "type": "button",
+          "label": "Vrsta importa*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "_r_1g_",
+          "type": "button",
+          "label": "Izvor*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "_r_1k_",
+          "type": "button",
+          "label": "Selekcija*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "import-description",
+          "type": "text",
+          "label": "Opis",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        }
+      ],
+      "conditional": [
+        {
+          "id": "import-file",
+          "type": "file",
+          "label": "Odaberite fajl*",
+          "required": true,
+          "invalid": "false",
+          "described": "import-file-help",
+          "description": [
+            {
+              "id": "import-file-help",
+              "text": "Podržano: .csv,.xlsx. Maksimalno 512 MB.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "_r_1c_",
+          "type": "button",
+          "label": "Vrsta importa*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "_r_1g_",
+          "type": "button",
+          "label": "Izvor*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "_r_1k_",
+          "type": "button",
+          "label": "Selekcija*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "_r_1u_",
+          "type": "button",
+          "label": "Utakmica*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "source-label",
+          "type": "text",
+          "label": "Naziv izvora*",
+          "required": true,
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "import-description",
+          "type": "text",
+          "label": "Opis",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "description": [],
+          "height": 44
+        }
+      ]
+    }
+  },
+  {
+    "name": "Shared Settings fields dark",
+    "status": "PASS",
+    "data": [
+      {
+        "id": "setting-name",
+        "type": "text",
+        "label": "Naziv*",
+        "required": true,
+        "invalid": "true",
+        "described": "setting-name-error",
+        "description": [
+          {
+            "id": "setting-name-error",
+            "text": "Unesite naziv.",
+            "exists": true
+          }
+        ],
+        "height": 44
+      },
+      {
+        "id": "start-date",
+        "type": "button",
+        "label": "Datum početka*",
+        "required": null,
+        "invalid": "true",
+        "described": "start-date-required start-date-error",
+        "description": [
+          {
+            "id": "start-date-required",
+            "text": "Obavezno polje.",
+            "exists": true
+          },
+          {
+            "id": "start-date-error",
+            "text": "Unesite datum početka.",
+            "exists": true
+          }
+        ],
+        "height": 44
+      },
+      {
+        "id": "end-date",
+        "type": "button",
+        "label": "Datum završetka*",
+        "required": null,
+        "invalid": "true",
+        "described": "end-date-required end-date-error",
+        "description": [
+          {
+            "id": "end-date-required",
+            "text": "Obavezno polje.",
+            "exists": true
+          },
+          {
+            "id": "end-date-error",
+            "text": "Unesite datum završetka.",
+            "exists": true
+          }
+        ],
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "Shared Player edit assignment and end date dark",
+    "status": "PASS",
+    "data": {
+      "href": "/players/70136836-497a-4e6c-8a33-2b250219bbf4",
+      "before": [
+        {
+          "id": "assignment-team",
+          "type": "button",
+          "label": "Selekcija*",
+          "required": "true",
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "startDate",
+          "type": "button",
+          "label": "Datum početka*",
+          "required": null,
+          "invalid": "false",
+          "described": "startDate-required",
+          "description": [
+            {
+              "id": "startDate-required",
+              "text": "Obavezno polje.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "endDate",
+          "type": "button",
+          "label": "Datum završetka (opcionalno)",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        }
+      ],
+      "invalid": [
+        {
+          "id": "assignment-team",
+          "type": "button",
+          "label": "Selekcija*",
+          "required": "true",
+          "invalid": "true",
+          "described": "assignment-team-error",
+          "description": [
+            {
+              "id": "assignment-team-error",
+              "text": "Odaberite selekciju.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "startDate",
+          "type": "button",
+          "label": "Datum početka*",
+          "required": null,
+          "invalid": "true",
+          "described": "startDate-required assignment-startDate-error",
+          "description": [
+            {
+              "id": "startDate-required",
+              "text": "Obavezno polje.",
+              "exists": true
+            },
+            {
+              "id": "assignment-startDate-error",
+              "text": "Unesite datum početka.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "endDate",
+          "type": "button",
+          "label": "Datum završetka (opcionalno)",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        }
+      ],
+      "endFields": [
+        {
+          "id": "end-date",
+          "type": "button",
+          "label": "Datum završetka*",
+          "required": null,
+          "invalid": "false",
+          "described": "end-date-required",
+          "description": [
+            {
+              "id": "end-date-required",
+              "text": "Obavezno polje.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        }
+      ]
+    }
+  },
+  {
+    "name": "Audit expanded collapsed dark",
+    "status": "PASS",
+    "data": {
+      "expanded": "- main:\n  - navigation \"Putanja stranice\":\n    - list:\n      - listitem:\n        - link \"Utakmice\":\n          - /url: /matches\n      - listitem: GA provjera selekcije – GA protivnik\n  - text: Odigrana Nacrt\n  - heading \"GA provjera selekcije – GA protivnik\" [level=1]\n  - paragraph: Rezultat\n  - strong: \"2 : 1\"\n  - paragraph:\n    - time: 01.12.2026. 17:00\n    - text: · GA provjera takmičenja · GA\n  - button \"Uredi utakmicu\"\n  - button \"Arhiviraj\"\n  - combobox \"Odaberite sadržaj utakmice\": Revizija\n  - tabpanel \"Revizija\":\n    - tablist:\n      - tab \"Tok izvještaja\"\n      - tab \"Historija promjena\" [selected]\n    - heading \"Historija promjena\" [level=2]\n    - paragraph: Audit zapisi su prikazani najnoviji prvo.\n    - group:\n      - text: Radnja\n      - combobox \"Radnja\": Sve radnje\n    - group:\n      - text: Datum od\n      - button \"Datum od\": Odaberite datum\n    - group:\n      - text: Datum do\n      - button \"Datum do\": Odaberite datum\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 16:00\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 23, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 23, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 33, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 33, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\" [expanded]\n      - text: \"matchId: 9fb227e4-f531-4d7c-afff-daa0640a0ecf; appliedTrackingLevel: FULL; affectedPlayerAppearanceIds: 30bc6b85-6687-44cf-8c31-22992da04a60, 510bce32-db04-4950-ab4e-258c1816f869, 672d2759-f1aa-47f6-9ce1-178cd5edfb22; affectedGoalkeeperAppearanceIds: 510bce32-db04-4950-ab4e-258c1816f869, 672d2759-f1aa-47f6-9ce1-178cd5edfb22\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 16:00\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 22, Udarci: 0, Asistencije: 2, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 22, Udarci: 0, Asistencije: 2, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 32, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 32, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 16:00\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 22, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 22, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 32, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 32, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 16:00\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 21, Udarci: 0, Asistencije: 2, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 21, Udarci: 0, Asistencije: 2, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 31, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 31, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 16:00\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 21, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 21, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 31, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 31, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 16:00\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 13, Udarci: 0, Asistencije: 2, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 13, Udarci: 0, Asistencije: 2, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 15:52\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 13, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 13, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 15:52\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 13, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 13, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 15:40\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 12, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 12, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 15:39\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 11, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 11, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 15:14\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 8, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 8, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 14:51\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 7, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 7, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 9, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 9, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 14:51\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 8, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 8, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 9, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 9, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 00:38\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 7, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 7, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 9, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 9, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 00:36\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 6, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 6, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: FULL\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije: Amar Golman: Odbrane: 9, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 9, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Statistika je ažurirana\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 00:35\n      - text: Statistika je ažurirana\n      - term: Statistika igrača\n      - definition: \"Prije:\"\n      - definition: \"Poslije: Emir Drugi golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0\"\n      - term: Nivo praćenja\n      - definition: \"Prije: Nije postavljeno\"\n      - definition: \"Poslije: FULL\"\n      - term: Statistika golmana\n      - definition: \"Prije:\"\n      - definition: \"Poslije: Amar Golman: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1\"\n      - button \"Detalji promjene\"\n    - article:\n      - heading \"Izvještaj je kreiran\" [level=3]\n      - paragraph: Synthetic administrator · 08.12.2026. 00:35\n      - text: Izvještaj je kreiran\n      - term: Status\n      - definition: \"Prije: Nije postavljeno\"\n      - definition: \"Poslije: DRAFT\"\n      - button \"Detalji promjene\""
+    }
+  },
+  {
+    "name": "browser errors and pointer prerequisites",
+    "status": "PASS",
+    "data": {
+      "errors": [],
+      "pointer": {
+        "fine": true,
+        "coarse": false
+      }
+    }
+  }
+]

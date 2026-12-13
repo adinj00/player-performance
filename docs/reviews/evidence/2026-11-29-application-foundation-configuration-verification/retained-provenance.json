@@ -1,0 +1,16 @@
+{
+  "origin": "Earlier independent verification in this same chat, retained without repeating AC-2, AC-3, AC-4, AC-5, AC-7, AC-8, AC-9 and AC-10",
+  "runtime_evidence_sha256": "2d11b380db7edde4466f5edaf6821458de38c37a90f9ebf48da60118b010daa2",
+  "scanner": {
+    "version": "8.30.1",
+    "archive_sha256": "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e",
+    "history_commits": 133,
+    "history_exit": 0,
+    "initial_intended_changes_exit": 23,
+    "validated_sha256_false_positives": 42,
+    "exact_fingerprint_reviewed_scan_exit": 0,
+    "synthetic_detecting_fixture_exit": 23,
+    "removed_fixture_exit": 0
+  },
+  "scope_and_specification_status_not_changed": true
+}

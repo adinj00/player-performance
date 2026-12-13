@@ -1,23 +1,19 @@
 import type { FieldError } from "react-hook-form";
 
 import { getFieldErrorMessage } from "@/lib/form-errors";
-import { cn } from "@/lib/utils";
+import { FieldError as FieldErrorText } from "@/components/ui/field";
 
 interface FormFieldMessageProps {
   error?: FieldError;
-  className?: string;
+  id: string;
 }
 
-export function FormFieldMessage({ error, className }: FormFieldMessageProps) {
+export function FormFieldMessage({ error, id }: FormFieldMessageProps) {
   const message = getFieldErrorMessage(error);
 
   if (!message) {
     return null;
   }
 
-  return (
-    <p className={cn("text-destructive text-sm leading-5", className)}>
-      {message}
-    </p>
-  );
+  return <FieldErrorText id={id}>{message}</FieldErrorText>;
 }

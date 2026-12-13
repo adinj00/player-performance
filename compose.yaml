@@ -1,0 +1,33 @@
+name: player-performance
+services:
+  db:
+    image: postgres:18.7-trixie
+    environment:
+      POSTGRES_USER: pp_admin
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_admin
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+    ports:
+      - "127.0.0.1:${PP_POSTGRES_HOST_PORT-5433}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    secrets:
+      - postgres_admin
+    labels:
+      com.player-performance.owner: ${PP_POSTGRES_OWNER_ID:?Use the owned database launcher}
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -p, "5432", -U, pp_admin, -d, postgres]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+secrets:
+  postgres_admin:
+    file: ${PP_POSTGRES_ADMIN_FILE:?Use the owned database launcher}
+networks:
+  default:
+    labels:
+      com.player-performance.owner: ${PP_POSTGRES_OWNER_ID:?Use the owned database launcher}
+volumes:
+  postgres-data:
+    labels:
+      com.player-performance.owner: ${PP_POSTGRES_OWNER_ID:?Use the owned database launcher}

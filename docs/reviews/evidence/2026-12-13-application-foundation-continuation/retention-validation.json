@@ -1,0 +1,13 @@
+{
+  "compared": 279,
+  "identical": 273,
+  "namespace_blank_only": [
+    "backend\\src\\Api\\Endpoints\\Training\\PhysicalMetricEndpoints.cs",
+    "backend\\src\\Application\\Auditing\\AuditContracts.cs",
+    "backend\\src\\Application\\Physical\\PhysicalWorkloadContracts.cs",
+    "backend\\src\\Infrastructure\\Auditing\\AuditLogConfiguration.cs",
+    "backend\\src\\Infrastructure\\Auditing\\AuditStore.cs",
+    "backend\\src\\Infrastructure\\Imports\\ImportOptions.cs"
+  ],
+  "other_changes": []
+}

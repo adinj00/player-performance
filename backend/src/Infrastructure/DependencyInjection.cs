@@ -41,7 +41,7 @@ public static class DependencyInjection
     public static IServiceCollection AddInfrastructure(
         this IServiceCollection services,
         IConfiguration configuration) =>
-        services.AddInfrastructure(configuration, new DevelopmentHostEnvironment());
+        services.AddInfrastructure(configuration, new DevelopmentHostEnvironment { EnvironmentName = "Testing" });
 
     public static IServiceCollection AddInfrastructure(
         this IServiceCollection services,
@@ -49,6 +49,19 @@ public static class DependencyInjection
         IHostEnvironment environment)
     {
         var connectionString = GetRequiredDefaultConnectionString(configuration);
+        PostgresTargetGuard? targetGuard = null;
+        if (environment.IsDevelopment() || (environment.IsEnvironment("Testing") && configuration.GetValue<bool>("PostgresDevelopment:Enabled")))
+        {
+            targetGuard = new PostgresTargetGuard(configuration["PLAYER_PERFORMANCE_POSTGRES_TARGET_FILE"] ?? "");
+            if (environment.IsEnvironment("Testing") && !targetGuard.IsScratch)
+                throw new InvalidOperationException("PostgreSQL tests require a disposable target.");
+            PostgresTargetGuard.RejectClientEnvironment();
+            targetGuard.ValidateConnectionText(connectionString, requirePassword: true);
+            // Establish existence and identity before EF's migrator can attempt database creation.
+            using var targetConnection = new Npgsql.NpgsqlConnection(connectionString);
+            targetConnection.Open();
+            targetGuard.Probe(targetConnection);
+        }
 
         services.AddSingleton<ISystemClock, SystemClock>();
 
@@ -62,6 +75,11 @@ public static class DependencyInjection
         services.AddOptions<MediaOptions>().Bind(configuration.GetSection(MediaOptions.SectionName)).ValidateOnStart();
         services.AddSingleton<IValidateOptions<ImportOptions>, ImportOptionsValidator>();
         services.AddOptions<ImportOptions>().Bind(configuration.GetSection(ImportOptions.SectionName)).ValidateOnStart();
+        if (environment.IsDevelopment())
+        {
+            services.PostConfigure<ImportOptions>(options =>
+                options.TemporaryWorkingDirectory = LocalPrivatePath.Resolve(options.TemporaryWorkingDirectory, environment.ContentRootPath));
+        }
 
         services
             .AddOptions<FirstAdminBootstrapOptions>()
@@ -101,6 +119,8 @@ public static class DependencyInjection
         services.AddDbContext<AppDbContext>(options =>
         {
             options.UseNpgsql(connectionString);
+            if (targetGuard is not null)
+                options.AddInterceptors(targetGuard);
         });
 
         services

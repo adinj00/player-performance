@@ -1,3 +1,5 @@
+import { useId } from "react";
+import { Field, FieldLabel } from "@/components/ui/field";
 import {
   Select,
   SelectContent,
@@ -28,28 +30,36 @@ export function FilterSelect({
   onChange,
   className = "w-40",
 }: FilterSelectProps) {
+  const id = useId();
   const resolvedOptions = options ?? Object.fromEntries(items ?? []);
   return (
-    <Select
-      value={value ?? "__clear__"}
-      onValueChange={(nextValue) =>
-        onChange(nextValue === "__clear__" ? null : nextValue)
-      }
-    >
-      <SelectTrigger className={cn(className, "shrink-0")} aria-label={label}>
-        <SelectValue>{value ? resolvedOptions[value] : label}</SelectValue>
-      </SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          <SelectLabel>{label}</SelectLabel>
-          <SelectItem value="__clear__">{emptyLabel}</SelectItem>
-          {Object.entries(resolvedOptions).map(([optionValue, optionLabel]) => (
-            <SelectItem key={optionValue} value={optionValue}>
-              {optionLabel}
-            </SelectItem>
-          ))}
-        </SelectGroup>
-      </SelectContent>
-    </Select>
+    <Field className={cn(className, "min-w-0 gap-2")}>
+      <FieldLabel htmlFor={id}>{label}</FieldLabel>
+      <Select
+        value={value ?? "__clear__"}
+        onValueChange={(nextValue) =>
+          onChange(nextValue === "__clear__" ? null : nextValue)
+        }
+      >
+        <SelectTrigger id={id} className="w-full" aria-label={label}>
+          <SelectValue className="min-w-0 wrap-anywhere">
+            {(value && resolvedOptions[value]) || emptyLabel}
+          </SelectValue>
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            <SelectLabel>{label}</SelectLabel>
+            <SelectItem value="__clear__">{emptyLabel}</SelectItem>
+            {Object.entries(resolvedOptions).map(
+              ([optionValue, optionLabel]) => (
+                <SelectItem key={optionValue} value={optionValue}>
+                  {optionLabel}
+                </SelectItem>
+              ),
+            )}
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+    </Field>
   );
 }

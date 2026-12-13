@@ -1,7 +1,17 @@
 import type { ReactNode } from "react";
 
-import { ContentSection } from "@/components/common/content-section";
 import { PageHeader } from "@/components/common/page-header";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { themeIcons } from "@/features/auth/components/theme-options";
+import { themeOptions, useTheme } from "@/lib/theme";
 
 interface AuthPageShellProps {
   title: string;
@@ -14,32 +24,72 @@ export function AuthPageShell({
   description,
   children,
 }: AuthPageShellProps) {
+  const { mode, setMode } = useTheme();
+  const ThemeIcon = themeIcons[mode];
+
   return (
-    <div className="bg-surface box-border min-h-screen px-4 py-8 md:px-6 md:py-10">
-      <div className="mx-auto flex w-full max-w-xl items-center justify-center">
-        <div className="flex w-full flex-col gap-6">
-          <div className="flex items-center gap-3">
+    <main className="bg-surface grid min-h-svh place-items-center px-4 py-8 md:px-6 md:py-12">
+      <div className="flex w-full max-w-lg flex-col gap-5 sm:gap-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+          <div className="flex min-w-0 items-center gap-3">
             <img
-              aria-hidden="true"
               alt=""
-              className="size-14 shrink-0"
+              width={48}
+              height={48}
+              className="size-12 shrink-0"
               src="/fk-velez-mostar-logo.svg"
             />
             <div>
-              <p className="text-club-red font-mono text-xs tracking-[0.18em] uppercase">
+              <p className="text-foreground font-heading text-lg leading-tight">
                 FK Velež Mostar
               </p>
-              <p className="text-muted-foreground mt-1 text-sm">
-                Performance Data System
+              <p className="text-muted-foreground mt-0.5 text-xs">
+                Analitika učinka
               </p>
             </div>
           </div>
-
-          <PageHeader title={title} description={description} />
-
-          <ContentSection>{children}</ContentSection>
+          <div className="ml-auto flex items-center gap-2">
+            <span
+              id="auth-theme-label"
+              className="text-muted-foreground text-xs font-medium"
+            >
+              Tema
+            </span>
+            <Select
+              value={mode}
+              onValueChange={(value) => {
+                if (value) setMode(value);
+              }}
+            >
+              <SelectTrigger aria-labelledby="auth-theme-label">
+                <ThemeIcon aria-hidden="true" />
+                <SelectValue>
+                  {themeOptions.find((option) => option.value === mode)?.label}
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent alignItemWithTrigger={false} align="end">
+                <SelectGroup>
+                  {themeOptions.map(({ value, label }) => {
+                    const Icon = themeIcons[value];
+                    return (
+                      <SelectItem key={value} value={value}>
+                        <Icon aria-hidden="true" />
+                        {label}
+                      </SelectItem>
+                    );
+                  })}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </div>
         </div>
+        <Card className="gap-0 py-0 forced-colors:outline forced-colors:outline-1">
+          <CardHeader className="px-5 pt-6 sm:px-7">
+            <PageHeader title={title} description={description} />
+          </CardHeader>
+          <CardContent className="px-5 py-6 sm:px-7">{children}</CardContent>
+        </Card>
       </div>
-    </div>
+    </main>
   );
 }

@@ -1,0 +1,7 @@
+  Determining projects to restore...
+  Restored TEMP_ROOT\scratch-run-22\fresh-source\backend\src\Domain\PlayerPerformance.Domain.csproj (in 998 ms).
+  Restored TEMP_ROOT\scratch-run-22\fresh-source\backend\src\Application\PlayerPerformance.Application.csproj (in 1,07 sec).
+  Restored TEMP_ROOT\scratch-run-22\fresh-source\backend\src\Infrastructure\PlayerPerformance.Infrastructure.csproj (in 1,14 sec).
+  Restored TEMP_ROOT\scratch-run-22\fresh-source\backend\src\Api\PlayerPerformance.Api.csproj (in 1,14 sec).
+  Restored TEMP_ROOT\scratch-run-22\fresh-source\backend\tests\UnitTests\PlayerPerformance.UnitTests.csproj (in 1,15 sec).
+  Restored TEMP_ROOT\scratch-run-22\fresh-source\backend\tests\IntegrationTests\PlayerPerformance.IntegrationTests.csproj (in 1,15 sec).

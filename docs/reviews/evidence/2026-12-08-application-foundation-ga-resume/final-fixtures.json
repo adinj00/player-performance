@@ -1,0 +1,42 @@
+{
+  "A": {
+    "target": {
+      "Project": "scratch-run-09",
+      "EngineId": "engine-01",
+      "ContainerId": "container-04",
+      "NetworkId": "network-13",
+      "Volume": "scratch-run-11",
+      "Host": "127.0.0.1",
+      "Port": 55709,
+      "Database": "player_performance",
+      "User": "app_user",
+      "SystemIdentifier": "cluster-12",
+      "DatabaseOid": 16385
+    },
+    "counts_migrations_staff_profiles": [
+      22,
+      5,
+      5
+    ]
+  },
+  "B": {
+    "target": {
+      "Project": "scratch-run-06",
+      "EngineId": "engine-01",
+      "ContainerId": "container-16",
+      "NetworkId": "network-07",
+      "Volume": "scratch-run-08",
+      "Host": "127.0.0.1",
+      "Port": 64033,
+      "Database": "player_performance",
+      "User": "app_user",
+      "SystemIdentifier": "cluster-13",
+      "DatabaseOid": 16385
+    },
+    "counts_migrations_staff_profiles": [
+      23,
+      1,
+      1
+    ]
+  }
+}

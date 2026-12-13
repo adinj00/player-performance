@@ -1,0 +1,10 @@
+const fs=require('fs'),path=require('path'),assert=require('assert/strict');
+const {chromium}=require('USER_PROFILE/AppData/Local/npm-cache/_npx/31e32ef8478fbf80/node_modules/playwright');
+const out=__dirname,base='http://localhost:5173',match='/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics',team='09a6c4b3-f569-4259-994c-bb1e1f4c6a7f';
+async function go(p,url){await p.goto(base+url);await p.waitForLoadState('networkidle')}
+async function theme(p,t){await p.evaluate(t=>window.playerPerformanceTheme.setMode(t),t);await p.waitForTimeout(200)}
+async function login(p){const cred=JSON.parse(fs.readFileSync('TEMP_ROOT/scratch-run-24/browser-credentials.json','utf8'));await go(p,'/sign-in');await p.locator('#sign-in-email').fill(cred.Email);await p.locator('#sign-in-password').fill(cred.CurrentPassword);await p.getByRole('button',{name:'Prijavi se',exact:true}).click();await p.waitForURL(u=>!u.pathname.includes('sign-in'));await p.waitForLoadState('networkidle')}
+async function shot(p,n){await p.screenshot({path:path.join(out,n+'.png')})}
+async function style(l){return l.evaluate(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();let parent=e.parentElement,backgrounds=[];while(parent&&backgrounds.length<6){const ps=getComputedStyle(parent);backgrounds.push({tag:parent.tagName,bg:ps.backgroundColor});parent=parent.parentElement}return {text:e.textContent,role:e.role,color:s.color,bg:s.backgroundColor,border:s.borderColor,borderWidth:s.borderWidth,outline:s.outlineColor,outlineWidth:s.outlineWidth,offset:s.outlineOffset,shadow:s.boxShadow,font:s.fontFamily,fontSize:s.fontSize,lineHeight:s.lineHeight,radius:s.borderRadius,rect:r.toJSON(),backgrounds}})}
+function ledger(name){const data=[];return {data,async check(label,fn){try{const observed=await fn();data.push({name:label,status:'PASS',data:observed});console.log('PASS '+label)}catch(e){data.push({name:label,status:'UNRESOLVED',error:e.stack});console.log('UNRESOLVED '+label+' '+e.message.slice(0,180))}fs.writeFileSync(path.join(out,name+'.json'),JSON.stringify(data,null,2))}}}
+module.exports={fs,path,assert,chromium,out,base,match,team,go,theme,login,shot,style,ledger};

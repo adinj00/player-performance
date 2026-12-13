@@ -5,8 +5,13 @@ import { useForm } from "react-hook-form";
 import { Link, useSearchParams } from "react-router-dom";
 import { z } from "zod";
 import { routePaths } from "@/app/route-paths";
-import { Button } from "@/components/ui/button";
+import { FormErrorSummary } from "@/components/common/form-error-summary";
+import { FormFieldMessage } from "@/components/common/form-field-message";
+import { Field, FieldLabel } from "@/components/ui/field";
+import { RequiredFieldsNote } from "@/components/common/required-fields-note";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { AuthPageShell } from "@/features/auth/components/auth-page-shell";
+import { PasswordInput } from "@/features/auth/components/password-input";
 import { useSession } from "@/features/auth/hooks/use-session";
 import { acceptInvitation } from "@/features/users/api";
 
@@ -64,9 +69,9 @@ export function AcceptInvitationPage() {
       ) : done ? (
         <div className="flex flex-col gap-4">
           <p>Lozinka je postavljena. Sada se možete prijaviti.</p>
-          <Button nativeButton={false} render={<Link to={routePaths.signIn} />}>
+          <Link className={buttonVariants()} to={routePaths.signIn}>
             Nastavi na prijavu
-          </Button>
+          </Link>
         </div>
       ) : !credentials ? (
         <p className="text-muted-foreground">
@@ -75,42 +80,42 @@ export function AcceptInvitationPage() {
       ) : (
         <form
           className="flex flex-col gap-4"
+          noValidate
           onSubmit={form.handleSubmit((v) => mutation.mutate(v))}
         >
-          <label className="flex flex-col gap-1 text-sm">
-            Nova lozinka
-            <input
-              type="password"
-              autoComplete="new-password"
-              className="border-input bg-background h-10 rounded-md border px-3"
-              {...form.register("password")}
-            />
-            {form.formState.errors.password ? (
-              <span className="text-destructive">
-                {form.formState.errors.password.message}
-              </span>
-            ) : null}
-          </label>
-          <label className="flex flex-col gap-1 text-sm">
-            Potvrdite lozinku
-            <input
-              type="password"
-              autoComplete="new-password"
-              className="border-input bg-background h-10 rounded-md border px-3"
-              {...form.register("confirmPassword")}
-            />
-            {form.formState.errors.confirmPassword ? (
-              <span className="text-destructive">
-                {form.formState.errors.confirmPassword.message}
-              </span>
-            ) : null}
-          </label>
-          {mutation.isError ? (
-            <p className="text-destructive text-sm">
-              Link nije važeći ili je istekao. Zatražite novi poziv od
-              administratora.
-            </p>
-          ) : null}
+          <RequiredFieldsNote />
+          {(
+            [
+              ["password", "Nova lozinka"],
+              ["confirmPassword", "Potvrdite lozinku"],
+            ] as const
+          ).map(([name, label]) => {
+            const id = `invite-${name}`;
+            const error = form.formState.errors[name];
+            return (
+              <Field key={name} data-invalid={Boolean(error)}>
+                <FieldLabel htmlFor={id} required>
+                  {label}
+                </FieldLabel>
+                <PasswordInput
+                  id={id}
+                  required
+                  autoComplete="new-password"
+                  aria-invalid={Boolean(error)}
+                  aria-describedby={error ? `${id}-error` : undefined}
+                  registration={form.register(name)}
+                />
+                <FormFieldMessage id={`${id}-error`} error={error} />
+              </Field>
+            );
+          })}
+          <FormErrorSummary
+            errors={
+              mutation.isError
+                ? "Link nije važeći ili je istekao. Zatražite novi poziv od administratora."
+                : null
+            }
+          />
           <Button type="submit" disabled={mutation.isPending}>
             {mutation.isPending ? "Postavljanje..." : "Postavi lozinku"}
           </Button>

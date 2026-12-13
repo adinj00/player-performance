@@ -1,0 +1,270 @@
+{
+  "date": "2026-12-13",
+  "timezone": "Europe/Sarajevo",
+  "runtime_checks": 33,
+  "valid_saves": 8,
+  "focused_captures": 8,
+  "prior_evidence_files_compared": 459,
+  "application_paths_compared": 480,
+  "changed_prior_files": [],
+  "missing_report_links": [],
+  "report_sha256": "bdf951c6d1f1ab0d88cbcc1ec65d5c6660a1de0e96010f617116d65a99ce7051",
+  "script_execution_origin": "output/playwright/f5-verification, from repository root. Archived scripts retain their original relative paths.",
+  "files": [
+    {
+      "name": "dark-1440-keeper-invalid-focused.png",
+      "bytes": 107147,
+      "sha256": "b4a66f3ff33bafe5fd3ce4f0e9b63fdec2e29422fe200236f8e68e78d90daf98",
+      "image_pixels": [
+        1440,
+        900
+      ]
+    },
+    {
+      "name": "dark-1440-keeper-invalid.png",
+      "bytes": 105972,
+      "sha256": "0673cfaf1a90c191cc99c12e4419520f53dd921fbe27dc2c6adca2c8dc3adcee",
+      "image_pixels": [
+        1440,
+        900
+      ]
+    },
+    {
+      "name": "dark-1440-player-invalid-focused.png",
+      "bytes": 109524,
+      "sha256": "8db5e75be4faada1709cad60ac773cce81ca1f25d7ee57721949c3d57fe050da",
+      "image_pixels": [
+        1440,
+        900
+      ]
+    },
+    {
+      "name": "dark-1440-player-invalid.png",
+      "bytes": 107722,
+      "sha256": "24196b6ab826ea6a747ddfc6a768f2fc58789c407c10e0bd3ef646ab26af5517",
+      "image_pixels": [
+        1440,
+        900
+      ]
+    },
+    {
+      "name": "dark-1440-reopened.png",
+      "bytes": 107615,
+      "sha256": "a630e53dda2a99f802925d2b0eff9eec8609fe1ec30323156953c503153d576f",
+      "image_pixels": [
+        1440,
+        900
+      ]
+    },
+    {
+      "name": "dark-390-keeper-invalid-focused.png",
+      "bytes": 52958,
+      "sha256": "8937e10405c71e3c8305119e5f3361cdb8fccb24125d6ee04b1c7d7cf1dccb34",
+      "image_pixels": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "dark-390-keeper-invalid.png",
+      "bytes": 44477,
+      "sha256": "95f4e3af962aa1499b583bac391de7c989b20c15a7d0d49ca62fedb7ee56a406",
+      "image_pixels": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "dark-390-player-invalid-focused.png",
+      "bytes": 49691,
+      "sha256": "252d1bcb1749c755540816d1df23847eda542d34221c0ba8f912a3fcd5c6ae87",
+      "image_pixels": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "dark-390-player-invalid.png",
+      "bytes": 48085,
+      "sha256": "2d7e782c8a7a70a2d3984bcb9d6a6317be1973e780a9a23274bfa3b192095439",
+      "image_pixels": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "dark-390-reopened.png",
+      "bytes": 47723,
+      "sha256": "8f2fbe397c1bae0f3440b8236ac3caac5f332ef940e97bb41b20b7134b570fbc",
+      "image_pixels": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "final-listeners.json",
+      "bytes": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+    },
+    {
+      "name": "finalize.py",
+      "bytes": 2949,
+      "sha256": "6f374e2bd7376e8fd3ce1b38f8ab5ef8277458708ae98b082726068a2d1dc8e3"
+    },
+    {
+      "name": "fixture-running.json",
+      "bytes": 658,
+      "sha256": "d3f101b8f1b03cf96bfd987761a0804fffb163d8c4accd555f5a1a81382132a8"
+    },
+    {
+      "name": "fixture-stopped.json",
+      "bytes": 505,
+      "sha256": "90aaa44155a5a117ac0652ae92745afc2f7f9e43b64fdc7694709ad5afd59ea5"
+    },
+    {
+      "name": "fixture.py",
+      "bytes": 1016,
+      "sha256": "81857496a26481fb7968104f2e9c38f453aff2c0397301691f8187b191cabf6f"
+    },
+    {
+      "name": "gate-build.log",
+      "bytes": 8546,
+      "sha256": "ec92913676dd5c24ad88da3f526c39767ff60272400c0bfb8bec21e7ce3d3202"
+    },
+    {
+      "name": "gate-format-check.log",
+      "bytes": 147,
+      "sha256": "ef86b32cb6559c65ac4488fee5dd5d4b68b643bb6b9b0f153a7bb2a14abf320b"
+    },
+    {
+      "name": "gate-lint.log",
+      "bytes": 61,
+      "sha256": "2e8ccabe0d1f1b2f4dedf7c377842a1246c33756f6cadfb513d322fdda7537b1"
+    },
+    {
+      "name": "gate-results.json",
+      "bytes": 523,
+      "sha256": "c0d075e58526b15f13129d5949986bd874f96d9ed70f7615f945f421093283e1"
+    },
+    {
+      "name": "gate-test.log",
+      "bytes": 308,
+      "sha256": "470888a558d80b8932c3f547112e6a82f54caa2e34c924cc3e28d2a71bc85701"
+    },
+    {
+      "name": "invalid-captures.cjs",
+      "bytes": 1909,
+      "sha256": "cf5847e736137ce48835db934c52ac138cc5c2dc502cdad7a9847456d69e64c6"
+    },
+    {
+      "name": "invalid-captures.json",
+      "bytes": 7146,
+      "sha256": "d940adee12dd43801efd958b0a22903fc8622c224418a2286064cbb83fe424db"
+    },
+    {
+      "name": "light-1440-keeper-invalid-focused.png",
+      "bytes": 105671,
+      "sha256": "a9d71da472c281fc6d16d00d81a879db986b8509e7785f56c1fd8f0a1bff5b4a",
+      "image_pixels": [
+        1440,
+        900
+      ]
+    },
+    {
+      "name": "light-1440-keeper-invalid.png",
+      "bytes": 104645,
+      "sha256": "725100d9ed9012707eb6a3a6e4fd645eea144af6c449bc175815285cf7974a2b",
+      "image_pixels": [
+        1440,
+        900
+      ]
+    },
+    {
+      "name": "light-1440-player-invalid-focused.png",
+      "bytes": 107926,
+      "sha256": "3c8c3027e2fea3b1c11e498a13d5b7162dd9411a003bf49386d1111ea12f59f4",
+      "image_pixels": [
+        1440,
+        900
+      ]
+    },
+    {
+      "name": "light-1440-player-invalid.png",
+      "bytes": 106546,
+      "sha256": "423f67aeeca1f281f0adfc463a3611d3c55b7d9067d0b65bb37ad6f3ecb860f1",
+      "image_pixels": [
+        1440,
+        900
+      ]
+    },
+    {
+      "name": "light-1440-reopened.png",
+      "bytes": 106271,
+      "sha256": "641e478db5b9b51e52f0e8c3bc4902ada546952183c17045f63a5a1370476d21",
+      "image_pixels": [
+        1440,
+        900
+      ]
+    },
+    {
+      "name": "light-390-keeper-invalid-focused.png",
+      "bytes": 51716,
+      "sha256": "332a8317a8b671c29f902b06b56662e8b5d63a3cb05d534d8c4c9759e8bf0a1d",
+      "image_pixels": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "light-390-keeper-invalid.png",
+      "bytes": 43289,
+      "sha256": "0805bcda1d3bcae3d25b8f11c71a0c95581aac57344621bf0c6dc6d713c1a653",
+      "image_pixels": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "light-390-player-invalid-focused.png",
+      "bytes": 48400,
+      "sha256": "f8834d31ee82d4bdcdb6bdbbe3727cfd653e02f66a47df1d58548bdb92bba7da",
+      "image_pixels": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "light-390-player-invalid.png",
+      "bytes": 46744,
+      "sha256": "5a7b8ee21bb301f9a86d6c46f2bb9cff9490c91bfdf541cd68d9d500bf6ca6d0",
+      "image_pixels": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "light-390-reopened.png",
+      "bytes": 47940,
+      "sha256": "f3ce5ae1ff091e27ba7a7ec43ef4e051d30b1cffb5594a412eab9d12697db528",
+      "image_pixels": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "preservation.json",
+      "bytes": 135967,
+      "sha256": "6179042803e491f5a49752ce97cc73085b6c5e404f5a41ab589620c5ae578057"
+    },
+    {
+      "name": "runtime.json",
+      "bytes": 202990,
+      "sha256": "77be547c87a42d0f188722363ce802cd8a88313435f5baeffa50aef1efe327b3"
+    },
+    {
+      "name": "verify.cjs",
+      "bytes": 9289,
+      "sha256": "efd95e1e7f049709767a367035c283d18ac4e29282a059a3fe433fc22224fa72"
+    }
+  ]
+}

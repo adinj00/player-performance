@@ -1,0 +1,110 @@
+{
+  "cancellation": {
+    "verified": true,
+    "native_masked_prompt_interrupt_recorded": true,
+    "operator_confirmed_no_password_entered": true,
+    "independent_query": "SELECT count(*) FROM staff_users; SELECT count(*) FROM staff_access_profiles;",
+    "scratch_counts_before": [
+      [
+        0
+      ],
+      [
+        0
+      ]
+    ],
+    "scratch_counts_after": [
+      [
+        0
+      ],
+      [
+        0
+      ]
+    ],
+    "development_counts_after": [
+      [
+        1
+      ],
+      [
+        1
+      ]
+    ],
+    "same_development_administrator": true,
+    "development_database_reset": false,
+    "verifier_interruption_after_cancellation": {
+      "function": "_wait_for_tstate_lock",
+      "line": 1169
+    },
+    "disposable_resources_cleaned": true
+  },
+  "initial_masked_input_observation": {
+    "console_buffer_observation_available": true,
+    "console": {
+      "real_terminal": true,
+      "native_windows_getwch_used": true,
+      "successful_password_absent_from_console": true
+    }
+  },
+  "console": {
+    "real_terminal": true,
+    "native_windows_getwch_used": true,
+    "successful_password_absent_from_console": true
+  },
+  "pipe": {
+    "payload_only_stdin": true,
+    "password_absent_arguments": true,
+    "password_absent_child_and_parent_environment": true,
+    "bootstrap_environment_absent": true,
+    "closed_after_delivery": true,
+    "password_absent_api_output": true
+  },
+  "successful_bootstrap": {
+    "staff_count": 1,
+    "profile_count": 1,
+    "active": true,
+    "role": "ADMIN",
+    "requires_password_change": true,
+    "csrf_enforced": true,
+    "password_gate_enforced": true,
+    "health_live": 200,
+    "health_ready": 200,
+    "login": 200,
+    "target": "owned disposable empty store after proven cancellation"
+  },
+  "original_console_retained_buffer_check": {
+    "available": true,
+    "characters_checked": 3600,
+    "password_absent": true
+  },
+  "ordinary_relaunch": {
+    "ready": 200,
+    "same_account_login": 200,
+    "no_bootstrap_inputs": true,
+    "staff_count": 1,
+    "profile_count": 1
+  },
+  "scratch_ordinary_relaunch": {
+    "ready": 200,
+    "same_account_login": 200,
+    "no_bootstrap_inputs": true,
+    "staff_count": 1,
+    "profile_count": 1
+  },
+  "secrecy": {
+    "scanned_files": 886,
+    "plaintext_password_findings": 0,
+    "password_absent_resolved_compose": true,
+    "no_staff_credentials_persisted_by_verifier": true,
+    "password_absent_final_console": true,
+    "evidence_records_identity_values": false
+  },
+  "development_account": {
+    "original_account_creation_confirmed": true,
+    "original_private_pipe_child_observed": true,
+    "original_masked_console_input_confirmed": true,
+    "retained_account_authenticated_with_reentered_password": true,
+    "same_account_count": 1,
+    "same_profile_count": 1,
+    "database_not_reset": true
+  },
+  "PASS": true
+}

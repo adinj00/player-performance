@@ -1,0 +1,273 @@
+- main:
+  - navigation "Putanja stranice":
+    - list:
+      - listitem:
+        - link "Kontrolna ploča":
+          - /url: /
+      - listitem:
+        - link "Utakmice":
+          - /url: /matches
+      - listitem: GA provjera selekcije – GA protivnik
+  - text: Odigrana Nacrt
+  - heading "GA provjera selekcije – GA protivnik" [level=1]
+  - paragraph: Rezultat
+  - strong: "2 : 1"
+  - paragraph:
+    - time: 01.12.2026. 17:00
+    - text: · GA provjera takmičenja · GA
+  - button "Uredi utakmicu"
+  - button "Arhiviraj"
+  - tablist "Sadržaj utakmice":
+    - tab "Pregled"
+    - tab "Sastav"
+    - tab "Statistika"
+    - tab "GPS / Fizički podaci"
+    - tab "Mediji"
+    - tab "Revizija" [selected]
+  - tabpanel "Revizija":
+    - tablist:
+      - tab "Tok izvještaja"
+      - tab "Historija promjena" [selected]
+    - heading "Historija promjena" [level=2]
+    - paragraph: Audit zapisi su prikazani najnoviji prvo.
+    - group:
+      - text: Radnja
+      - combobox "Radnja": Sve radnje
+    - group:
+      - text: Datum od
+      - button "Datum od": Odaberite datum
+    - group:
+      - text: Datum do
+      - button "Datum do": Odaberite datum
+    - article:
+      - heading "Statistika je ažurirana" [level=3]
+      - paragraph: Synthetic administrator · 08.12.2026. 16:00
+      - text: Statistika je ažurirana
+      - term: Statistika igrača
+      - definition: "Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 23, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - definition: "Poslije: Emir Drugi golman: Golovi: 23, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - term: Nivo praćenja
+      - definition: "Prije: FULL"
+      - definition: "Poslije: FULL"
+      - term: Statistika golmana
+      - definition: "Prije: Amar Golman: Odbrane: 33, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - definition: "Poslije: Amar Golman: Odbrane: 33, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - button "Detalji promjene"
+    - article:
+      - heading "Statistika je ažurirana" [level=3]
+      - paragraph: Synthetic administrator · 08.12.2026. 16:00
+      - text: Statistika je ažurirana
+      - term: Statistika igrača
+      - definition: "Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 22, Udarci: 0, Asistencije: 2, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - definition: "Poslije: Emir Drugi golman: Golovi: 22, Udarci: 0, Asistencije: 2, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - term: Nivo praćenja
+      - definition: "Prije: FULL"
+      - definition: "Poslije: FULL"
+      - term: Statistika golmana
+      - definition: "Prije: Amar Golman: Odbrane: 32, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - definition: "Poslije: Amar Golman: Odbrane: 32, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - button "Detalji promjene"
+    - article:
+      - heading "Statistika je ažurirana" [level=3]
+      - paragraph: Synthetic administrator · 08.12.2026. 16:00
+      - text: Statistika je ažurirana
+      - term: Statistika igrača
+      - definition: "Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 22, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - definition: "Poslije: Emir Drugi golman: Golovi: 22, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - term: Nivo praćenja
+      - definition: "Prije: FULL"
+      - definition: "Poslije: FULL"
+      - term: Statistika golmana
+      - definition: "Prije: Amar Golman: Odbrane: 32, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - definition: "Poslije: Amar Golman: Odbrane: 32, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - button "Detalji promjene"
+    - article:
+      - heading "Statistika je ažurirana" [level=3]
+      - paragraph: Synthetic administrator · 08.12.2026. 16:00
+      - text: Statistika je ažurirana
+      - term: Statistika igrača
+      - definition: "Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 21, Udarci: 0, Asistencije: 2, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - definition: "Poslije: Emir Drugi golman: Golovi: 21, Udarci: 0, Asistencije: 2, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - term: Nivo praćenja
+      - definition: "Prije: FULL"
+      - definition: "Poslije: FULL"
+      - term: Statistika golmana
+      - definition: "Prije: Amar Golman: Odbrane: 31, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - definition: "Poslije: Amar Golman: Odbrane: 31, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - button "Detalji promjene"
+    - article:
+      - heading "Statistika je ažurirana" [level=3]
+      - paragraph: Synthetic administrator · 08.12.2026. 16:00
+      - text: Statistika je ažurirana
+      - term: Statistika igrača
+      - definition: "Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 21, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - definition: "Poslije: Emir Drugi golman: Golovi: 21, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - term: Nivo praćenja
+      - definition: "Prije: FULL"
+      - definition: "Poslije: FULL"
+      - term: Statistika golmana
+      - definition: "Prije: Amar Golman: Odbrane: 31, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - definition: "Poslije: Amar Golman: Odbrane: 31, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - button "Detalji promjene"
+    - article:
+      - heading "Statistika je ažurirana" [level=3]
+      - paragraph: Synthetic administrator · 08.12.2026. 16:00
+      - text: Statistika je ažurirana
+      - term: Statistika igrača
+      - definition: "Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 13, Udarci: 0, Asistencije: 2, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - definition: "Poslije: Emir Drugi golman: Golovi: 13, Udarci: 0, Asistencije: 2, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - term: Nivo praćenja
+      - definition: "Prije: FULL"
+      - definition: "Poslije: FULL"
+      - term: Statistika golmana
+      - definition: "Prije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - definition: "Poslije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - button "Detalji promjene"
+    - article:
+      - heading "Statistika je ažurirana" [level=3]
+      - paragraph: Synthetic administrator · 08.12.2026. 15:52
+      - text: Statistika je ažurirana
+      - term: Statistika igrača
+      - definition: "Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 13, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - definition: "Poslije: Emir Drugi golman: Golovi: 13, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - term: Nivo praćenja
+      - definition: "Prije: FULL"
+      - definition: "Poslije: FULL"
+      - term: Statistika golmana
+      - definition: "Prije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - definition: "Poslije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - button "Detalji promjene"
+    - article:
+      - heading "Statistika je ažurirana" [level=3]
+      - paragraph: Synthetic administrator · 08.12.2026. 15:52
+      - text: Statistika je ažurirana
+      - term: Statistika igrača
+      - definition: "Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 13, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - definition: "Poslije: Emir Drugi golman: Golovi: 13, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - term: Nivo praćenja
+      - definition: "Prije: FULL"
+      - definition: "Poslije: FULL"
+      - term: Statistika golmana
+      - definition: "Prije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - definition: "Poslije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - button "Detalji promjene"
+    - article:
+      - heading "Statistika je ažurirana" [level=3]
+      - paragraph: Synthetic administrator · 08.12.2026. 15:40
+      - text: Statistika je ažurirana
+      - term: Statistika igrača
+      - definition: "Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 12, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - definition: "Poslije: Emir Drugi golman: Golovi: 12, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - term: Nivo praćenja
+      - definition: "Prije: FULL"
+      - definition: "Poslije: FULL"
+      - term: Statistika golmana
+      - definition: "Prije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - definition: "Poslije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - button "Detalji promjene"
+    - article:
+      - heading "Statistika je ažurirana" [level=3]
+      - paragraph: Synthetic administrator · 08.12.2026. 15:39
+      - text: Statistika je ažurirana
+      - term: Statistika igrača
+      - definition: "Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 11, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - definition: "Poslije: Emir Drugi golman: Golovi: 11, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - term: Nivo praćenja
+      - definition: "Prije: FULL"
+      - definition: "Poslije: FULL"
+      - term: Statistika golmana
+      - definition: "Prije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - definition: "Poslije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - button "Detalji promjene"
+    - article:
+      - heading "Statistika je ažurirana" [level=3]
+      - paragraph: Synthetic administrator · 08.12.2026. 15:14
+      - text: Statistika je ažurirana
+      - term: Statistika igrača
+      - definition: "Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 8, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - definition: "Poslije: Emir Drugi golman: Golovi: 8, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - term: Nivo praćenja
+      - definition: "Prije: FULL"
+      - definition: "Poslije: FULL"
+      - term: Statistika golmana
+      - definition: "Prije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - definition: "Poslije: Amar Golman: Odbrane: 10, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - button "Detalji promjene"
+    - article:
+      - heading "Statistika je ažurirana" [level=3]
+      - paragraph: Synthetic administrator · 08.12.2026. 14:51
+      - text: Statistika je ažurirana
+      - term: Statistika igrača
+      - definition: "Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 7, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - definition: "Poslije: Emir Drugi golman: Golovi: 7, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - term: Nivo praćenja
+      - definition: "Prije: FULL"
+      - definition: "Poslije: FULL"
+      - term: Statistika golmana
+      - definition: "Prije: Amar Golman: Odbrane: 9, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - definition: "Poslije: Amar Golman: Odbrane: 9, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - button "Detalji promjene"
+    - article:
+      - heading "Statistika je ažurirana" [level=3]
+      - paragraph: Synthetic administrator · 08.12.2026. 14:51
+      - text: Statistika je ažurirana
+      - term: Statistika igrača
+      - definition: "Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 8, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - definition: "Poslije: Emir Drugi golman: Golovi: 8, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - term: Nivo praćenja
+      - definition: "Prije: FULL"
+      - definition: "Poslije: FULL"
+      - term: Statistika golmana
+      - definition: "Prije: Amar Golman: Odbrane: 9, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - definition: "Poslije: Amar Golman: Odbrane: 9, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - button "Detalji promjene"
+    - article:
+      - heading "Statistika je ažurirana" [level=3]
+      - paragraph: Synthetic administrator · 08.12.2026. 00:38
+      - text: Statistika je ažurirana
+      - term: Statistika igrača
+      - definition: "Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 7, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - definition: "Poslije: Emir Drugi golman: Golovi: 7, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - term: Nivo praćenja
+      - definition: "Prije: FULL"
+      - definition: "Poslije: FULL"
+      - term: Statistika golmana
+      - definition: "Prije: Amar Golman: Odbrane: 9, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - definition: "Poslije: Amar Golman: Odbrane: 9, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - button "Detalji promjene"
+    - article:
+      - heading "Statistika je ažurirana" [level=3]
+      - paragraph: Synthetic administrator · 08.12.2026. 00:36
+      - text: Statistika je ažurirana
+      - term: Statistika igrača
+      - definition: "Prije: Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Emir Drugi golman: Golovi: 6, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - definition: "Poslije: Emir Drugi golman: Golovi: 6, Udarci: 0, Asistencije: Nije postavljeno, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - term: Nivo praćenja
+      - definition: "Prije: FULL"
+      - definition: "Poslije: FULL"
+      - term: Statistika golmana
+      - definition: "Prije: Amar Golman: Odbrane: 9, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - definition: "Poslije: Amar Golman: Odbrane: 9, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - button "Detalji promjene"
+    - article:
+      - heading "Statistika je ažurirana" [level=3]
+      - paragraph: Synthetic administrator · 08.12.2026. 00:35
+      - text: Statistika je ažurirana
+      - term: Statistika igrača
+      - definition: "Prije:"
+      - definition: "Poslije: Emir Drugi golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Amar Golman: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0; Dženan Šačić veoma dugo prezime za provjeru: Golovi: 0, Udarci: 0, Asistencije: 0, Osvojeni dueli: 0, Iznuđeni prekršaji: 0, Zaleđa: 0, Crveni kartoni: 0, Ključna dodavanja: 0, Žuti kartoni: 0, Udarci u okvir: 0, Osvojene lopte: 0, Dueli: 0, Napravljeni prekršaji: 0, Pokušaji dodavanja: 0, Uspješna dodavanja: 0, Izgubljene lopte: 0"
+      - term: Nivo praćenja
+      - definition: "Prije: Nije postavljeno"
+      - definition: "Poslije: FULL"
+      - term: Statistika golmana
+      - definition: "Prije:"
+      - definition: "Poslije: Amar Golman: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1; Dženan Šačić veoma dugo prezime za provjeru: Odbrane: 2, Sačuvana mreža: Ne, Odbrane penala: 0, Primljeni golovi: 1"
+      - button "Detalji promjene"
+    - article:
+      - heading "Izvještaj je kreiran" [level=3]
+      - paragraph: Synthetic administrator · 08.12.2026. 00:35
+      - text: Izvještaj je kreiran
+      - term: Status
+      - definition: "Prije: Nije postavljeno"
+      - definition: "Poslije: DRAFT"
+      - button "Detalji promjene"

@@ -1,7 +1,9 @@
+import { LoadingState } from "@/components/common/loading-state";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowDown, ArrowUp, Pencil, Plus, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { RequiredFieldsNote } from "@/components/common/required-fields-note";
 import { useFieldArray, useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -33,7 +35,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Skeleton } from "@/components/ui/skeleton";
 import { useSession } from "@/features/auth";
 import { matchesApi } from "@/features/matches/api/matches-api";
 import type {
@@ -133,7 +134,7 @@ export function LineupTab({ match }: { match: MatchResponse }) {
     user?.primaryRole,
   );
 
-  if (lineup.isLoading) return <Skeleton className="h-72 w-full" />;
+  if (lineup.isLoading) return <LoadingState layout="table" />;
   if (lineup.isError || !lineup.data)
     return <FormErrorSummary errors="Sastav nije moguće učitati." />;
 
@@ -176,7 +177,7 @@ function LineupReadMode({
     <section className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <h2 className="font-heading text-xl">Sastav</h2>
+          <h2 className="text-lg leading-[1.625rem] font-semibold">Sastav</h2>
           {preliminary ? (
             <Badge variant="secondary">Preliminarni sastav</Badge>
           ) : null}
@@ -287,7 +288,7 @@ function ParticipationReadMode({
                     ? playerName(playerById.get(appearance.playerId)!)
                     : "Igrač"}
                 </span>
-                <span className="font-mono">{appearance.minutesPlayed}</span>
+                <span className="tabular-nums">{appearance.minutesPlayed}</span>
               </li>
             ))}
           </ul>
@@ -352,6 +353,8 @@ function LineupEditor({
     [candidates.data, lineup.entries],
   );
   const starters = values.entries.filter((entry) => entry.role === "STARTER");
+  const captainRequired =
+    lineup.matchStatus === "PLAYED" && starters.length > 0;
   const selectedIds = new Set(values.entries.map((entry) => entry.playerId));
   const appearances = useMemo(() => {
     if (lineup.matchStatus !== "PLAYED") return [];
@@ -452,11 +455,7 @@ function LineupEditor({
       )
     )
       return setSubmitError("Kapiten mora biti u početnom sastavu.");
-    if (
-      lineup.matchStatus === "PLAYED" &&
-      starters.length &&
-      !values.captainPlayerId
-    )
+    if (captainRequired && !values.captainPlayerId)
       return setSubmitError(
         "Za odigranu utakmicu kapiten je obavezan kada postoji početni sastav.",
       );
@@ -533,12 +532,17 @@ function LineupEditor({
             </DialogDescription>
           </DialogHeader>
           <form
+            noValidate
             className="flex min-h-0 flex-1 flex-col overflow-hidden"
             onSubmit={form.handleSubmit(submit)}
           >
             <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-6">
               <FieldGroup>
                 <FormErrorSummary errors={submitError} />
+                {(captainRequired ||
+                  (lineup.matchStatus === "PLAYED" &&
+                    (values.substitutions.length > 0 ||
+                      appearances.length > 0))) && <RequiredFieldsNote />}
                 <Field>
                   <FieldLabel htmlFor="formation">Formacija</FieldLabel>
                   <Input
@@ -582,7 +586,12 @@ function LineupEditor({
                   }
                 />
                 <Field>
-                  <FieldLabel>Kapiten</FieldLabel>
+                  <FieldLabel
+                    htmlFor="lineup-captain"
+                    required={captainRequired}
+                  >
+                    Kapiten
+                  </FieldLabel>
                   <Select
                     value={values.captainPlayerId || null}
                     onValueChange={(value) =>
@@ -591,7 +600,11 @@ function LineupEditor({
                       })
                     }
                   >
-                    <SelectTrigger className="w-full">
+                    <SelectTrigger
+                      id="lineup-captain"
+                      aria-required={captainRequired || undefined}
+                      className="w-full"
+                    >
                       <SelectValue placeholder="Odaberite kapitena">
                         {values.captainPlayerId &&
                         playerMap.get(values.captainPlayerId)
@@ -860,8 +873,11 @@ function PlayedFields({
               key={field.id}
             >
               <Field>
-                <FieldLabel>Izašao</FieldLabel>
+                <FieldLabel htmlFor={`sub-out-${field.id}`} required>
+                  Izašao
+                </FieldLabel>
                 <PlayerSelect
+                  id={`sub-out-${field.id}`}
                   ids={lineupIds}
                   playerMap={playerMap}
                   value={values.substitutions[index]?.playerOutId}
@@ -873,8 +889,11 @@ function PlayedFields({
                 />
               </Field>
               <Field>
-                <FieldLabel>Ušao</FieldLabel>
+                <FieldLabel htmlFor={`sub-in-${field.id}`} required>
+                  Ušao
+                </FieldLabel>
                 <PlayerSelect
+                  id={`sub-in-${field.id}`}
                   ids={lineupIds}
                   playerMap={playerMap}
                   value={values.substitutions[index]?.playerInId}
@@ -886,15 +905,22 @@ function PlayedFields({
                 />
               </Field>
               <Field>
-                <FieldLabel>Minuta</FieldLabel>
+                <FieldLabel htmlFor={`sub-minute-${field.id}`} required>
+                  Minuta
+                </FieldLabel>
                 <Input
+                  id={`sub-minute-${field.id}`}
+                  required
                   inputMode="numeric"
                   {...form.register(`substitutions.${index}.minute`)}
                 />
               </Field>
               <Field>
-                <FieldLabel>Nadoknada</FieldLabel>
+                <FieldLabel htmlFor={`sub-stoppage-${field.id}`}>
+                  Nadoknada
+                </FieldLabel>
                 <Input
+                  id={`sub-stoppage-${field.id}`}
                   inputMode="numeric"
                   {...form.register(
                     `substitutions.${index}.stoppageTimeMinute`,
@@ -948,7 +974,7 @@ function PlayedFields({
             );
             return (
               <Field key={playerId}>
-                <FieldLabel htmlFor={`minutes-${playerId}`}>
+                <FieldLabel htmlFor={`minutes-${playerId}`} required>
                   {playerMap.get(playerId)
                     ? playerName(playerMap.get(playerId)!)
                     : "Igrač"}
@@ -958,6 +984,7 @@ function PlayedFields({
                 </FieldLabel>
                 <Input
                   id={`minutes-${playerId}`}
+                  required
                   inputMode="numeric"
                   {...form.register(`appearances.${index}.minutesPlayed`)}
                 />
@@ -971,11 +998,13 @@ function PlayedFields({
 }
 
 function PlayerSelect({
+  id,
   ids,
   playerMap,
   value,
   onChange,
 }: {
+  id: string;
   ids: string[];
   playerMap: Map<string, MatchLineupPlayer>;
   value: string;
@@ -986,7 +1015,7 @@ function PlayerSelect({
       value={value || null}
       onValueChange={(next) => onChange(next ?? "")}
     >
-      <SelectTrigger className="w-full">
+      <SelectTrigger id={id} aria-required="true" className="w-full">
         <SelectValue placeholder="Odaberite igrača">
           {value && playerMap.get(value)
             ? playerName(playerMap.get(value)!)
