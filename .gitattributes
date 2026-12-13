@@ -3,3 +3,14 @@
 /.agents/skills/ui-ux-pro-max.LICENSE text eol=lf
 # Upstream leaves indented blank lines in this source file.
 /.agents/skills/ui-ux-pro-max/scripts/design_system.py whitespace=-blank-at-eol
+
+# Preserve verification artifacts byte for byte so their recorded checksums remain reproducible.
+/docs/reviews/evidence/** -text whitespace=cr-at-eol
+# These archived artifacts retain the original capture or document whitespace.
+/docs/reviews/evidence/2026-11-29-application-foundation-configuration-verification/interactive-api-redacted.log whitespace=cr-at-eol,-blank-at-eol
+/docs/reviews/evidence/2026-11-29-application-foundation-configuration/build-evidence.md whitespace=cr-at-eol,-blank-at-eof
+/docs/reviews/evidence/2026-12-06-neutral-token-proposal/light-neutral-tokens.md whitespace=cr-at-eol,-blank-at-eol
+/docs/reviews/evidence/2026-12-06-visual-refinement-proposal/preview.html whitespace=cr-at-eol,-blank-at-eof
+/docs/reviews/evidence/2026-12-06-visual-refinement-proposal/proposal.md whitespace=cr-at-eol,-blank-at-eol
+/docs/reviews/evidence/2026-12-13-application-foundation-continuation/forms.cjs whitespace=cr-at-eol,-blank-at-eof
+/docs/reviews/evidence/2026-12-13-f5-verification/gate-test.log whitespace=cr-at-eol,-blank-at-eof

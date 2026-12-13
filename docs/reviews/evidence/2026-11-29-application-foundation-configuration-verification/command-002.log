@@ -1,0 +1,14 @@
+  Determining projects to restore...
+  Restored TEMP_ROOT\scratch-run-22\fresh-source\backend\tools\PostgresCheck\PostgresCheck.csproj (in 688 ms).
+  4 of 5 projects are up-to-date for restore.
+  PlayerPerformance.Domain -> TEMP_ROOT\scratch-run-22\fresh-source\backend\src\Domain\bin\Debug\net8.0\PlayerPerformance.Domain.dll
+  PlayerPerformance.Application -> TEMP_ROOT\scratch-run-22\fresh-source\backend\src\Application\bin\Debug\net8.0\PlayerPerformance.Application.dll
+  PlayerPerformance.Infrastructure -> TEMP_ROOT\scratch-run-22\fresh-source\backend\src\Infrastructure\bin\Debug\net8.0\PlayerPerformance.Infrastructure.dll
+  PlayerPerformance.Api -> TEMP_ROOT\scratch-run-22\fresh-source\backend\src\Api\bin\Debug\net8.0\PlayerPerformance.Api.dll
+  PostgresCheck -> TEMP_ROOT\scratch-run-22\fresh-source\backend\tools\PostgresCheck\bin\Debug\net8.0\PostgresCheck.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:05.91

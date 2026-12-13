@@ -6,15 +6,15 @@ This area contains the React 19 and Vite staff application. It owns route compos
 
 ## Key files
 
-| File | Owns |
-|---|---|
-| `package.json` | Dependencies and frontend commands |
-| `src/app/app-routes.tsx` | Router composition, lazy route loading, and access boundaries |
-| `src/app/providers.tsx` | Stable application providers and TanStack Query defaults |
-| `src/index.css` | Semantic design tokens, fonts, focus styles, and implemented theme values |
-| `components.json` | shadcn configuration and source aliases |
-| `vite.config.ts` | Vite, React, Tailwind, and the `@/` alias |
-| `vitest.config.ts` | Vitest and browser test setup |
+| File                     | Owns                                                                      |
+| ------------------------ | ------------------------------------------------------------------------- |
+| `package.json`           | Dependencies and frontend commands                                        |
+| `src/app/app-routes.tsx` | Router composition, lazy route loading, and access boundaries             |
+| `src/app/providers.tsx`  | Stable application providers and TanStack Query defaults                  |
+| `src/index.css`          | Semantic design tokens, fonts, focus styles, and implemented theme values |
+| `components.json`        | shadcn configuration and source aliases                                   |
+| `vite.config.ts`         | Vite, React, Tailwind, and the `@/` alias                                 |
+| `vitest.config.ts`       | Vitest and browser test setup                                             |
 
 ## Commands
 
@@ -55,7 +55,7 @@ npm run build
 - When a shadcn `Button` renders a React Router link or an anchor, preserve link semantics with the supported Base UI composition and `nativeButton={false}`.
 - Route focus management should react to path changes. Search, filter, tab, and pagination updates must not steal focus.
 - Charts need a text description and an equivalent bounded table or list. Workload charts must not combine incompatible comparison groups.
-- Root `DESIGN.md` defines the intended dark stadium night and deep slate design system. The current `src/index.css` and frontend implementation remain light only, so this is unresolved design drift. Do not resolve it without an approved design decision and scoped implementation.
+- [DESIGN.md](../DESIGN.md) is the design authority. Map its semantic roles in `src/index.css` and use them through the shared components. Native controls and notifications follow the resolved theme.
 - Nuqs is installed and current Users filters use URL state. A future feature specification should name whether each new filter is local or shareable instead of treating every filter the same way.
 
 _Drafted by /audit from the repo, worth a quick human pass. Edit freely: once a line stops matching this draft, later runs treat it as curated and will flag rather than overwrite it._

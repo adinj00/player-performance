@@ -1,0 +1,154 @@
+[
+  {
+    "name": "calendar keyboard and selected checkbox light",
+    "status": "PASS",
+    "data": {
+      "calendar": "- grid \"decembar 2026\":\n  - rowgroup:\n    - row \"ponedjeljak, 30. novembar 2026. utorak, 1. decembar 2026. srijeda, 2. decembar 2026. četvrtak, 3. decembar 2026. petak, 4. decembar 2026. subota, 5. decembar 2026. nedjelja, 6. decembar 2026.\":\n      - gridcell \"ponedjeljak, 30. novembar 2026.\":\n        - button \"ponedjeljak, 30. novembar 2026.\": \"30\"\n      - gridcell \"utorak, 1. decembar 2026.\":\n        - button \"utorak, 1. decembar 2026.\": \"1\"\n      - gridcell \"srijeda, 2. decembar 2026.\":\n        - button \"srijeda, 2. decembar 2026.\": \"2\"\n      - gridcell \"četvrtak, 3. decembar 2026.\":\n        - button \"četvrtak, 3. decembar 2026.\": \"3\"\n      - gridcell \"petak, 4. decembar 2026.\":\n        - button \"petak, 4. decembar 2026.\": \"4\"\n      - gridcell \"subota, 5. decembar 2026.\":\n        - button \"subota, 5. decembar 2026.\": \"5\"\n      - gridcell \"nedjelja, 6. decembar 2026.\":\n        - button \"nedjelja, 6. decembar 2026.\": \"6\"\n    - row \"ponedjeljak, 7. decembar 2026. utorak, 8. decembar 2026., Danas srijeda, 9. decembar 2026. četvrtak, 10. decembar 2026. petak, 11. decembar 2026. subota, 12. decembar 2026. nedjelja, 13. decembar 2026.\":\n      - gridcell \"ponedjeljak, 7. decembar 2026.\":\n        - button \"ponedjeljak, 7. decembar 2026.\": \"7\"\n      - gridcell \"utorak, 8. decembar 2026., Danas\":\n        - button \"utorak, 8. decembar 2026., Danas\": \"8\"\n      - gridcell \"srijeda, 9. decembar 2026.\":\n        - button \"srijeda, 9. decembar 2026.\": \"9\"\n      - gridcell \"četvrtak, 10. decembar 2026.\":\n        - button \"četvrtak, 10. decembar 2026.\": \"10\"\n      - gridcell \"petak, 11. decembar 2026.\":\n        - button \"petak, 11. decembar 2026.\": \"11\"\n      - gridcell \"subota, 12. decembar 2026.\":\n        - button \"subota, 12. decembar 2026.\": \"12\"\n      - gridcell \"nedjelja, 13. decembar 2026.\":\n        - button \"nedjelja, 13. decembar 2026.\": \"13\"\n    - row \"ponedjeljak, 14. decembar 2026. utorak, 15. decembar 2026. srijeda, 16. decembar 2026. četvrtak, 17. decembar 2026. petak, 18. decembar 2026. subota, 19. decembar 2026. nedjelja, 20. decembar 2026.\":\n      - gridcell \"ponedjeljak, 14. decembar 2026.\":\n        - button \"ponedjeljak, 14. decembar 2026.\": \"14\"\n      - gridcell \"utorak, 15. decembar 2026.\":\n        - button \"utorak, 15. decembar 2026.\": \"15\"\n      - gridcell \"srijeda, 16. decembar 2026.\":\n        - button \"srijeda, 16. decembar 2026.\": \"16\"\n      - gridcell \"četvrtak, 17. decembar 2026.\":\n        - button \"četvrtak, 17. decembar 2026.\": \"17\"\n      - gridcell \"petak, 18. decembar 2026.\":\n        - button \"petak, 18. decembar 2026.\": \"18\"\n      - gridcell \"subota, 19. decembar 2026.\":\n        - button \"subota, 19. decembar 2026.\": \"19\"\n      - gridcell \"nedjelja, 20. decembar 2026.\":\n        - button \"nedjelja, 20. decembar 2026.\": \"20\"\n    - row \"ponedjeljak, 21. decembar 2026. utorak, 22. decembar 2026. srijeda, 23. decembar 2026. četvrtak, 24. decembar 2026. petak, 25. decembar 2026. subota, 26. decembar 2026. nedjelja, 27. decembar 2026.\":\n      - gridcell \"ponedjeljak, 21. decembar 2026.\":\n        - button \"ponedjeljak, 21. decembar 2026.\": \"21\"\n      - gridcell \"utorak, 22. decembar 2026.\":\n        - button \"utorak, 22. decembar 2026.\": \"22\"\n      - gridcell \"srijeda, 23. decembar 2026.\":\n        - button \"srijeda, 23. decembar 2026.\": \"23\"\n      - gridcell \"četvrtak, 24. decembar 2026.\":\n        - button \"četvrtak, 24. decembar 2026.\": \"24\"\n      - gridcell \"petak, 25. decembar 2026.\":\n        - button \"petak, 25. decembar 2026.\": \"25\"\n      - gridcell \"subota, 26. decembar 2026.\":\n        - button \"subota, 26. decembar 2026.\": \"26\"\n      - gridcell \"nedjelja, 27. decembar 2026.\":\n        - button \"nedjelja, 27. decembar 2026.\": \"27\"\n    - row \"ponedjeljak, 28. decembar 2026. utorak, 29. decembar 2026. srijeda, 30. decembar 2026. četvrtak, 31. decembar 2026.\":\n      - gridcell \"ponedjeljak, 28. decembar 2026.\":\n        - button \"ponedjeljak, 28. decembar 2026.\": \"28\"\n      - gridcell \"utorak, 29. decembar 2026.\":\n        - button \"utorak, 29. decembar 2026.\": \"29\"\n      - gridcell \"srijeda, 30. decembar 2026.\":\n        - button \"srijeda, 30. decembar 2026.\": \"30\"\n      - gridcell \"četvrtak, 31. decembar 2026.\":\n        - button \"četvrtak, 31. decembar 2026.\": \"31\"",
+      "active": {
+        "text": "",
+        "role": null,
+        "outline": "rgb(15, 23, 42) solid 2px",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(15, 23, 42)"
+      },
+      "checkbox": {
+        "state": "true",
+        "style": {
+          "tag": "SPAN",
+          "role": "checkbox",
+          "text": "",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "rgb(220, 227, 238)",
+          "outline": "rgb(51, 65, 85)",
+          "outlineWidth": "2px",
+          "offset": "2px",
+          "shadow": "none",
+          "rect": {
+            "x": 548,
+            "y": 585.125,
+            "width": 20,
+            "height": 20,
+            "top": 585.125,
+            "right": 568,
+            "bottom": 605.125,
+            "left": 548
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "calendar keyboard and selected checkbox dark",
+    "status": "PASS",
+    "data": {
+      "calendar": "- grid \"decembar 2026\":\n  - rowgroup:\n    - row \"ponedjeljak, 30. novembar 2026. utorak, 1. decembar 2026. srijeda, 2. decembar 2026. četvrtak, 3. decembar 2026. petak, 4. decembar 2026. subota, 5. decembar 2026. nedjelja, 6. decembar 2026.\":\n      - gridcell \"ponedjeljak, 30. novembar 2026.\":\n        - button \"ponedjeljak, 30. novembar 2026.\": \"30\"\n      - gridcell \"utorak, 1. decembar 2026.\":\n        - button \"utorak, 1. decembar 2026.\": \"1\"\n      - gridcell \"srijeda, 2. decembar 2026.\":\n        - button \"srijeda, 2. decembar 2026.\": \"2\"\n      - gridcell \"četvrtak, 3. decembar 2026.\":\n        - button \"četvrtak, 3. decembar 2026.\": \"3\"\n      - gridcell \"petak, 4. decembar 2026.\":\n        - button \"petak, 4. decembar 2026.\": \"4\"\n      - gridcell \"subota, 5. decembar 2026.\":\n        - button \"subota, 5. decembar 2026.\": \"5\"\n      - gridcell \"nedjelja, 6. decembar 2026.\":\n        - button \"nedjelja, 6. decembar 2026.\": \"6\"\n    - row \"ponedjeljak, 7. decembar 2026. utorak, 8. decembar 2026., Danas srijeda, 9. decembar 2026. četvrtak, 10. decembar 2026. petak, 11. decembar 2026. subota, 12. decembar 2026. nedjelja, 13. decembar 2026.\":\n      - gridcell \"ponedjeljak, 7. decembar 2026.\":\n        - button \"ponedjeljak, 7. decembar 2026.\": \"7\"\n      - gridcell \"utorak, 8. decembar 2026., Danas\":\n        - button \"utorak, 8. decembar 2026., Danas\": \"8\"\n      - gridcell \"srijeda, 9. decembar 2026.\":\n        - button \"srijeda, 9. decembar 2026.\": \"9\"\n      - gridcell \"četvrtak, 10. decembar 2026.\":\n        - button \"četvrtak, 10. decembar 2026.\": \"10\"\n      - gridcell \"petak, 11. decembar 2026.\":\n        - button \"petak, 11. decembar 2026.\": \"11\"\n      - gridcell \"subota, 12. decembar 2026.\":\n        - button \"subota, 12. decembar 2026.\": \"12\"\n      - gridcell \"nedjelja, 13. decembar 2026.\":\n        - button \"nedjelja, 13. decembar 2026.\": \"13\"\n    - row \"ponedjeljak, 14. decembar 2026. utorak, 15. decembar 2026. srijeda, 16. decembar 2026. četvrtak, 17. decembar 2026. petak, 18. decembar 2026. subota, 19. decembar 2026. nedjelja, 20. decembar 2026.\":\n      - gridcell \"ponedjeljak, 14. decembar 2026.\":\n        - button \"ponedjeljak, 14. decembar 2026.\": \"14\"\n      - gridcell \"utorak, 15. decembar 2026.\":\n        - button \"utorak, 15. decembar 2026.\": \"15\"\n      - gridcell \"srijeda, 16. decembar 2026.\":\n        - button \"srijeda, 16. decembar 2026.\": \"16\"\n      - gridcell \"četvrtak, 17. decembar 2026.\":\n        - button \"četvrtak, 17. decembar 2026.\": \"17\"\n      - gridcell \"petak, 18. decembar 2026.\":\n        - button \"petak, 18. decembar 2026.\": \"18\"\n      - gridcell \"subota, 19. decembar 2026.\":\n        - button \"subota, 19. decembar 2026.\": \"19\"\n      - gridcell \"nedjelja, 20. decembar 2026.\":\n        - button \"nedjelja, 20. decembar 2026.\": \"20\"\n    - row \"ponedjeljak, 21. decembar 2026. utorak, 22. decembar 2026. srijeda, 23. decembar 2026. četvrtak, 24. decembar 2026. petak, 25. decembar 2026. subota, 26. decembar 2026. nedjelja, 27. decembar 2026.\":\n      - gridcell \"ponedjeljak, 21. decembar 2026.\":\n        - button \"ponedjeljak, 21. decembar 2026.\": \"21\"\n      - gridcell \"utorak, 22. decembar 2026.\":\n        - button \"utorak, 22. decembar 2026.\": \"22\"\n      - gridcell \"srijeda, 23. decembar 2026.\":\n        - button \"srijeda, 23. decembar 2026.\": \"23\"\n      - gridcell \"četvrtak, 24. decembar 2026.\":\n        - button \"četvrtak, 24. decembar 2026.\": \"24\"\n      - gridcell \"petak, 25. decembar 2026.\":\n        - button \"petak, 25. decembar 2026.\": \"25\"\n      - gridcell \"subota, 26. decembar 2026.\":\n        - button \"subota, 26. decembar 2026.\": \"26\"\n      - gridcell \"nedjelja, 27. decembar 2026.\":\n        - button \"nedjelja, 27. decembar 2026.\": \"27\"\n    - row \"ponedjeljak, 28. decembar 2026. utorak, 29. decembar 2026. srijeda, 30. decembar 2026. četvrtak, 31. decembar 2026.\":\n      - gridcell \"ponedjeljak, 28. decembar 2026.\":\n        - button \"ponedjeljak, 28. decembar 2026.\": \"28\"\n      - gridcell \"utorak, 29. decembar 2026.\":\n        - button \"utorak, 29. decembar 2026.\": \"29\"\n      - gridcell \"srijeda, 30. decembar 2026.\":\n        - button \"srijeda, 30. decembar 2026.\": \"30\"\n      - gridcell \"četvrtak, 31. decembar 2026.\":\n        - button \"četvrtak, 31. decembar 2026.\": \"31\"",
+      "active": {
+        "text": "",
+        "role": null,
+        "outline": "rgb(241, 245, 249) solid 2px",
+        "bg": "rgba(0, 0, 0, 0)",
+        "color": "rgb(241, 245, 249)"
+      },
+      "checkbox": {
+        "state": "true",
+        "style": {
+          "tag": "SPAN",
+          "role": "checkbox",
+          "text": "",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "rgb(50, 60, 82)",
+          "outline": "rgb(241, 245, 249)",
+          "outlineWidth": "2px",
+          "offset": "2px",
+          "shadow": "none",
+          "rect": {
+            "x": 548,
+            "y": 585.125,
+            "width": 20,
+            "height": 20,
+            "top": 585.125,
+            "right": 568,
+            "bottom": 605.125,
+            "left": 548
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "tooltip progress and review audit light",
+    "status": "PASS",
+    "data": {
+      "tooltips": [],
+      "progress": {
+        "now": "80",
+        "label": null,
+        "text": "Kompletnost statistike80%xIgrači: 2/3 · Golmani: 2/2"
+      },
+      "text": "Kontrolna ploča\nUtakmice\nGA provjera selekcije – GA protivnik\nOdigrana\nNacrt\nGA provjera selekcije – GA protivnik\n\nRezultat\n\n2\n:\n1\n\n01.12.2026. 17:00 · GA provjera takmičenja · GA\n\nUredi utakmicu\nArhiviraj\nPregled\nSastav\nStatistika\nGPS / Fizički podaci\nMediji\nRevizija\nTok izvještaja\nHistorija promjena\n\nStatus izvještaja\n\nNacrt\n\nPregled spremnosti je informativan; konačnu provjeru vrši server.\n\nUredi sastav\nUredi statistiku\nPošalji na pregled\nProvjera spremnosti\n\nUtakmica\n\nOdigrana i aktivna\n\nSastav\n\nPočetni sastav: 3\n\nZamjene: 0\n\nNastupi: 3\n\nKapiten: određen\n\nIzmjene: 0\n\nStatistika\n\nNivo praćenja: FULL\n\nPotpuni igrači: 2 / 3\n\nGolmani: 2\n\nPotpuni golmani: 2\n\nStanje: Nedostaju podaci\n\nTok izvještaja\n\nNacrt\n\nNije poslan na pregled\n\nNije verificiran\n\nPodaci o toku izvještaja\nKreirano\nSynthetic administrator · 08.12.2026. 00:35\n\nOvo nije potpuna historija revizije.",
+      "buttons": [
+        "Uredi utakmicu",
+        "Arhiviraj",
+        "Revizija▼",
+        "Pregled",
+        "Sastav",
+        "Statistika",
+        "GPS / Fizički podaci",
+        "Mediji",
+        "Revizija",
+        "Tok izvještaja",
+        "Historija promjena",
+        "Uredi sastav",
+        "Uredi statistiku",
+        "Pošalji na pregled"
+      ],
+      "expanded": null
+    }
+  },
+  {
+    "name": "tooltip progress and review audit dark",
+    "status": "PASS",
+    "data": {
+      "tooltips": [],
+      "progress": {
+        "now": "80",
+        "label": null,
+        "text": "Kompletnost statistike80%xIgrači: 2/3 · Golmani: 2/2"
+      },
+      "text": "Kontrolna ploča\nUtakmice\nGA provjera selekcije – GA protivnik\nOdigrana\nNacrt\nGA provjera selekcije – GA protivnik\n\nRezultat\n\n2\n:\n1\n\n01.12.2026. 17:00 · GA provjera takmičenja · GA\n\nUredi utakmicu\nArhiviraj\nPregled\nSastav\nStatistika\nGPS / Fizički podaci\nMediji\nRevizija\nTok izvještaja\nHistorija promjena\n\nStatus izvještaja\n\nNacrt\n\nPregled spremnosti je informativan; konačnu provjeru vrši server.\n\nUredi sastav\nUredi statistiku\nPošalji na pregled\nProvjera spremnosti\n\nUtakmica\n\nOdigrana i aktivna\n\nSastav\n\nPočetni sastav: 3\n\nZamjene: 0\n\nNastupi: 3\n\nKapiten: određen\n\nIzmjene: 0\n\nStatistika\n\nNivo praćenja: FULL\n\nPotpuni igrači: 2 / 3\n\nGolmani: 2\n\nPotpuni golmani: 2\n\nStanje: Nedostaju podaci\n\nTok izvještaja\n\nNacrt\n\nNije poslan na pregled\n\nNije verificiran\n\nPodaci o toku izvještaja\nKreirano\nSynthetic administrator · 08.12.2026. 00:35\n\nOvo nije potpuna historija revizije.",
+      "buttons": [
+        "Uredi utakmicu",
+        "Arhiviraj",
+        "Revizija▼",
+        "Pregled",
+        "Sastav",
+        "Statistika",
+        "GPS / Fizički podaci",
+        "Mediji",
+        "Revizija",
+        "Tok izvještaja",
+        "Historija promjena",
+        "Uredi sastav",
+        "Uredi statistiku",
+        "Pošalji na pregled"
+      ],
+      "expanded": null
+    }
+  },
+  {
+    "name": "real success toast light",
+    "status": "PASS",
+    "data": {
+      "toasts": []
+    }
+  },
+  {
+    "name": "real success toast dark",
+    "status": "PASS",
+    "data": {
+      "toasts": []
+    }
+  }
+]

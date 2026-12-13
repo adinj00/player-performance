@@ -30,21 +30,24 @@ internal static class ProblemDetailsExtensions
         {
             exceptionHandlerApp.Run(async context =>
             {
-                var exceptionFeature = context.Features.Get<IExceptionHandlerFeature>();
-                var loggerFactory = context.RequestServices.GetRequiredService<ILoggerFactory>();
-                var logger = loggerFactory.CreateLogger("PlayerPerformance.Api.ErrorHandling");
+                var error = context.Features.Get<IExceptionHandlerFeature>()?.Error;
+                var status = error is BadHttpRequestException { StatusCode: >= 400 and < 500 } badRequest
+                    ? badRequest.StatusCode
+                    : StatusCodes.Status500InternalServerError;
 
-                if (exceptionFeature?.Error is not null)
+                if (status == StatusCodes.Status500InternalServerError && error is not null)
                 {
+                    var loggerFactory = context.RequestServices.GetRequiredService<ILoggerFactory>();
+                    var logger = loggerFactory.CreateLogger("PlayerPerformance.Api.ErrorHandling");
                     logger.LogError(
-                        exceptionFeature.Error,
+                        error,
                         "Unhandled exception while processing request {Method} {Path}. TraceId: {TraceId}",
                         context.Request.Method,
                         context.Request.Path,
                         context.TraceIdentifier);
                 }
 
-                context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+                context.Response.StatusCode = status;
 
                 var problemDetailsService = context.RequestServices.GetRequiredService<IProblemDetailsService>();
                 await problemDetailsService.TryWriteAsync(new ProblemDetailsContext
@@ -52,8 +55,8 @@ internal static class ProblemDetailsExtensions
                     HttpContext = context,
                     ProblemDetails = new ProblemDetails
                     {
-                        Status = StatusCodes.Status500InternalServerError,
-                        Title = "Unexpected server error"
+                        Status = status,
+                        Title = GetDefaultTitle(status)
                     }
                 });
             });
@@ -96,16 +99,20 @@ internal static class ProblemDetailsExtensions
 
     private static bool ShouldWriteProblemDetails(int statusCode)
     {
-        return statusCode == StatusCodes.Status404NotFound
-            || statusCode == StatusCodes.Status405MethodNotAllowed;
+        return statusCode is StatusCodes.Status400BadRequest
+            or StatusCodes.Status404NotFound
+            or StatusCodes.Status405MethodNotAllowed
+            or StatusCodes.Status415UnsupportedMediaType;
     }
 
     private static string GetDefaultTitle(int? statusCode)
     {
         return statusCode switch
         {
+            StatusCodes.Status400BadRequest => "Bad request",
             StatusCodes.Status404NotFound => "Resource not found",
             StatusCodes.Status405MethodNotAllowed => "Method not allowed",
+            StatusCodes.Status415UnsupportedMediaType => "Unsupported media type",
             StatusCodes.Status500InternalServerError => "Unexpected server error",
             _ => "Request could not be completed"
         };

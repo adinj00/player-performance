@@ -1,6 +1,7 @@
 using System.Text.Json;
 using PlayerPerformance.Domain.Auditing;
 namespace PlayerPerformance.Application.Auditing;
+
 public sealed record AuditWrite(Guid ActorUserId, string Action, string EntityType, Guid EntityId, DateTime OccurredAtUtc, string PreviousValuesJson, string NewValuesJson, string MetadataJson);
 public sealed record AuditActorResponse(Guid Id, string DisplayName);
 public sealed record AuditEntryResponse(Guid Id, AuditActorResponse Actor, string Action, string EntityType, Guid EntityId, DateTime OccurredAtUtc, JsonElement PreviousValues, JsonElement NewValues, JsonElement Metadata);

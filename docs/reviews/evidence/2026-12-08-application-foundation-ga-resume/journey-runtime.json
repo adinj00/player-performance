@@ -1,0 +1,168 @@
+[
+  {
+    "name": "complete dirty statistics journey desktop",
+    "status": "PASS",
+    "data": {
+      "before": {
+        "route": "/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+        "y": 103,
+        "x": 310,
+        "values": [
+          "21",
+          ""
+        ],
+        "error": [],
+        "edit": true
+      },
+      "after": {
+        "route": "/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+        "y": 103,
+        "x": 310,
+        "values": [
+          "21",
+          ""
+        ],
+        "error": [],
+        "edit": true
+      },
+      "keeperName": "Amar Golman, Odbrane",
+      "persisted": {
+        "status": 200,
+        "players": [
+          {
+            "goals": 21,
+            "assists": null
+          },
+          {
+            "goals": 0,
+            "assists": 0
+          },
+          {
+            "goals": 0,
+            "assists": 0
+          }
+        ],
+        "keepers": [
+          {
+            "saves": 31
+          },
+          {
+            "saves": 2
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "complete dirty statistics journey mobile",
+    "status": "PASS",
+    "data": {
+      "before": {
+        "route": "/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+        "y": 300,
+        "x": 310,
+        "values": [
+          "invalid",
+          ""
+        ],
+        "error": [
+          "Provjerite unesene podatkeStatističke vrijednosti moraju biti nenegativni cijeli brojevi."
+        ],
+        "edit": true
+      },
+      "after": {
+        "route": "/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+        "y": 300,
+        "x": 310,
+        "values": [
+          "invalid",
+          ""
+        ],
+        "error": [
+          "Provjerite unesene podatkeStatističke vrijednosti moraju biti nenegativni cijeli brojevi."
+        ],
+        "edit": true
+      },
+      "keeperName": "Amar Golman, Odbrane",
+      "persisted": {
+        "status": 200,
+        "players": [
+          {
+            "goals": 22,
+            "assists": null
+          },
+          {
+            "goals": 0,
+            "assists": 0
+          },
+          {
+            "goals": 0,
+            "assists": 0
+          }
+        ],
+        "keepers": [
+          {
+            "saves": 32
+          },
+          {
+            "saves": 2
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "complete dirty statistics journey system",
+    "status": "PASS",
+    "data": {
+      "before": {
+        "route": "/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+        "y": 300,
+        "x": 310,
+        "values": [
+          "23",
+          ""
+        ],
+        "error": [],
+        "edit": true
+      },
+      "after": {
+        "route": "/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+        "y": 300,
+        "x": 310,
+        "values": [
+          "23",
+          ""
+        ],
+        "error": [],
+        "edit": true
+      },
+      "keeperName": "Amar Golman, Odbrane",
+      "persisted": {
+        "status": 200,
+        "players": [
+          {
+            "goals": 23,
+            "assists": null
+          },
+          {
+            "goals": 0,
+            "assists": 0
+          },
+          {
+            "goals": 0,
+            "assists": 0
+          }
+        ],
+        "keepers": [
+          {
+            "saves": 33
+          },
+          {
+            "saves": 2
+          }
+        ]
+      }
+    }
+  }
+]

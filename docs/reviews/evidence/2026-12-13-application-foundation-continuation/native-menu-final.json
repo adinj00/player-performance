@@ -1,0 +1,190 @@
+[
+  {
+    "name": "native staff menu visual clearance light",
+    "status": "PASS",
+    "data": {
+      "samples": [
+        {
+          "text": "Svijetla",
+          "rect": {
+            "x": 16,
+            "y": 191,
+            "width": 256,
+            "height": 44,
+            "top": 191,
+            "right": 272,
+            "bottom": 235,
+            "left": 16
+          },
+          "outline": "2px solid rgb(51, 65, 85)",
+          "offset": "-2px",
+          "height": 454
+        },
+        {
+          "text": "Tamna",
+          "rect": {
+            "x": 16,
+            "y": 235,
+            "width": 256,
+            "height": 44,
+            "top": 235,
+            "right": 272,
+            "bottom": 279,
+            "left": 16
+          },
+          "outline": "2px solid rgb(51, 65, 85)",
+          "offset": "-2px",
+          "height": 454
+        },
+        {
+          "text": "Sistemska",
+          "rect": {
+            "x": 16,
+            "y": 279,
+            "width": 256,
+            "height": 44,
+            "top": 279,
+            "right": 272,
+            "bottom": 323,
+            "left": 16
+          },
+          "outline": "2px solid rgb(51, 65, 85)",
+          "offset": "-2px",
+          "height": 454
+        },
+        {
+          "text": "Odjava",
+          "rect": {
+            "x": 16,
+            "y": 332,
+            "width": 256,
+            "height": 44,
+            "top": 332,
+            "right": 272,
+            "bottom": 376,
+            "left": 16
+          },
+          "outline": "2px solid rgb(51, 65, 85)",
+          "offset": "-2px",
+          "height": 454
+        },
+        {
+          "text": "Odjava",
+          "rect": {
+            "x": 16,
+            "y": 332,
+            "width": 256,
+            "height": 44,
+            "top": 332,
+            "right": 272,
+            "bottom": 376,
+            "left": 16
+          },
+          "outline": "2px solid rgb(51, 65, 85)",
+          "offset": "-2px",
+          "height": 454
+        }
+      ],
+      "metrics": {
+        "width": 708,
+        "height": 454,
+        "dpr": 2,
+        "scale": 1
+      }
+    }
+  },
+  {
+    "name": "native staff menu visual clearance dark",
+    "status": "PASS",
+    "data": {
+      "samples": [
+        {
+          "text": "Svijetla",
+          "rect": {
+            "x": 16,
+            "y": 191,
+            "width": 256,
+            "height": 44,
+            "top": 191,
+            "right": 272,
+            "bottom": 235,
+            "left": 16
+          },
+          "outline": "2px solid rgb(241, 245, 249)",
+          "offset": "-2px",
+          "height": 454
+        },
+        {
+          "text": "Tamna",
+          "rect": {
+            "x": 16,
+            "y": 235,
+            "width": 256,
+            "height": 44,
+            "top": 235,
+            "right": 272,
+            "bottom": 279,
+            "left": 16
+          },
+          "outline": "2px solid rgb(241, 245, 249)",
+          "offset": "-2px",
+          "height": 454
+        },
+        {
+          "text": "Sistemska",
+          "rect": {
+            "x": 16,
+            "y": 279,
+            "width": 256,
+            "height": 44,
+            "top": 279,
+            "right": 272,
+            "bottom": 323,
+            "left": 16
+          },
+          "outline": "2px solid rgb(241, 245, 249)",
+          "offset": "-2px",
+          "height": 454
+        },
+        {
+          "text": "Odjava",
+          "rect": {
+            "x": 16,
+            "y": 332,
+            "width": 256,
+            "height": 44,
+            "top": 332,
+            "right": 272,
+            "bottom": 376,
+            "left": 16
+          },
+          "outline": "2px solid rgb(241, 245, 249)",
+          "offset": "-2px",
+          "height": 454
+        },
+        {
+          "text": "Svijetla",
+          "rect": {
+            "x": 16,
+            "y": 191,
+            "width": 256,
+            "height": 44,
+            "top": 191,
+            "right": 272,
+            "bottom": 235,
+            "left": 16
+          },
+          "outline": "2px solid rgb(241, 245, 249)",
+          "offset": "-2px",
+          "height": 454
+        }
+      ],
+      "metrics": {
+        "width": 708,
+        "height": 454,
+        "dpr": 2,
+        "scale": 1
+      }
+    }
+  }
+]

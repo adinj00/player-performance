@@ -1,0 +1,306 @@
+[
+  {
+    "theme": "light",
+    "width": 1440,
+    "kind": "player",
+    "url": "http://localhost:5173/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+    "screenshot": "light-1440-player-invalid-focused.png",
+    "details": {
+      "value": "invalid",
+      "invalid": "true",
+      "describedby": "_r_is_",
+      "message": "Unesite nenegativan cijeli broj.",
+      "field": {
+        "x": 520,
+        "y": 727.5,
+        "width": 80,
+        "height": 32,
+        "top": 727.5,
+        "right": 600,
+        "bottom": 759.5,
+        "left": 520
+      },
+      "error": {
+        "x": 520,
+        "y": 763.5,
+        "width": 80,
+        "height": 60,
+        "top": 763.5,
+        "right": 600,
+        "bottom": 823.5,
+        "left": 520
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "pageWidth": 1440
+    }
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "kind": "keeper",
+    "url": "http://localhost:5173/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+    "screenshot": "light-1440-keeper-invalid-focused.png",
+    "details": {
+      "value": "invalid",
+      "invalid": "true",
+      "describedby": "_r_m7_",
+      "message": "Unesite nenegativan cijeli broj.",
+      "field": {
+        "x": 609.375,
+        "y": 634.5,
+        "width": 80,
+        "height": 32,
+        "top": 634.5,
+        "right": 689.375,
+        "bottom": 666.5,
+        "left": 609.375
+      },
+      "error": {
+        "x": 609.375,
+        "y": 670.5,
+        "width": 80,
+        "height": 60,
+        "top": 670.5,
+        "right": 689.375,
+        "bottom": 730.5,
+        "left": 609.375
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "pageWidth": 1440
+    }
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "kind": "player",
+    "url": "http://localhost:5173/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+    "screenshot": "dark-1440-player-invalid-focused.png",
+    "details": {
+      "value": "invalid",
+      "invalid": "true",
+      "describedby": "_r_is_",
+      "message": "Unesite nenegativan cijeli broj.",
+      "field": {
+        "x": 520,
+        "y": 727.5,
+        "width": 80,
+        "height": 32,
+        "top": 727.5,
+        "right": 600,
+        "bottom": 759.5,
+        "left": 520
+      },
+      "error": {
+        "x": 520,
+        "y": 763.5,
+        "width": 80,
+        "height": 60,
+        "top": 763.5,
+        "right": 600,
+        "bottom": 823.5,
+        "left": 520
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "pageWidth": 1440
+    }
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "kind": "keeper",
+    "url": "http://localhost:5173/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+    "screenshot": "dark-1440-keeper-invalid-focused.png",
+    "details": {
+      "value": "invalid",
+      "invalid": "true",
+      "describedby": "_r_m7_",
+      "message": "Unesite nenegativan cijeli broj.",
+      "field": {
+        "x": 609.375,
+        "y": 634.5,
+        "width": 80,
+        "height": 32,
+        "top": 634.5,
+        "right": 689.375,
+        "bottom": 666.5,
+        "left": 609.375
+      },
+      "error": {
+        "x": 609.375,
+        "y": 670.5,
+        "width": 80,
+        "height": 60,
+        "top": 670.5,
+        "right": 689.375,
+        "bottom": 730.5,
+        "left": 609.375
+      },
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "pageWidth": 1440
+    }
+  },
+  {
+    "theme": "light",
+    "width": 390,
+    "kind": "player",
+    "url": "http://localhost:5173/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+    "screenshot": "light-390-player-invalid-focused.png",
+    "details": {
+      "value": "invalid",
+      "invalid": "true",
+      "describedby": "_r_is_",
+      "message": "Unesite nenegativan cijeli broj.",
+      "field": {
+        "x": 181.515625,
+        "y": 652,
+        "width": 80,
+        "height": 44,
+        "top": 652,
+        "right": 261.515625,
+        "bottom": 696,
+        "left": 181.515625
+      },
+      "error": {
+        "x": 181.515625,
+        "y": 700,
+        "width": 80,
+        "height": 60,
+        "top": 700,
+        "right": 261.515625,
+        "bottom": 760,
+        "left": 181.515625
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "pageWidth": 390
+    }
+  },
+  {
+    "theme": "light",
+    "width": 390,
+    "kind": "keeper",
+    "url": "http://localhost:5173/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+    "screenshot": "light-390-keeper-invalid-focused.png",
+    "details": {
+      "value": "invalid",
+      "invalid": "true",
+      "describedby": "_r_m7_",
+      "message": "Unesite nenegativan cijeli broj.",
+      "field": {
+        "x": 181.515625,
+        "y": 551,
+        "width": 80,
+        "height": 44,
+        "top": 551,
+        "right": 261.515625,
+        "bottom": 595,
+        "left": 181.515625
+      },
+      "error": {
+        "x": 181.515625,
+        "y": 599,
+        "width": 80,
+        "height": 60,
+        "top": 599,
+        "right": 261.515625,
+        "bottom": 659,
+        "left": 181.515625
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "pageWidth": 390
+    }
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "kind": "player",
+    "url": "http://localhost:5173/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+    "screenshot": "dark-390-player-invalid-focused.png",
+    "details": {
+      "value": "invalid",
+      "invalid": "true",
+      "describedby": "_r_is_",
+      "message": "Unesite nenegativan cijeli broj.",
+      "field": {
+        "x": 181.515625,
+        "y": 652,
+        "width": 80,
+        "height": 44,
+        "top": 652,
+        "right": 261.515625,
+        "bottom": 696,
+        "left": 181.515625
+      },
+      "error": {
+        "x": 181.515625,
+        "y": 700,
+        "width": 80,
+        "height": 60,
+        "top": 700,
+        "right": 261.515625,
+        "bottom": 760,
+        "left": 181.515625
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "pageWidth": 390
+    }
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "kind": "keeper",
+    "url": "http://localhost:5173/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+    "screenshot": "dark-390-keeper-invalid-focused.png",
+    "details": {
+      "value": "invalid",
+      "invalid": "true",
+      "describedby": "_r_m7_",
+      "message": "Unesite nenegativan cijeli broj.",
+      "field": {
+        "x": 181.515625,
+        "y": 551,
+        "width": 80,
+        "height": 44,
+        "top": 551,
+        "right": 261.515625,
+        "bottom": 595,
+        "left": 181.515625
+      },
+      "error": {
+        "x": 181.515625,
+        "y": 599,
+        "width": 80,
+        "height": 60,
+        "top": 599,
+        "right": 261.515625,
+        "bottom": 659,
+        "left": 181.515625
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "pageWidth": 390
+    }
+  }
+]

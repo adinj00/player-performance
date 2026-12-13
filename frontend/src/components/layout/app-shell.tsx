@@ -27,7 +27,7 @@ export function AppShell({ children }: AppShellProps) {
   return (
     <div className="bg-background text-foreground min-h-screen">
       <a
-        className="bg-primary text-primary-foreground focus-visible:ring-ring fixed top-3 left-3 z-60 -translate-y-24 rounded-md px-4 py-3 text-sm font-semibold shadow-lg transition-transform focus:translate-y-0 focus:outline-none focus-visible:ring-3"
+        className="app-control border-primary-border bg-primary text-primary-foreground fixed top-3 left-3 z-60 -translate-y-24 rounded-md border px-4 py-3 text-sm font-semibold shadow-lg transition-transform focus:translate-y-0"
         href="#glavni-sadrzaj"
       >
         Preskoči na glavni sadržaj
@@ -37,42 +37,41 @@ export function AppShell({ children }: AppShellProps) {
           <AppSidebar className="sticky top-0 h-screen" />
         </div>
 
-        <Sheet open={isSidebarOpen} onOpenChange={setIsSidebarOpen}>
-          <SheetContent
-            className="w-[min(18rem,88vw)] gap-0 p-0 data-[side=left]:max-w-none"
-            side="left"
-            showCloseButton={false}
-          >
-            <SheetHeader className="sr-only">
-              <SheetTitle>Navigacija aplikacije</SheetTitle>
-              <SheetDescription>
-                Odaberite stranicu ili zatvorite navigaciju.
-              </SheetDescription>
-            </SheetHeader>
-            <SheetClose
-              render={
-                <Button
-                  aria-label="Zatvori navigaciju"
-                  className="absolute top-3 right-3"
-                  size="icon-sm"
-                  variant="outline"
-                />
-              }
-            >
-              <X />
-            </SheetClose>
-            <AppSidebar
-              className="shadow-lg"
-              onNavigate={closeSidebar}
-              reserveCloseButtonSpace
-            />
-          </SheetContent>
-        </Sheet>
-
         <div className="flex min-w-0 flex-1 flex-col">
-          <AppMobileHeader onOpenSidebar={() => setIsSidebarOpen(true)} />
+          <Sheet open={isSidebarOpen} onOpenChange={setIsSidebarOpen}>
+            <AppMobileHeader />
+            <SheetContent
+              className="w-[min(18rem,88vw)] gap-0 p-0 data-[side=left]:max-w-none"
+              side="left"
+              showCloseButton={false}
+            >
+              <SheetHeader className="sr-only">
+                <SheetTitle>Navigacija aplikacije</SheetTitle>
+                <SheetDescription>
+                  Odaberite stranicu ili zatvorite navigaciju.
+                </SheetDescription>
+              </SheetHeader>
+              <SheetClose
+                render={
+                  <Button
+                    aria-label="Zatvori navigaciju"
+                    className="absolute top-3 right-3"
+                    size="icon-sm"
+                    variant="ghost"
+                  />
+                }
+              >
+                <X />
+              </SheetClose>
+              <AppSidebar
+                className="shadow-lg"
+                onNavigate={closeSidebar}
+                reserveCloseButtonSpace
+              />
+            </SheetContent>
+          </Sheet>
           <main
-            className="bg-surface flex-1 overflow-x-hidden"
+            className="bg-surface min-w-0 flex-1"
             id="glavni-sadrzaj"
             tabIndex={-1}
           >

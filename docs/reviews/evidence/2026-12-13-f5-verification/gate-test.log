@@ -1,0 +1,11 @@
+npm notice run frontend@0.0.0 test
+npm notice run vitest run --configLoader runner
+
+ RUN  v4.1.10 REPO_ROOT/frontend
+
+
+ Test Files  8 passed (8)
+      Tests  29 passed (29)
+   Start at  11:46:31
+   Duration  70.57s (transform 5.86s, setup 38.85s, import 67.03s, tests 8.73s, environment 218.53s)
+

@@ -1,3 +1,5 @@
+import { useId } from "react";
+import { ListPagination } from "@/components/common/list-pagination";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,7 +14,7 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { Skeleton } from "@/components/ui/skeleton";
+import { LoadingState } from "@/components/common/loading-state";
 import { DatePicker } from "@/components/common/date-picker";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import {
@@ -163,12 +165,7 @@ export function AuditHistory({
 }
 
 export function AuditLoading() {
-  return (
-    <div className="flex flex-col gap-3">
-      <Skeleton className="h-32 w-full" />
-      <Skeleton className="h-32 w-full" />
-    </div>
-  );
+  return <LoadingState label="Učitavanje historije promjena…" />;
 }
 
 export function AuditError({ retry }: { retry: () => void }) {
@@ -187,36 +184,19 @@ export function AuditError({ retry }: { retry: () => void }) {
 
 export function AuditPagination({
   data,
-  onPage,
+  queryKey,
 }: {
   data: PagedAuditHistory;
-  onPage: (page: number) => void;
+  queryKey: string;
 }) {
   if (data.totalPages <= 1) return null;
   return (
-    <div className="flex items-center justify-between gap-3">
-      <p className="text-muted-foreground text-sm">
-        Stranica {data.page} od {data.totalPages} · {data.totalCount} zapisa
-      </p>
-      <div className="flex gap-2">
-        <Button
-          variant="outline"
-          size="sm"
-          disabled={data.page <= 1}
-          onClick={() => onPage(data.page - 1)}
-        >
-          Prethodna
-        </Button>
-        <Button
-          variant="outline"
-          size="sm"
-          disabled={data.page >= data.totalPages}
-          onClick={() => onPage(data.page + 1)}
-        >
-          Sljedeća
-        </Button>
-      </div>
-    </div>
+    <ListPagination
+      page={data.page}
+      total={data.totalPages}
+      queryKey={queryKey}
+      label={`Stranica ${data.page} od ${data.totalPages} · ${data.totalCount} zapisa`}
+    />
   );
 }
 
@@ -241,6 +221,7 @@ export function AuditFilterBar({
   ) => void;
   compact?: boolean;
 }) {
+  const actionId = useId();
   const hasFilters = Boolean(value.action || value.dateFrom || value.dateTo);
   return (
     <section className="rounded-xl border p-4">
@@ -252,14 +233,14 @@ export function AuditFilterBar({
         }
       >
         <Field>
-          <FieldLabel>Radnja</FieldLabel>
+          <FieldLabel htmlFor={actionId}>Radnja</FieldLabel>
           <Select
             value={value.action ?? "all"}
             onValueChange={(action) =>
               onChange({ action: action === "all" ? null : action })
             }
           >
-            <SelectTrigger className="w-full">
+            <SelectTrigger id={actionId} className="w-full">
               <SelectValue>
                 {value.action
                   ? (actions[value.action] ?? value.action)

@@ -4,6 +4,7 @@ using PlayerPerformance.Application.Auditing;
 using PlayerPerformance.Domain.Auditing;
 using PlayerPerformance.Infrastructure.Persistence;
 namespace PlayerPerformance.Infrastructure.Auditing;
+
 internal sealed class AuditStore(AppDbContext db) : IAuditWriter, IAuditHistoryRepository
 {
     public void Add(AuditWrite entry) => db.AuditLogs.Add(AuditLog.Create(Guid.NewGuid(), entry.ActorUserId, entry.Action, entry.EntityType, entry.EntityId, entry.OccurredAtUtc, entry.PreviousValuesJson, entry.NewValuesJson, entry.MetadataJson));

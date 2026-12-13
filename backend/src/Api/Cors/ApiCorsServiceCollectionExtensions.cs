@@ -9,7 +9,10 @@ internal static class ApiCorsServiceCollectionExtensions
         IConfiguration configuration,
         IHostEnvironment environment)
     {
-        if (!environment.IsDevelopment() && !environment.IsEnvironment("Testing"))
+        if (environment.IsDevelopment())
+            return services;
+
+        if (!environment.IsEnvironment("Testing"))
         {
             var deployment = configuration.GetSection(DeploymentOptions.SectionName).Get<DeploymentOptions>() ?? new DeploymentOptions();
             if (!deployment.IsSplitOrigin)

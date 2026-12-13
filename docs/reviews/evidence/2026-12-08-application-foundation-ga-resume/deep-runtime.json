@@ -1,0 +1,5911 @@
+[
+  {
+    "name": "Media and availability corrected fields light",
+    "status": "PASS",
+    "data": {
+      "media": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "BUTTON",
+          "id": "upload-team",
+          "role": "combobox",
+          "type": "button",
+          "name": "Selekcija*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_8n_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "BUTTON",
+          "id": "upload-category",
+          "role": "combobox",
+          "type": "button",
+          "name": "Kategorija*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_8q_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 120.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "media-file",
+          "role": null,
+          "type": "file",
+          "name": "Fajl*",
+          "required": true,
+          "invalid": "true",
+          "described": "media-file-help media-file-error",
+          "descriptions": [
+            {
+              "id": "media-file-help",
+              "exists": true,
+              "text": "Maksimalna veličina: 512 MB"
+            },
+            {
+              "id": "media-file-error",
+              "exists": true,
+              "text": "Fajl je prazan, prevelik ili nepodržan."
+            }
+          ],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "upload-title",
+          "role": null,
+          "type": null,
+          "name": "Naziv*",
+          "required": true,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        }
+      ],
+      "availability": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "BUTTON",
+          "id": "availability-status",
+          "role": "combobox",
+          "type": "button",
+          "name": "Status*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_o_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 183.25,
+          "width": 344
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "coachNote",
+          "role": null,
+          "type": null,
+          "name": "Napomena vidljiva stručnom štabu",
+          "required": null,
+          "invalid": null,
+          "described": "coach-note-help",
+          "descriptions": [
+            {
+              "id": "coach-note-help",
+              "exists": true,
+              "text": "Ovu napomenu mogu vidjeti svi ovlašteni članovi stručnog štaba za selekciju. Ne unosite dijagnozu, rezultate pregleda, terapiju ili druge osjetljive medicinske detalje."
+            }
+          ],
+          "height": 64,
+          "width": 344,
+          "autocomplete": ""
+        }
+      ],
+      "injury": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 115.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_1e_",
+          "role": null,
+          "type": null,
+          "name": "Pretraži kandidate za povredu",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        },
+        {
+          "tag": "BUTTON",
+          "id": "injury-player",
+          "role": "combobox",
+          "type": "button",
+          "name": "Igrač*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_1f_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "bodyArea",
+          "role": null,
+          "type": null,
+          "name": "Dio tijela",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "diagnosis",
+          "role": null,
+          "type": null,
+          "name": "Dijagnoza",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 91.25,
+          "width": 344
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "restrictedNotes",
+          "role": null,
+          "type": null,
+          "name": "Zaštićena medicinska napomena",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 64,
+          "width": 344,
+          "autocomplete": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "Media and availability corrected fields dark",
+    "status": "PASS",
+    "data": {
+      "media": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "BUTTON",
+          "id": "upload-team",
+          "role": "combobox",
+          "type": "button",
+          "name": "Selekcija*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_8n_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "BUTTON",
+          "id": "upload-category",
+          "role": "combobox",
+          "type": "button",
+          "name": "Kategorija*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_8q_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 120.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "media-file",
+          "role": null,
+          "type": "file",
+          "name": "Fajl*",
+          "required": true,
+          "invalid": "true",
+          "described": "media-file-help media-file-error",
+          "descriptions": [
+            {
+              "id": "media-file-help",
+              "exists": true,
+              "text": "Maksimalna veličina: 512 MB"
+            },
+            {
+              "id": "media-file-error",
+              "exists": true,
+              "text": "Fajl je prazan, prevelik ili nepodržan."
+            }
+          ],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "upload-title",
+          "role": null,
+          "type": null,
+          "name": "Naziv*",
+          "required": true,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        }
+      ],
+      "availability": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "BUTTON",
+          "id": "availability-status",
+          "role": "combobox",
+          "type": "button",
+          "name": "Status*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_o_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 183.25,
+          "width": 344
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "coachNote",
+          "role": null,
+          "type": null,
+          "name": "Napomena vidljiva stručnom štabu",
+          "required": null,
+          "invalid": null,
+          "described": "coach-note-help",
+          "descriptions": [
+            {
+              "id": "coach-note-help",
+              "exists": true,
+              "text": "Ovu napomenu mogu vidjeti svi ovlašteni članovi stručnog štaba za selekciju. Ne unosite dijagnozu, rezultate pregleda, terapiju ili druge osjetljive medicinske detalje."
+            }
+          ],
+          "height": 64,
+          "width": 344,
+          "autocomplete": ""
+        }
+      ],
+      "injury": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 115.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_1e_",
+          "role": null,
+          "type": null,
+          "name": "Pretraži kandidate za povredu",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        },
+        {
+          "tag": "BUTTON",
+          "id": "injury-player",
+          "role": "combobox",
+          "type": "button",
+          "name": "Igrač*",
+          "required": "true",
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_1f_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "bodyArea",
+          "role": null,
+          "type": null,
+          "name": "Dio tijela",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 344
+        },
+        {
+          "tag": "INPUT",
+          "id": "diagnosis",
+          "role": null,
+          "type": null,
+          "name": "Dijagnoza",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 344,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 91.25,
+          "width": 344
+        },
+        {
+          "tag": "TEXTAREA",
+          "id": "restrictedNotes",
+          "role": null,
+          "type": null,
+          "name": "Zaštićena medicinska napomena",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 64,
+          "width": 344,
+          "autocomplete": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "replace paging history and new tab /media light",
+    "status": "PASS",
+    "data": {
+      "policy": "replace, same as existing caller",
+      "back": "/settings/seasons",
+      "forward": "/media?teamId=09a6c4b3-f569-4259-994c-bb1e1f4c6a7f&unrelated=keep&page=2",
+      "newTab": "?teamId=09a6c4b3-f569-4259-994c-bb1e1f4c6a7f&unrelated=keep&page=2",
+      "focused": null
+    }
+  },
+  {
+    "name": "replace paging history and new tab /match-reports light",
+    "status": "PASS",
+    "data": {
+      "policy": "replace, same as existing caller",
+      "back": "/settings/seasons",
+      "forward": "/match-reports?teamId=09a6c4b3-f569-4259-994c-bb1e1f4c6a7f&unrelated=keep&page=2",
+      "newTab": "?teamId=09a6c4b3-f569-4259-994c-bb1e1f4c6a7f&unrelated=keep&page=2",
+      "focused": null
+    }
+  },
+  {
+    "name": "replace paging history and new tab /media dark",
+    "status": "PASS",
+    "data": {
+      "policy": "replace, same as existing caller",
+      "back": "/settings/seasons",
+      "forward": "/media?teamId=09a6c4b3-f569-4259-994c-bb1e1f4c6a7f&unrelated=keep&page=2",
+      "newTab": "?teamId=09a6c4b3-f569-4259-994c-bb1e1f4c6a7f&unrelated=keep&page=2",
+      "focused": null
+    }
+  },
+  {
+    "name": "replace paging history and new tab /match-reports dark",
+    "status": "PASS",
+    "data": {
+      "policy": "replace, same as existing caller",
+      "back": "/settings/seasons",
+      "forward": "/match-reports?teamId=09a6c4b3-f569-4259-994c-bb1e1f4c6a7f&unrelated=keep&page=2",
+      "newTab": "?teamId=09a6c4b3-f569-4259-994c-bb1e1f4c6a7f&unrelated=keep&page=2",
+      "focused": null
+    }
+  },
+  {
+    "name": "callback player paging and row actions",
+    "status": "PASS",
+    "data": {
+      "callbackURL": "/players",
+      "last": true,
+      "labels": [
+        {
+          "label": "Radnje za medij",
+          "text": ""
+        }
+      ],
+      "menu": "Otvori"
+    }
+  },
+  {
+    "name": "real invitation and role grid DATA_OPERATOR",
+    "status": "PASS",
+    "data": {
+      "role": "DATA_OPERATOR",
+      "invitationAccepted": true,
+      "canEdit": true,
+      "matrices": [
+        {
+          "theme": "light",
+          "width": 1440,
+          "grid": "Statistika igrača",
+          "geometry": [
+            {
+              "x": 0,
+              "range": 640,
+              "regionWidth": 1088,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 320,
+              "range": 640,
+              "regionWidth": 1088,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 640,
+              "range": 640,
+              "regionWidth": 1088,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "theme": "light",
+          "width": 1440,
+          "grid": "Golmanska statistika",
+          "geometry": [
+            {
+              "x": 0,
+              "range": 0,
+              "regionWidth": 1088,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 0,
+              "range": 0,
+              "regionWidth": 1088,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 0,
+              "range": 0,
+              "regionWidth": 1088,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "theme": "light",
+          "width": 390,
+          "grid": "Statistika igrača",
+          "geometry": [
+            {
+              "x": 0,
+              "range": 1336,
+              "regionWidth": 358,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 668,
+              "range": 1336,
+              "regionWidth": 358,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 1336,
+              "range": 1336,
+              "regionWidth": 358,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "theme": "light",
+          "width": 390,
+          "grid": "Golmanska statistika",
+          "geometry": [
+            {
+              "x": 0,
+              "range": 276,
+              "regionWidth": 358,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 138,
+              "range": 276,
+              "regionWidth": 358,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 276,
+              "range": 276,
+              "regionWidth": 358,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "theme": "light",
+          "width": 320,
+          "grid": "Statistika igrača",
+          "geometry": [
+            {
+              "x": 0,
+              "range": 1375,
+              "regionWidth": 288,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 688,
+              "range": 1375,
+              "regionWidth": 288,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 1375,
+              "range": 1375,
+              "regionWidth": 288,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "focusSamples": [
+                {
+                  "label": "Golovi",
+                  "left": 186.71875,
+                  "right": 230.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "3px"
+                },
+                {
+                  "label": "Asistencije",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Žuti kartoni",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Crveni kartoni",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Udarci",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Udarci u okvir",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Pokušaji dodavanja",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Uspješna dodavanja",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Ključna dodavanja",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dueli",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Osvojeni dueli",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Napravljeni prekršaji",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Iznuđeni prekršaji",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Zaleđa",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Osvojene lopte",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Izgubljene lopte",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Golovi",
+                  "left": 150.71875,
+                  "right": 230.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Asistencije",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Žuti kartoni",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Crveni kartoni",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Udarci",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Udarci u okvir",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Pokušaji dodavanja",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Uspješna dodavanja",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Ključna dodavanja",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Dueli",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Osvojeni dueli",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Napravljeni prekršaji",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Iznuđeni prekršaji",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Zaleđa",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Osvojene lopte",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Izgubljene lopte",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Golovi",
+                  "left": 150.71875,
+                  "right": 230.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Asistencije",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Žuti kartoni",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Crveni kartoni",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Udarci",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Udarci u okvir",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Pokušaji dodavanja",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Uspješna dodavanja",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Ključna dodavanja",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Dueli",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Osvojeni dueli",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Napravljeni prekršaji",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Iznuđeni prekršaji",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Zaleđa",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Osvojene lopte",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Izgubljene lopte",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Golovi",
+                  "left": 150.71875,
+                  "right": 230.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Asistencije",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Žuti kartoni",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Crveni kartoni",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Udarci",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Udarci u okvir",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Pokušaji dodavanja",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Uspješna dodavanja",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Ključna dodavanja",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Dueli",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Osvojeni dueli",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Napravljeni prekršaji",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Iznuđeni prekršaji",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Zaleđa",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Osvojene lopte",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Izgubljene lopte",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Izgubljene lopte",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Osvojene lopte",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Zaleđa",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Iznuđeni prekršaji",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Napravljeni prekršaji",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Osvojeni dueli",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Dueli",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Ključna dodavanja",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Uspješna dodavanja",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Pokušaji dodavanja",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Udarci u okvir",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Udarci",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Crveni kartoni",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Žuti kartoni",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Asistencije",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Golovi",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Izgubljene lopte",
+                  "left": 215.71875,
+                  "right": 295.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Osvojene lopte",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Zaleđa",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Iznuđeni prekršaji",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Napravljeni prekršaji",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Osvojeni dueli",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Dueli",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Ključna dodavanja",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Uspješna dodavanja",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Pokušaji dodavanja",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Udarci u okvir",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Udarci",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Crveni kartoni",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Žuti kartoni",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Asistencije",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Golovi",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Izgubljene lopte",
+                  "left": 215.71875,
+                  "right": 295.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Osvojene lopte",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Zaleđa",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Iznuđeni prekršaji",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Napravljeni prekršaji",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Osvojeni dueli",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Dueli",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Ključna dodavanja",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Uspješna dodavanja",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Pokušaji dodavanja",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Udarci u okvir",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Udarci",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Crveni kartoni",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Žuti kartoni",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Asistencije",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Golovi",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Izgubljene lopte",
+                  "left": 251.71875,
+                  "right": 295.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Osvojene lopte",
+                  "left": 155.71875,
+                  "right": 199.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Zaleđa",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Iznuđeni prekršaji",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Napravljeni prekršaji",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Osvojeni dueli",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dueli",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Ključna dodavanja",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Uspješna dodavanja",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Pokušaji dodavanja",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Udarci u okvir",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Udarci",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Crveni kartoni",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Žuti kartoni",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Asistencije",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "theme": "light",
+          "width": 320,
+          "grid": "Golmanska statistika",
+          "geometry": [
+            {
+              "x": 0,
+              "range": 315,
+              "regionWidth": 288,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 158,
+              "range": 315,
+              "regionWidth": 288,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 315,
+              "range": 315,
+              "regionWidth": 288,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "focusSamples": [
+                {
+                  "label": "Odbrane",
+                  "left": 186.71875,
+                  "right": 230.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "3px"
+                },
+                {
+                  "label": "Primljeni golovi",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Sačuvana mreža",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Odbrane penala",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Odbrane",
+                  "left": 150.71875,
+                  "right": 230.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Primljeni golovi",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Sačuvana mreža",
+                  "left": 167.71875,
+                  "right": 279.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Odbrane penala",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Ukloni golmansku statistiku",
+                  "left": 251.71875,
+                  "right": 295.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Odbrane",
+                  "left": 150.71875,
+                  "right": 230.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Primljeni golovi",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Sačuvana mreža",
+                  "left": 167.71875,
+                  "right": 279.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Odbrane penala",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Ukloni golmansku statistiku",
+                  "left": 251.71875,
+                  "right": 295.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Ukloni golmansku statistiku",
+                  "left": 251.71875,
+                  "right": 295.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Odbrane penala",
+                  "left": 155.71875,
+                  "right": 235.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Sačuvana mreža",
+                  "left": 167.71875,
+                  "right": 279.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Primljeni golovi",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Odbrane",
+                  "left": 150.71875,
+                  "right": 230.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Ukloni golmansku statistiku",
+                  "left": 251.71875,
+                  "right": 295.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Odbrane penala",
+                  "left": 155.71875,
+                  "right": 235.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Sačuvana mreža",
+                  "left": 167.71875,
+                  "right": 279.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Primljeni golovi",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Odbrane",
+                  "left": 150.71875,
+                  "right": 230.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Odbrane penala",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Sačuvana mreža",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Primljeni golovi",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "theme": "dark",
+          "width": 1440,
+          "grid": "Statistika igrača",
+          "geometry": [
+            {
+              "x": 0,
+              "range": 640,
+              "regionWidth": 1088,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 320,
+              "range": 640,
+              "regionWidth": 1088,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 640,
+              "range": 640,
+              "regionWidth": 1088,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "theme": "dark",
+          "width": 1440,
+          "grid": "Golmanska statistika",
+          "geometry": [
+            {
+              "x": 0,
+              "range": 0,
+              "regionWidth": 1088,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 0,
+              "range": 0,
+              "regionWidth": 1088,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 0,
+              "range": 0,
+              "regionWidth": 1088,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "theme": "dark",
+          "width": 390,
+          "grid": "Statistika igrača",
+          "geometry": [
+            {
+              "x": 0,
+              "range": 1336,
+              "regionWidth": 358,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 668,
+              "range": 1336,
+              "regionWidth": 358,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 1336,
+              "range": 1336,
+              "regionWidth": 358,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "theme": "dark",
+          "width": 390,
+          "grid": "Golmanska statistika",
+          "geometry": [
+            {
+              "x": 0,
+              "range": 276,
+              "regionWidth": 358,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 138,
+              "range": 276,
+              "regionWidth": 358,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 276,
+              "range": 276,
+              "regionWidth": 358,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "theme": "dark",
+          "width": 320,
+          "grid": "Statistika igrača",
+          "geometry": [
+            {
+              "x": 0,
+              "range": 1375,
+              "regionWidth": 288,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 688,
+              "range": 1375,
+              "regionWidth": 288,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 1375,
+              "range": 1375,
+              "regionWidth": 288,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "focusSamples": [
+                {
+                  "label": "Golovi",
+                  "left": 186.71875,
+                  "right": 230.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "3px"
+                },
+                {
+                  "label": "Asistencije",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Žuti kartoni",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Crveni kartoni",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Udarci",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Udarci u okvir",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Pokušaji dodavanja",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Uspješna dodavanja",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Ključna dodavanja",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dueli",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Osvojeni dueli",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Napravljeni prekršaji",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Iznuđeni prekršaji",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Zaleđa",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Osvojene lopte",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Izgubljene lopte",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Golovi",
+                  "left": 150.71875,
+                  "right": 230.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Asistencije",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Žuti kartoni",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Crveni kartoni",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Udarci",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Udarci u okvir",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Pokušaji dodavanja",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Uspješna dodavanja",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Ključna dodavanja",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Dueli",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Osvojeni dueli",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Napravljeni prekršaji",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Iznuđeni prekršaji",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Zaleđa",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Osvojene lopte",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Izgubljene lopte",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Golovi",
+                  "left": 150.71875,
+                  "right": 230.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Asistencije",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Žuti kartoni",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Crveni kartoni",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Udarci",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Udarci u okvir",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Pokušaji dodavanja",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Uspješna dodavanja",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Ključna dodavanja",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Dueli",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Osvojeni dueli",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Napravljeni prekršaji",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Iznuđeni prekršaji",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Zaleđa",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Osvojene lopte",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Izgubljene lopte",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Golovi",
+                  "left": 150.71875,
+                  "right": 230.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Asistencije",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Žuti kartoni",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Crveni kartoni",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Udarci",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Udarci u okvir",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Pokušaji dodavanja",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Uspješna dodavanja",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Ključna dodavanja",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Dueli",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Osvojeni dueli",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Napravljeni prekršaji",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Iznuđeni prekršaji",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Zaleđa",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Osvojene lopte",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Izgubljene lopte",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Izgubljene lopte",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Osvojene lopte",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Zaleđa",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Iznuđeni prekršaji",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Napravljeni prekršaji",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Osvojeni dueli",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Dueli",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Ključna dodavanja",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Uspješna dodavanja",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Pokušaji dodavanja",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Udarci u okvir",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Udarci",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Crveni kartoni",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Žuti kartoni",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Asistencije",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Golovi",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Izgubljene lopte",
+                  "left": 215.71875,
+                  "right": 295.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Osvojene lopte",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Zaleđa",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Iznuđeni prekršaji",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Napravljeni prekršaji",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Osvojeni dueli",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Dueli",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Ključna dodavanja",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Uspješna dodavanja",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Pokušaji dodavanja",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Udarci u okvir",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Udarci",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Crveni kartoni",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Žuti kartoni",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Asistencije",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Golovi",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Izgubljene lopte",
+                  "left": 215.71875,
+                  "right": 295.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Osvojene lopte",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Zaleđa",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Iznuđeni prekršaji",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Napravljeni prekršaji",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Osvojeni dueli",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Dueli",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Ključna dodavanja",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Uspješna dodavanja",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Pokušaji dodavanja",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Udarci u okvir",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Udarci",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Crveni kartoni",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Žuti kartoni",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Asistencije",
+                  "left": 183.71875,
+                  "right": 263.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Emir Drugi golman, Golovi",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Izgubljene lopte",
+                  "left": 251.71875,
+                  "right": 295.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Osvojene lopte",
+                  "left": 155.71875,
+                  "right": 199.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Zaleđa",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Iznuđeni prekršaji",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Napravljeni prekršaji",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Osvojeni dueli",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dueli",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Ključna dodavanja",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Uspješna dodavanja",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Pokušaji dodavanja",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Udarci u okvir",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Udarci",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Crveni kartoni",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Žuti kartoni",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Asistencije",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "theme": "dark",
+          "width": 320,
+          "grid": "Golmanska statistika",
+          "geometry": [
+            {
+              "x": 0,
+              "range": 315,
+              "regionWidth": 288,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 158,
+              "range": 315,
+              "regionWidth": 288,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 315,
+              "range": 315,
+              "regionWidth": 288,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "focusSamples": [
+                {
+                  "label": "Odbrane",
+                  "left": 186.71875,
+                  "right": 230.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "3px"
+                },
+                {
+                  "label": "Primljeni golovi",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Sačuvana mreža",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Odbrane penala",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Odbrane",
+                  "left": 150.71875,
+                  "right": 230.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Primljeni golovi",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Sačuvana mreža",
+                  "left": 167.71875,
+                  "right": 279.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Odbrane penala",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Ukloni golmansku statistiku",
+                  "left": 251.71875,
+                  "right": 295.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Odbrane",
+                  "left": 150.71875,
+                  "right": 230.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Primljeni golovi",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Sačuvana mreža",
+                  "left": 167.71875,
+                  "right": 279.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Odbrane penala",
+                  "left": 223.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Ukloni golmansku statistiku",
+                  "left": 251.71875,
+                  "right": 295.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Ukloni golmansku statistiku",
+                  "left": 251.71875,
+                  "right": 295.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Odbrane penala",
+                  "left": 155.71875,
+                  "right": 235.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Sačuvana mreža",
+                  "left": 167.71875,
+                  "right": 279.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Primljeni golovi",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dženan Šačić veoma dugo prezime za provjeru, Odbrane",
+                  "left": 150.71875,
+                  "right": 230.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Ukloni golmansku statistiku",
+                  "left": 251.71875,
+                  "right": 295.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Odbrane penala",
+                  "left": 155.71875,
+                  "right": 235.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Sačuvana mreža",
+                  "left": 167.71875,
+                  "right": 279.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Primljeni golovi",
+                  "left": 142.71875,
+                  "right": 222.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Amar Golman, Odbrane",
+                  "left": 150.71875,
+                  "right": 230.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Odbrane penala",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Sačuvana mreža",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Primljeni golovi",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "prefs": {
+        "fine": true,
+        "coarse": false,
+        "reduced": true
+      }
+    }
+  },
+  {
+    "name": "real invitation and role grid ANALYST",
+    "status": "PASS",
+    "data": {
+      "role": "ANALYST",
+      "invitationAccepted": true,
+      "canEdit": false,
+      "matrices": [
+        {
+          "theme": "light",
+          "width": 1440,
+          "grid": "Statistika igrača",
+          "geometry": [
+            {
+              "x": 0,
+              "range": 0,
+              "regionWidth": 1088,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 0,
+              "range": 0,
+              "regionWidth": 1088,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 0,
+              "range": 0,
+              "regionWidth": 1088,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "theme": "light",
+          "width": 1440,
+          "grid": "Golmanska statistika",
+          "geometry": [
+            {
+              "x": 0,
+              "range": 0,
+              "regionWidth": 1088,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 0,
+              "range": 0,
+              "regionWidth": 1088,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 0,
+              "range": 0,
+              "regionWidth": 1088,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "theme": "light",
+          "width": 390,
+          "grid": "Statistika igrača",
+          "geometry": [
+            {
+              "x": 0,
+              "range": 760,
+              "regionWidth": 358,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 380,
+              "range": 760,
+              "regionWidth": 358,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 760,
+              "range": 760,
+              "regionWidth": 358,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "theme": "light",
+          "width": 390,
+          "grid": "Golmanska statistika",
+          "geometry": [
+            {
+              "x": 0,
+              "range": 40,
+              "regionWidth": 358,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 20,
+              "range": 40,
+              "regionWidth": 358,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 40,
+              "range": 40,
+              "regionWidth": 358,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "theme": "light",
+          "width": 320,
+          "grid": "Statistika igrača",
+          "geometry": [
+            {
+              "x": 0,
+              "range": 799,
+              "regionWidth": 288,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 400,
+              "range": 799,
+              "regionWidth": 288,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 799,
+              "range": 799,
+              "regionWidth": 288,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "focusSamples": [
+                {
+                  "label": "Golovi",
+                  "left": 150.71875,
+                  "right": 194.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "3px"
+                },
+                {
+                  "label": "Asistencije",
+                  "left": 210.71875,
+                  "right": 254.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Žuti kartoni",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Crveni kartoni",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Udarci",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Udarci u okvir",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Pokušaji dodavanja",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Uspješna dodavanja",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Ključna dodavanja",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dueli",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Osvojeni dueli",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Napravljeni prekršaji",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Iznuđeni prekršaji",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Zaleđa",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Osvojene lopte",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Izgubljene lopte",
+                  "left": 251.71875,
+                  "right": 295.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Izgubljene lopte",
+                  "left": 251.71875,
+                  "right": 295.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Osvojene lopte",
+                  "left": 191.71875,
+                  "right": 235.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Zaleđa",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Iznuđeni prekršaji",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Napravljeni prekršaji",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Osvojeni dueli",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dueli",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Ključna dodavanja",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Uspješna dodavanja",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Pokušaji dodavanja",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Udarci u okvir",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Udarci",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Crveni kartoni",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Žuti kartoni",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Asistencije",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "theme": "light",
+          "width": 320,
+          "grid": "Golmanska statistika",
+          "geometry": [
+            {
+              "x": 0,
+              "range": 79,
+              "regionWidth": 288,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 40,
+              "range": 79,
+              "regionWidth": 288,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 79,
+              "range": 79,
+              "regionWidth": 288,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "focusSamples": [
+                {
+                  "label": "Odbrane",
+                  "left": 150.71875,
+                  "right": 194.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "3px"
+                },
+                {
+                  "label": "Primljeni golovi",
+                  "left": 210.71875,
+                  "right": 254.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Sačuvana mreža",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Odbrane penala",
+                  "left": 251.71875,
+                  "right": 295.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Odbrane penala",
+                  "left": 251.71875,
+                  "right": 295.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Sačuvana mreža",
+                  "left": 191.71875,
+                  "right": 235.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Primljeni golovi",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "theme": "dark",
+          "width": 1440,
+          "grid": "Statistika igrača",
+          "geometry": [
+            {
+              "x": 0,
+              "range": 0,
+              "regionWidth": 1088,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 0,
+              "range": 0,
+              "regionWidth": 1088,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 0,
+              "range": 0,
+              "regionWidth": 1088,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "theme": "dark",
+          "width": 1440,
+          "grid": "Golmanska statistika",
+          "geometry": [
+            {
+              "x": 0,
+              "range": 0,
+              "regionWidth": 1088,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 0,
+              "range": 0,
+              "regionWidth": 1088,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 0,
+              "range": 0,
+              "regionWidth": 1088,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 192,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "theme": "dark",
+          "width": 390,
+          "grid": "Statistika igrača",
+          "geometry": [
+            {
+              "x": 0,
+              "range": 760,
+              "regionWidth": 358,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 380,
+              "range": 760,
+              "regionWidth": 358,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 760,
+              "range": 760,
+              "regionWidth": 358,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "theme": "dark",
+          "width": 390,
+          "grid": "Golmanska statistika",
+          "geometry": [
+            {
+              "x": 0,
+              "range": 40,
+              "regionWidth": 358,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 20,
+              "range": 40,
+              "regionWidth": 358,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 40,
+              "range": 40,
+              "regionWidth": 358,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 157.515625,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "theme": "dark",
+          "width": 320,
+          "grid": "Statistika igrača",
+          "geometry": [
+            {
+              "x": 0,
+              "range": 799,
+              "regionWidth": 288,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 400,
+              "range": 799,
+              "regionWidth": 288,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 799,
+              "range": 799,
+              "regionWidth": 288,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Igrač"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Emir Drugi golman\n\n90 min · Nedostaju podaci"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "focusSamples": [
+                {
+                  "label": "Golovi",
+                  "left": 150.71875,
+                  "right": 194.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "3px"
+                },
+                {
+                  "label": "Asistencije",
+                  "left": 210.71875,
+                  "right": 254.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Žuti kartoni",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Crveni kartoni",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Udarci",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Udarci u okvir",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Pokušaji dodavanja",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Uspješna dodavanja",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Ključna dodavanja",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dueli",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Osvojeni dueli",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Napravljeni prekršaji",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Iznuđeni prekršaji",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Zaleđa",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Osvojene lopte",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Izgubljene lopte",
+                  "left": 251.71875,
+                  "right": 295.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Izgubljene lopte",
+                  "left": 251.71875,
+                  "right": 295.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Osvojene lopte",
+                  "left": 191.71875,
+                  "right": 235.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Zaleđa",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Iznuđeni prekršaji",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Napravljeni prekršaji",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Osvojeni dueli",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Dueli",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Ključna dodavanja",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Uspješna dodavanja",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Pokušaji dodavanja",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Udarci u okvir",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Udarci",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Crveni kartoni",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Žuti kartoni",
+                  "left": 201.71875,
+                  "right": 245.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Asistencije",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "theme": "dark",
+          "width": 320,
+          "grid": "Golmanska statistika",
+          "geometry": [
+            {
+              "x": 0,
+              "range": 79,
+              "regionWidth": 288,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 40,
+              "range": 79,
+              "regionWidth": 288,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "x": 79,
+              "range": 79,
+              "regionWidth": 288,
+              "identities": [
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Golman"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Amar Golman\n\n90 min · Kompletno"
+                },
+                {
+                  "edge": 0,
+                  "width": 126.71875,
+                  "text": "Dženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno"
+                }
+              ]
+            },
+            {
+              "focusSamples": [
+                {
+                  "label": "Odbrane",
+                  "left": 150.71875,
+                  "right": 194.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "3px"
+                },
+                {
+                  "label": "Primljeni golovi",
+                  "left": 210.71875,
+                  "right": 254.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Sačuvana mreža",
+                  "left": 259.71875,
+                  "right": 303.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Odbrane penala",
+                  "left": 251.71875,
+                  "right": 295.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Odbrane penala",
+                  "left": 251.71875,
+                  "right": 295.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Sačuvana mreža",
+                  "left": 191.71875,
+                  "right": 235.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                },
+                {
+                  "label": "Primljeni golovi",
+                  "left": 142.71875,
+                  "right": 186.71875,
+                  "pinned": 142.71875,
+                  "edge": 304,
+                  "outline": "2px"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "prefs": {
+        "fine": true,
+        "coarse": false,
+        "reduced": true
+      }
+    }
+  }
+]

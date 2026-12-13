@@ -1,0 +1,278 @@
+[
+  {
+    "name": "actual inset and overlay contrast light",
+    "status": "PASS",
+    "data": {
+      "destructive": {
+        "text": "",
+        "fg": "rgb(153, 27, 27)",
+        "bg": "rgb(254, 226, 226)",
+        "border": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(51, 65, 85)",
+        "outlineWidth": "2px",
+        "offset": "-2px",
+        "textRatio": 6.802728419777387,
+        "focusRatio": 8.47654574769249,
+        "borderRatio": 17.19090601655451,
+        "rect": {
+          "x": 1323.296875,
+          "y": 790.5,
+          "width": 32,
+          "height": 32,
+          "top": 790.5,
+          "right": 1355.296875,
+          "bottom": 822.5,
+          "left": 1323.296875
+        }
+      },
+      "highlighted": {
+        "text": "Ne",
+        "fg": "rgb(15, 23, 42)",
+        "bg": "rgb(228, 234, 243)",
+        "border": "rgb(220, 227, 238)",
+        "outline": "rgb(51, 65, 85)",
+        "outlineWidth": "2px",
+        "offset": "-2px",
+        "textRatio": 14.759911809332134,
+        "focusRatio": 8.560976585507268,
+        "borderRatio": 1.06742940414469,
+        "rect": {
+          "x": 1012.921875,
+          "y": 790.5,
+          "width": 136,
+          "height": 32,
+          "top": 790.5,
+          "right": 1148.921875,
+          "bottom": 822.5,
+          "left": 1012.921875
+        }
+      },
+      "resting": {
+        "text": "",
+        "fg": "rgb(15, 23, 42)",
+        "bg": "rgb(246, 248, 251)",
+        "border": "rgb(120, 134, 155)",
+        "outline": "rgb(51, 65, 85)",
+        "outlineWidth": "2px",
+        "offset": "2px",
+        "textRatio": 16.78013629471514,
+        "focusRatio": 10.35474573184942,
+        "borderRatio": 3.4738925288306066,
+        "rect": {
+          "x": 548,
+          "y": 336.125,
+          "width": 344,
+          "height": 40,
+          "top": 336.125,
+          "right": 892,
+          "bottom": 376.125,
+          "left": 548
+        }
+      },
+      "focused": {
+        "text": "",
+        "fg": "rgb(15, 23, 42)",
+        "bg": "rgb(246, 248, 251)",
+        "border": "rgb(120, 134, 155)",
+        "outline": "rgb(51, 65, 85)",
+        "outlineWidth": "2px",
+        "offset": "2px",
+        "textRatio": 16.78013629471514,
+        "focusRatio": 10.35474573184942,
+        "borderRatio": 3.4738925288306066,
+        "rect": {
+          "x": 548,
+          "y": 336.125,
+          "width": 344,
+          "height": 40,
+          "top": 336.125,
+          "right": 892,
+          "bottom": 376.125,
+          "left": 548
+        }
+      },
+      "invalid": {
+        "text": "",
+        "fg": "rgb(15, 23, 42)",
+        "bg": "rgb(246, 248, 251)",
+        "border": "rgb(143, 60, 66)",
+        "outline": "rgb(51, 65, 85)",
+        "outlineWidth": "2px",
+        "offset": "2px",
+        "textRatio": 16.78013629471514,
+        "focusRatio": 10.35474573184942,
+        "borderRatio": 6.822999230524359,
+        "rect": {
+          "x": 548,
+          "y": 308.125,
+          "width": 344,
+          "height": 40,
+          "top": 308.125,
+          "right": 892,
+          "bottom": 348.125,
+          "left": 548
+        }
+      },
+      "error": {
+        "text": "Unesite ime.",
+        "fg": "rgb(153, 27, 27)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgb(220, 227, 238)",
+        "outline": "rgb(153, 27, 27)",
+        "outlineWidth": "3px",
+        "offset": "0px",
+        "textRatio": 8.310050481211189,
+        "focusRatio": 8.310050481211189,
+        "borderRatio": 1.2910863563543866,
+        "rect": {
+          "x": 548,
+          "y": 356.125,
+          "width": 344,
+          "height": 20,
+          "top": 356.125,
+          "right": 892,
+          "bottom": 376.125,
+          "left": 548
+        }
+      }
+    }
+  },
+  {
+    "name": "actual inset and overlay contrast dark",
+    "status": "PASS",
+    "data": {
+      "destructive": {
+        "text": "",
+        "fg": "rgb(253, 164, 175)",
+        "bg": "rgb(76, 5, 25)",
+        "border": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(241, 245, 249)",
+        "outlineWidth": "2px",
+        "offset": "-2px",
+        "textRatio": 8.26907308679353,
+        "focusRatio": 14.272805206235699,
+        "borderRatio": 1.3430455967750503,
+        "rect": {
+          "x": 1323.296875,
+          "y": 790.5,
+          "width": 32,
+          "height": 32,
+          "top": 790.5,
+          "right": 1355.296875,
+          "bottom": 822.5,
+          "left": 1323.296875
+        }
+      },
+      "highlighted": {
+        "text": "Ne",
+        "fg": "rgb(241, 245, 249)",
+        "bg": "rgb(40, 53, 77)",
+        "border": "rgb(50, 60, 82)",
+        "outline": "rgb(241, 245, 249)",
+        "outlineWidth": "2px",
+        "offset": "-2px",
+        "textRatio": 11.23210144882741,
+        "focusRatio": 11.23210144882741,
+        "borderRatio": 1.11553526637055,
+        "rect": {
+          "x": 1012.921875,
+          "y": 790.5,
+          "width": 136,
+          "height": 32,
+          "top": 790.5,
+          "right": 1148.921875,
+          "bottom": 822.5,
+          "left": 1012.921875
+        }
+      },
+      "resting": {
+        "text": "",
+        "fg": "rgb(241, 245, 249)",
+        "bg": "rgb(11, 19, 38)",
+        "border": "rgb(111, 127, 151)",
+        "outline": "rgb(241, 245, 249)",
+        "outlineWidth": "2px",
+        "offset": "2px",
+        "textRatio": 16.883559105747352,
+        "focusRatio": 11.258199911282587,
+        "borderRatio": 4.543487182628518,
+        "rect": {
+          "x": 548,
+          "y": 336.125,
+          "width": 344,
+          "height": 40,
+          "top": 336.125,
+          "right": 892,
+          "bottom": 376.125,
+          "left": 548
+        }
+      },
+      "focused": {
+        "text": "",
+        "fg": "rgb(241, 245, 249)",
+        "bg": "rgb(11, 19, 38)",
+        "border": "rgb(111, 127, 151)",
+        "outline": "rgb(241, 245, 249)",
+        "outlineWidth": "2px",
+        "offset": "2px",
+        "textRatio": 16.883559105747352,
+        "focusRatio": 11.258199911282587,
+        "borderRatio": 4.543487182628518,
+        "rect": {
+          "x": 548,
+          "y": 336.125,
+          "width": 344,
+          "height": 40,
+          "top": 336.125,
+          "right": 892,
+          "bottom": 376.125,
+          "left": 548
+        }
+      },
+      "invalid": {
+        "text": "",
+        "fg": "rgb(241, 245, 249)",
+        "bg": "rgb(11, 19, 38)",
+        "border": "rgb(136, 133, 155)",
+        "outline": "rgb(241, 245, 249)",
+        "outlineWidth": "2px",
+        "offset": "2px",
+        "textRatio": 16.883559105747352,
+        "focusRatio": 11.258199911282587,
+        "borderRatio": 5.174691083466794,
+        "rect": {
+          "x": 548,
+          "y": 308.125,
+          "width": 344,
+          "height": 40,
+          "top": 308.125,
+          "right": 892,
+          "bottom": 348.125,
+          "left": 548
+        }
+      },
+      "error": {
+        "text": "Unesite ime.",
+        "fg": "rgb(253, 164, 175)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgb(50, 60, 82)",
+        "outline": "rgb(253, 164, 175)",
+        "outlineWidth": "3px",
+        "offset": "0px",
+        "textRatio": 6.5225354474434765,
+        "focusRatio": 6.5225354474434765,
+        "borderRatio": 1.1181272795747963,
+        "rect": {
+          "x": 548,
+          "y": 356.125,
+          "width": 344,
+          "height": 20,
+          "top": 356.125,
+          "right": 892,
+          "bottom": 376.125,
+          "left": 548
+        }
+      }
+    }
+  }
+]

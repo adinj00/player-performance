@@ -1,0 +1,591 @@
+[
+  {
+    "name": "F8 Player required validation correction light",
+    "status": "PASS",
+    "data": {
+      "before": [
+        {
+          "id": "firstName",
+          "type": "text",
+          "label": "Ime*",
+          "required": true,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "lastName",
+          "type": "text",
+          "label": "Prezime*",
+          "required": true,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "preferredName",
+          "type": "text",
+          "label": "Preferirano ime",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "dateOfBirth",
+          "type": "button",
+          "label": "Datum rođenja",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        }
+      ],
+      "invalid": [
+        {
+          "id": "firstName",
+          "type": "text",
+          "label": "Ime*",
+          "required": true,
+          "invalid": "true",
+          "described": "firstName-error",
+          "description": [
+            {
+              "id": "firstName-error",
+              "text": "Unesite ime.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "lastName",
+          "type": "text",
+          "label": "Prezime*",
+          "required": true,
+          "invalid": "true",
+          "described": "lastName-error",
+          "description": [
+            {
+              "id": "lastName-error",
+              "text": "Unesite prezime.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "preferredName",
+          "type": "text",
+          "label": "Preferirano ime",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "dateOfBirth",
+          "type": "button",
+          "label": "Datum rođenja",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        }
+      ],
+      "snapshot": "- dialog \"Novi igrač\":\n  - heading \"Novi igrač\" [level=2]\n  - paragraph: Pripadnosti selekcijama vode se zasebno.\n  - paragraph: \"* Obavezna polja\"\n  - group:\n    - text: Ime\n    - textbox \"Ime\": Amar\n  - group:\n    - text: Prezime\n    - textbox \"Prezime\" [invalid]\n    - alert: Unesite prezime.\n  - group:\n    - text: Preferirano ime\n    - textbox \"Preferirano ime\"\n  - group:\n    - text: Datum rođenja\n    - button \"Datum rođenja\": Odaberite datum\n  - button \"Sačuvaj\"\n  - button \"Odustani\"\n  - button \"Zatvori\""
+    }
+  },
+  {
+    "name": "F8 Import names file feedback conditional requirements light",
+    "status": "UNRESOLVED",
+    "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'false' !== 'true'\n\n    at REPO_ROOT\\docs\\reviews\\evidence\\2026-12-13-application-foundation-continuation\\forms.cjs:13:853\n    at async check (REPO_ROOT\\docs\\reviews\\evidence\\2026-12-13-application-foundation-continuation\\forms.cjs:4:73)\n    at async REPO_ROOT\\docs\\reviews\\evidence\\2026-12-13-application-foundation-continuation\\forms.cjs:13:2"
+  },
+  {
+    "name": "Shared Settings fields light",
+    "status": "PASS",
+    "data": [
+      {
+        "id": "setting-name",
+        "type": "text",
+        "label": "Naziv*",
+        "required": true,
+        "invalid": "true",
+        "described": "setting-name-error",
+        "description": [
+          {
+            "id": "setting-name-error",
+            "text": "Unesite naziv.",
+            "exists": true
+          }
+        ],
+        "height": 44
+      },
+      {
+        "id": "start-date",
+        "type": "button",
+        "label": "Datum početka*",
+        "required": null,
+        "invalid": "true",
+        "described": "start-date-required start-date-error",
+        "description": [
+          {
+            "id": "start-date-required",
+            "text": "Obavezno polje.",
+            "exists": true
+          },
+          {
+            "id": "start-date-error",
+            "text": "Unesite datum početka.",
+            "exists": true
+          }
+        ],
+        "height": 44
+      },
+      {
+        "id": "end-date",
+        "type": "button",
+        "label": "Datum završetka*",
+        "required": null,
+        "invalid": "true",
+        "described": "end-date-required end-date-error",
+        "description": [
+          {
+            "id": "end-date-required",
+            "text": "Obavezno polje.",
+            "exists": true
+          },
+          {
+            "id": "end-date-error",
+            "text": "Unesite datum završetka.",
+            "exists": true
+          }
+        ],
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "Shared Player edit assignment and end date light",
+    "status": "PASS",
+    "data": {
+      "href": "/players/70136836-497a-4e6c-8a33-2b250219bbf4",
+      "before": [
+        {
+          "id": "assignment-team",
+          "type": "button",
+          "label": "Selekcija*",
+          "required": "true",
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "startDate",
+          "type": "button",
+          "label": "Datum početka*",
+          "required": null,
+          "invalid": "false",
+          "described": "startDate-required",
+          "description": [
+            {
+              "id": "startDate-required",
+              "text": "Obavezno polje.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "endDate",
+          "type": "button",
+          "label": "Datum završetka (opcionalno)",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        }
+      ],
+      "invalid": [
+        {
+          "id": "assignment-team",
+          "type": "button",
+          "label": "Selekcija*",
+          "required": "true",
+          "invalid": "true",
+          "described": "assignment-team-error",
+          "description": [
+            {
+              "id": "assignment-team-error",
+              "text": "Odaberite selekciju.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "startDate",
+          "type": "button",
+          "label": "Datum početka*",
+          "required": null,
+          "invalid": "true",
+          "described": "startDate-required assignment-startDate-error",
+          "description": [
+            {
+              "id": "startDate-required",
+              "text": "Obavezno polje.",
+              "exists": true
+            },
+            {
+              "id": "assignment-startDate-error",
+              "text": "Unesite datum početka.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "endDate",
+          "type": "button",
+          "label": "Datum završetka (opcionalno)",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        }
+      ],
+      "endFields": [
+        {
+          "id": "end-date",
+          "type": "button",
+          "label": "Datum završetka*",
+          "required": null,
+          "invalid": "false",
+          "described": "end-date-required",
+          "description": [
+            {
+              "id": "end-date-required",
+              "text": "Obavezno polje.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        }
+      ]
+    }
+  },
+  {
+    "name": "Audit expanded collapsed light",
+    "status": "UNRESOLVED",
+    "error": "locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Detalji promjene', exact: true }).first()\u001b[22m\n\n    at REPO_ROOT\\docs\\reviews\\evidence\\2026-12-13-application-foundation-continuation\\forms.cjs:16:236\n    at async check (REPO_ROOT\\docs\\reviews\\evidence\\2026-12-13-application-foundation-continuation\\forms.cjs:4:73)\n    at async REPO_ROOT\\docs\\reviews\\evidence\\2026-12-13-application-foundation-continuation\\forms.cjs:16:2"
+  },
+  {
+    "name": "F8 Player required validation correction dark",
+    "status": "PASS",
+    "data": {
+      "before": [
+        {
+          "id": "firstName",
+          "type": "text",
+          "label": "Ime*",
+          "required": true,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "lastName",
+          "type": "text",
+          "label": "Prezime*",
+          "required": true,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "preferredName",
+          "type": "text",
+          "label": "Preferirano ime",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "dateOfBirth",
+          "type": "button",
+          "label": "Datum rođenja",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        }
+      ],
+      "invalid": [
+        {
+          "id": "firstName",
+          "type": "text",
+          "label": "Ime*",
+          "required": true,
+          "invalid": "true",
+          "described": "firstName-error",
+          "description": [
+            {
+              "id": "firstName-error",
+              "text": "Unesite ime.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "lastName",
+          "type": "text",
+          "label": "Prezime*",
+          "required": true,
+          "invalid": "true",
+          "described": "lastName-error",
+          "description": [
+            {
+              "id": "lastName-error",
+              "text": "Unesite prezime.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "preferredName",
+          "type": "text",
+          "label": "Preferirano ime",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "dateOfBirth",
+          "type": "button",
+          "label": "Datum rođenja",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        }
+      ],
+      "snapshot": "- dialog \"Novi igrač\":\n  - heading \"Novi igrač\" [level=2]\n  - paragraph: Pripadnosti selekcijama vode se zasebno.\n  - paragraph: \"* Obavezna polja\"\n  - group:\n    - text: Ime\n    - textbox \"Ime\": Amar\n  - group:\n    - text: Prezime\n    - textbox \"Prezime\" [invalid]\n    - alert: Unesite prezime.\n  - group:\n    - text: Preferirano ime\n    - textbox \"Preferirano ime\"\n  - group:\n    - text: Datum rođenja\n    - button \"Datum rođenja\": Odaberite datum\n  - button \"Sačuvaj\"\n  - button \"Odustani\"\n  - button \"Zatvori\""
+    }
+  },
+  {
+    "name": "F8 Import names file feedback conditional requirements dark",
+    "status": "UNRESOLVED",
+    "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'false' !== 'true'\n\n    at REPO_ROOT\\docs\\reviews\\evidence\\2026-12-13-application-foundation-continuation\\forms.cjs:13:853\n    at async check (REPO_ROOT\\docs\\reviews\\evidence\\2026-12-13-application-foundation-continuation\\forms.cjs:4:73)\n    at async REPO_ROOT\\docs\\reviews\\evidence\\2026-12-13-application-foundation-continuation\\forms.cjs:13:2"
+  },
+  {
+    "name": "Shared Settings fields dark",
+    "status": "PASS",
+    "data": [
+      {
+        "id": "setting-name",
+        "type": "text",
+        "label": "Naziv*",
+        "required": true,
+        "invalid": "true",
+        "described": "setting-name-error",
+        "description": [
+          {
+            "id": "setting-name-error",
+            "text": "Unesite naziv.",
+            "exists": true
+          }
+        ],
+        "height": 44
+      },
+      {
+        "id": "start-date",
+        "type": "button",
+        "label": "Datum početka*",
+        "required": null,
+        "invalid": "true",
+        "described": "start-date-required start-date-error",
+        "description": [
+          {
+            "id": "start-date-required",
+            "text": "Obavezno polje.",
+            "exists": true
+          },
+          {
+            "id": "start-date-error",
+            "text": "Unesite datum početka.",
+            "exists": true
+          }
+        ],
+        "height": 44
+      },
+      {
+        "id": "end-date",
+        "type": "button",
+        "label": "Datum završetka*",
+        "required": null,
+        "invalid": "true",
+        "described": "end-date-required end-date-error",
+        "description": [
+          {
+            "id": "end-date-required",
+            "text": "Obavezno polje.",
+            "exists": true
+          },
+          {
+            "id": "end-date-error",
+            "text": "Unesite datum završetka.",
+            "exists": true
+          }
+        ],
+        "height": 44
+      }
+    ]
+  },
+  {
+    "name": "Shared Player edit assignment and end date dark",
+    "status": "PASS",
+    "data": {
+      "href": "/players/70136836-497a-4e6c-8a33-2b250219bbf4",
+      "before": [
+        {
+          "id": "assignment-team",
+          "type": "button",
+          "label": "Selekcija*",
+          "required": "true",
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        },
+        {
+          "id": "startDate",
+          "type": "button",
+          "label": "Datum početka*",
+          "required": null,
+          "invalid": "false",
+          "described": "startDate-required",
+          "description": [
+            {
+              "id": "startDate-required",
+              "text": "Obavezno polje.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "endDate",
+          "type": "button",
+          "label": "Datum završetka (opcionalno)",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        }
+      ],
+      "invalid": [
+        {
+          "id": "assignment-team",
+          "type": "button",
+          "label": "Selekcija*",
+          "required": "true",
+          "invalid": "true",
+          "described": "assignment-team-error",
+          "description": [
+            {
+              "id": "assignment-team-error",
+              "text": "Odaberite selekciju.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "startDate",
+          "type": "button",
+          "label": "Datum početka*",
+          "required": null,
+          "invalid": "true",
+          "described": "startDate-required assignment-startDate-error",
+          "description": [
+            {
+              "id": "startDate-required",
+              "text": "Obavezno polje.",
+              "exists": true
+            },
+            {
+              "id": "assignment-startDate-error",
+              "text": "Unesite datum početka.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        },
+        {
+          "id": "endDate",
+          "type": "button",
+          "label": "Datum završetka (opcionalno)",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "description": [],
+          "height": 44
+        }
+      ],
+      "endFields": [
+        {
+          "id": "end-date",
+          "type": "button",
+          "label": "Datum završetka*",
+          "required": null,
+          "invalid": "false",
+          "described": "end-date-required",
+          "description": [
+            {
+              "id": "end-date-required",
+              "text": "Obavezno polje.",
+              "exists": true
+            }
+          ],
+          "height": 44
+        }
+      ]
+    }
+  },
+  {
+    "name": "Audit expanded collapsed dark",
+    "status": "UNRESOLVED",
+    "error": "locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Detalji promjene', exact: true }).first()\u001b[22m\n\n    at REPO_ROOT\\docs\\reviews\\evidence\\2026-12-13-application-foundation-continuation\\forms.cjs:16:236\n    at async check (REPO_ROOT\\docs\\reviews\\evidence\\2026-12-13-application-foundation-continuation\\forms.cjs:4:73)\n    at async REPO_ROOT\\docs\\reviews\\evidence\\2026-12-13-application-foundation-continuation\\forms.cjs:16:2"
+  },
+  {
+    "name": "browser errors and pointer prerequisites",
+    "status": "PASS",
+    "data": {
+      "errors": [],
+      "pointer": {
+        "fine": true,
+        "coarse": false
+      }
+    }
+  }
+]

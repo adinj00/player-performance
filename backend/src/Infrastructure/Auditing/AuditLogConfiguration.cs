@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using PlayerPerformance.Domain.Auditing;
 using PlayerPerformance.Infrastructure.Identity;
 namespace PlayerPerformance.Infrastructure.Auditing;
+
 internal sealed class AuditLogConfiguration : IEntityTypeConfiguration<AuditLog>
 {
     public void Configure(EntityTypeBuilder<AuditLog> builder)

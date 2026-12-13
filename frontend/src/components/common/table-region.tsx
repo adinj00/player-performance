@@ -10,7 +10,8 @@ export function TableRegion({ label, children }: TableRegionProps) {
   return (
     <div
       aria-label={label}
-      className="overflow-x-auto rounded-xl border"
+      className="app-focus-inset bg-card relative w-full overflow-x-auto rounded-xl"
+      data-slot="table-container"
       role="region"
       tabIndex={0}
     >

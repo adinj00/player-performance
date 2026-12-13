@@ -1,0 +1,128 @@
+{
+  "checks": {
+    "native_service_unchanged": true,
+    "unrelated_containers_exactly_preserved": true,
+    "unrelated_networks_exactly_preserved": true,
+    "unrelated_volumes_exactly_preserved": true,
+    "old_development_cluster_intentionally_deleted": true,
+    "old_volume_intentionally_replaced": true,
+    "backend_configuration_unchanged": true,
+    "root_configuration_unchanged_except_authorized_owner_metadata": true
+  },
+  "after": {
+    "target": {
+      "Project": "player-performance",
+      "EngineId": "engine-01",
+      "ContainerId": "container-09",
+      "NetworkId": "network-03",
+      "Volume": "player-performance_postgres-data",
+      "Host": "127.0.0.1",
+      "Port": 5433,
+      "Database": "player_performance",
+      "User": "app_user",
+      "SystemIdentifier": "cluster-05",
+      "DatabaseOid": 16385
+    },
+    "objects": {
+      "container": {
+        "id": "container-09",
+        "name": "/player-performance-db-1",
+        "created": "2026-11-29T10:27:54.790154202Z",
+        "labels": {
+          "com.docker.compose.config-hash": "292fddb2200c7544c13c7d7a65c6e009b341c3b6a4bb6518e6bbd7e0d6f88f75",
+          "com.docker.compose.container-number": "1",
+          "com.docker.compose.depends_on": "",
+          "com.docker.compose.image": "sha256:32f5fdbf4d27ebe0d4552313126a593400f40b21bff207e43617b2305838bce3",
+          "com.docker.compose.oneoff": "False",
+          "com.docker.compose.project": "player-performance",
+          "com.docker.compose.project.config_files": "REPO_ROOT\\compose.yaml",
+          "com.docker.compose.project.environment_file": "REPO_ROOT\\.env",
+          "com.docker.compose.project.working_dir": "REPO_ROOT",
+          "com.docker.compose.replace": "db-1",
+          "com.docker.compose.service": "db",
+          "com.docker.compose.version": "5.5.1",
+          "com.player-performance.owner": "9c0d8fd283ed422483cc32640e9faaf3"
+        }
+      },
+      "network": {
+        "id": "network-03",
+        "name": "player-performance_default",
+        "created": "2026-11-29T10:25:41.715214907Z",
+        "labels": {
+          "com.docker.compose.config-hash": "811405fe4e8a1b91fdf51554a9995722648a731620e3b34963504549d8b80261",
+          "com.docker.compose.network": "default",
+          "com.docker.compose.project": "player-performance",
+          "com.docker.compose.version": "5.5.1",
+          "com.player-performance.owner": "9c0d8fd283ed422483cc32640e9faaf3"
+        }
+      },
+      "volume": {
+        "id": "player-performance_postgres-data",
+        "name": "player-performance_postgres-data",
+        "created": "2026-11-29T10:25:41Z",
+        "labels": {
+          "com.docker.compose.config-hash": "bd4b434223a79bcd452b755ef3162ba160ede8dc6e5751d52f72fee76cd629b2",
+          "com.docker.compose.project": "player-performance",
+          "com.docker.compose.version": "5.5.1",
+          "com.docker.compose.volume": "postgres-data",
+          "com.player-performance.owner": "9c0d8fd283ed422483cc32640e9faaf3"
+        }
+      }
+    },
+    "container": [
+      "container-09",
+      "428fb0e3afeb8205ce07ae95e6f6721110f55554b133c48454297b360ccff794",
+      "898309cc001cf070fd9976f15ef470b69802a052705d96194686d57d4eaa6b91",
+      "84e92445a5c47d038584bba154fa43e93218ee7be283ba97ac61e4b18da1a7a2",
+      "3435103123a72193c1f59808b8b10bc69e1cfc139a8c1440a0e06b4c5673b2ba",
+      "b6c4a810fd9d54ab8f898720851a9f76f419ef1ecf80bc1e63326f20a9d238c3",
+      "aae5322c46baade011847c8d6eb6cd1cead3bd7285bcd7125b2cf8936e0f4944",
+      "577fb6b2ce2a276a1c8c8c86f777ffe056b81a34908d9f5388a9400e0c00dd30",
+      "1a695e99169dbc7764d292d6c9f4128620a1794899feff1f6773df8063146a6a",
+      "2578a7fde5540e693a6e4e1e3e624e29921833b9e407c80a3af2bf145d38d745",
+      "acf3994f26dfd32f2151e393d79a48b161bf47af7087a6ca033a3e84f64f9dd9",
+      "f1103f67519c7d17831bb627e0dd98d59786e01d9e6310a7acd656349495662c",
+      "7620114884a28ccf8c68dee928406dd83dab27bdf3efda3b1f1d34f2e41c25b7",
+      "9606553975d0fbb329742ba2ef6d61721f642051a93dfd14306f12b93c86f07d",
+      "1ec98cd67258b3cf1b8f0f8788151ec08cd1538c268b22fe96486943e4cea635",
+      "50dcceb3dbfe469f5412d6fd33e71964dbdcb3e44791a3f9fe26a380f520bce2",
+      "522abb0b056915c7985c1705bff4700676defe516a0c9616119147b144318c91",
+      "a1ea21625074c660d5ac32eb73abd0b3dfd934abbaf89005daca5e904e06d22e",
+      "bee846c4b70ae4c297904d386a2a3860f8e73fa4c14b22ae9efb3b012872d74a",
+      "457014c9cd12c9c5f4d9e64b3731d186274f357ca6da0be70aa895b5e74744d3",
+      "f3bb0a7ec2bf0155adafb2838f8e721d1d91b26ff973c93e155f68831a007a03",
+      "7bf4972206aad5e34bdc35eebe1c45e1d90df3987e6424621e5b0217af716e38",
+      "7568fb011eca43d5cd823b061ed0ec7e0b6d1b8825514307e788525bf079e4d8",
+      "85ee5dd5164665ed238b79344b33d12c2762c216ccd98ddff003a01f12f31046",
+      "26d539e1e6a499a1ea56a64de355160f2366117f730d127f7d339d2389101db3",
+      "ccceef305aa03c53388633fdbf001aa9ba4cac0c2b34da3a3bd8221cd540c79c",
+      "1a1550b775198738a2976bbc73d9ba7bd63e1d5f868cbd281c37fcbe07f3e055",
+      "993bbe4819466aa8b07065f1d2266c784643dd49d1fc4396434180b693a66f73",
+      "50280f72d3570e22e2d786d4f12b4b9121d6cda89e0bc93744508f082e92bedf",
+      "28acd9ca55e3a5a678730515a45900540b9c26c393dfbb2e5b47385cc6d7f651"
+    ],
+    "network": [
+      "58ec2fc21c4d",
+      "1b76f5b03a03",
+      "5d08847e39dd",
+      "92b480b79337",
+      "9484cfd31fc8",
+      "network-03",
+      "54c5466a894c",
+      "c840105eb046"
+    ],
+    "volume": [
+      "e4767465e5f82f2ef663c790f9eec1328c3dbdd09d87a8300269eb057fd8d021",
+      "investor-portal_investor-portal-postgres-data",
+      "player-performance_postgres-data",
+      "supabase_db_sales-operations-app",
+      "supabase_db_slimvora-app",
+      "supabase_edge_runtime_sales-operations-app",
+      "supabase_edge_runtime_slimvora-app",
+      "supabase_storage_sales-operations-app",
+      "supabase_storage_slimvora-app"
+    ],
+    "native": "{\n    \"Name\":  \"postgresql-x64-18\",\n    \"Status\":  4\n}\n"
+  },
+  "intentional_exception": "Engineer explicitly confirmed no valuable data and authorized permanent deletion of this verified development container, network, volume, ownership receipt and generated target metadata. Native PostgreSQL and unrelated resources excluded."
+}

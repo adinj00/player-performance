@@ -16,12 +16,14 @@ export function ContentSection({
   const hasHeader = title || description || actions;
 
   return (
-    <section className="border-border bg-card rounded-xl border shadow-sm">
+    <section className="bg-card rounded-xl">
       {hasHeader ? (
-        <div className="border-border flex flex-col gap-4 border-b px-6 py-5 md:flex-row md:items-start md:justify-between">
+        <div className="flex flex-col gap-4 px-5 pt-5 md:flex-row md:items-start md:justify-between lg:px-6 lg:pt-6">
           <div className="min-w-0 space-y-1.5">
             {title ? (
-              <h2 className="font-heading text-foreground text-xl">{title}</h2>
+              <h2 className="text-foreground text-panel-heading font-semibold">
+                {title}
+              </h2>
             ) : null}
 
             {description ? (
@@ -37,7 +39,7 @@ export function ContentSection({
         </div>
       ) : null}
 
-      <div className="p-6">{children}</div>
+      <div className="p-5 lg:p-6">{children}</div>
     </section>
   );
 }

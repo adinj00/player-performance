@@ -1,0 +1,484 @@
+[
+  {
+    "name": "auth toggle focus selection pending light",
+    "status": "PASS",
+    "data": {
+      "outline": {
+        "outline": "rgb(21, 30, 50) solid 2px",
+        "offset": "-2px",
+        "bounds": {
+          "x": 908,
+          "y": 563.75,
+          "width": 40,
+          "height": 40,
+          "top": 563.75,
+          "right": 948,
+          "bottom": 603.75,
+          "left": 908
+        }
+      },
+      "selection": [
+        2,
+        7
+      ],
+      "pending": [
+        {
+          "tag": "BUTTON",
+          "id": "base-ui-_r_0_",
+          "role": "combobox",
+          "type": "button",
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 120.453125
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_0_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 456
+        },
+        {
+          "tag": "INPUT",
+          "id": "sign-in-email",
+          "role": null,
+          "type": "email",
+          "name": "E-mail adresa*",
+          "required": true,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 456,
+          "autocomplete": "username"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 456
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 456
+        },
+        {
+          "tag": "INPUT",
+          "id": "sign-in-password",
+          "role": null,
+          "type": "text",
+          "name": "Lozinka*",
+          "required": true,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 416,
+          "autocomplete": "current-password"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 40
+        }
+      ]
+    }
+  },
+  {
+    "name": "auth toggle focus selection pending dark",
+    "status": "PASS",
+    "data": {
+      "outline": {
+        "outline": "rgb(241, 245, 249) solid 2px",
+        "offset": "-2px",
+        "bounds": {
+          "x": 908,
+          "y": 563.75,
+          "width": 40,
+          "height": 40,
+          "top": 563.75,
+          "right": 948,
+          "bottom": 603.75,
+          "left": 908
+        }
+      },
+      "selection": [
+        2,
+        7
+      ],
+      "pending": [
+        {
+          "tag": "BUTTON",
+          "id": "base-ui-_r_0_",
+          "role": "combobox",
+          "type": "button",
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 115.984375
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_0_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 456
+        },
+        {
+          "tag": "INPUT",
+          "id": "sign-in-email",
+          "role": null,
+          "type": "email",
+          "name": "E-mail adresa*",
+          "required": true,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 456,
+          "autocomplete": "username"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 67.25,
+          "width": 456
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 456
+        },
+        {
+          "tag": "INPUT",
+          "id": "sign-in-password",
+          "role": null,
+          "type": "text",
+          "name": "Lozinka*",
+          "required": true,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 416,
+          "autocomplete": "current-password"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 40,
+          "width": 40
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 0,
+          "width": 0
+        }
+      ]
+    }
+  },
+  {
+    "name": "real duplicate team form Alert light",
+    "status": "PASS",
+    "data": {
+      "text": "Provjerite unesene podatke.Zapis sa ovim nazivom već postoji ili promjena više nije moguća.",
+      "role": "alert",
+      "live": "polite",
+      "focus": true,
+      "bg": "rgb(254, 226, 226)",
+      "color": "rgb(153, 27, 27)"
+    }
+  },
+  {
+    "name": "real duplicate team form Alert dark",
+    "status": "PASS",
+    "data": {
+      "text": "Provjerite unesene podatke.Zapis sa ovim nazivom već postoji ili promjena više nije moguća.",
+      "role": "alert",
+      "live": "polite",
+      "focus": true,
+      "bg": "rgb(76, 5, 25)",
+      "color": "rgb(253, 164, 175)"
+    }
+  },
+  {
+    "name": "dashboard charts reduced motion and accessibility light",
+    "status": "PASS",
+    "data": {
+      "figures": [
+        {
+          "title": "Golovi u posljednjim utakmicama",
+          "description": "Golovi u posljednjim utakmicama. Tablica ili lista iznad sadrži isti podatak.",
+          "marks": [
+            {
+              "fill": "rgb(211, 19, 44)",
+              "stroke": "none"
+            },
+            {
+              "fill": "rgb(211, 19, 44)",
+              "stroke": "none"
+            },
+            {
+              "fill": "rgb(211, 19, 44)",
+              "stroke": "none"
+            },
+            {
+              "fill": "rgb(211, 19, 44)",
+              "stroke": "none"
+            },
+            {
+              "fill": "rgb(211, 19, 44)",
+              "stroke": "none"
+            },
+            {
+              "fill": "url(\"#graf-golovi-u-posljednjim-utakmicama-opponent\")",
+              "stroke": "none"
+            }
+          ],
+          "patterns": 1
+        }
+      ],
+      "rows": 0,
+      "motion": {
+        "transition": "0s",
+        "animation": "1e-05s"
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "aria-prohibited-attr",
+          "color-contrast"
+        ]
+      }
+    }
+  },
+  {
+    "name": "dashboard charts reduced motion and accessibility dark",
+    "status": "PASS",
+    "data": {
+      "figures": [
+        {
+          "title": "Golovi u posljednjim utakmicama",
+          "description": "Golovi u posljednjim utakmicama. Tablica ili lista iznad sadrži isti podatak.",
+          "marks": [
+            {
+              "fill": "rgb(211, 19, 44)",
+              "stroke": "none"
+            },
+            {
+              "fill": "rgb(211, 19, 44)",
+              "stroke": "none"
+            },
+            {
+              "fill": "rgb(211, 19, 44)",
+              "stroke": "none"
+            },
+            {
+              "fill": "rgb(211, 19, 44)",
+              "stroke": "none"
+            },
+            {
+              "fill": "rgb(211, 19, 44)",
+              "stroke": "none"
+            },
+            {
+              "fill": "url(\"#graf-golovi-u-posljednjim-utakmicama-opponent\")",
+              "stroke": "none"
+            }
+          ],
+          "patterns": 1
+        }
+      ],
+      "rows": 0,
+      "motion": {
+        "transition": "0s",
+        "animation": "1e-05s"
+      },
+      "axe": {
+        "violations": [],
+        "incomplete": [
+          "aria-prohibited-attr",
+          "color-contrast"
+        ]
+      }
+    }
+  },
+  {
+    "name": "grid validation theme, spacing and focus cues light",
+    "status": "PASS",
+    "data": {
+      "error": [
+        "Provjerite unesene podatkeStatističke vrijednosti moraju biti nenegativni cijeli brojevi."
+      ],
+      "f5": {
+        "invalid": null,
+        "described": null
+      },
+      "spacing": {
+        "appearance": {
+          "theme": {
+            "mode": "dark",
+            "resolved": "dark"
+          },
+          "dark": true,
+          "background": "rgb(11, 19, 38)",
+          "scheme": "dark",
+          "meta": "#0b1326",
+          "width": 320,
+          "scrollWidth": 320
+        },
+        "height": 44
+      },
+      "sample": {
+        "outline": "rgb(241, 245, 249) solid 2px",
+        "offset": "-2px",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "numeric": "tabular-nums",
+        "align": "right"
+      },
+      "saved": "13"
+    }
+  },
+  {
+    "name": "grid validation theme, spacing and focus cues dark",
+    "status": "PASS",
+    "data": {
+      "error": [
+        "Provjerite unesene podatkeStatističke vrijednosti moraju biti nenegativni cijeli brojevi."
+      ],
+      "f5": {
+        "invalid": null,
+        "described": null
+      },
+      "spacing": {
+        "appearance": {
+          "theme": {
+            "mode": "light",
+            "resolved": "light"
+          },
+          "dark": false,
+          "background": "rgb(238, 241, 245)",
+          "scheme": "light",
+          "meta": "#eef1f5",
+          "width": 320,
+          "scrollWidth": 320
+        },
+        "height": 44
+      },
+      "sample": {
+        "outline": "rgb(51, 65, 85) solid 2px",
+        "offset": "-2px",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "numeric": "tabular-nums",
+        "align": "right"
+      },
+      "saved": "13"
+    }
+  },
+  {
+    "name": "page exceptions final states",
+    "status": "PASS",
+    "data": []
+  }
+]

@@ -1,0 +1,17 @@
+import os,sys,json,ctypes
+from ctypes import wintypes as w
+result_fd=os.dup(1);request=json.load(sys.stdin);password=request['password'];pid=request['pid']
+class COORD(ctypes.Structure):_fields_=[('X',ctypes.c_short),('Y',ctypes.c_short)]
+class RECT(ctypes.Structure):_fields_=[('Left',ctypes.c_short),('Top',ctypes.c_short),('Right',ctypes.c_short),('Bottom',ctypes.c_short)]
+class INFO(ctypes.Structure):_fields_=[('dwSize',COORD),('dwCursorPosition',COORD),('wAttributes',ctypes.c_ushort),('srWindow',RECT),('dwMaximumWindowSize',COORD)]
+k=ctypes.WinDLL('kernel32',use_last_error=True);k.AttachConsole.argtypes=[w.DWORD];k.CreateFileW.restype=w.HANDLE;k.CreateFileW.argtypes=[w.LPCWSTR,w.DWORD,w.DWORD,w.LPVOID,w.DWORD,w.DWORD,w.HANDLE]
+k.GetConsoleScreenBufferInfo.argtypes=[w.HANDLE,ctypes.POINTER(INFO)];k.ReadConsoleOutputCharacterW.argtypes=[w.HANDLE,w.LPWSTR,w.DWORD,COORD,ctypes.POINTER(w.DWORD)];k.CloseHandle.argtypes=[w.HANDLE]
+try:
+ k.FreeConsole();assert k.AttachConsole(pid)
+ handle=k.CreateFileW('CONOUT$',0x80000000,3,None,3,0,None);assert handle not in (None,ctypes.c_void_p(-1).value)
+ info=INFO();assert k.GetConsoleScreenBufferInfo(handle,ctypes.byref(info));count=info.dwSize.X*info.dwSize.Y;buffer=ctypes.create_unicode_buffer(count+1);read=w.DWORD()
+ assert k.ReadConsoleOutputCharacterW(handle,buffer,count,COORD(0,0),ctypes.byref(read));content=buffer[:read.value]
+ response={'available':True,'characters_checked':read.value,'password_absent':password not in content}
+ k.CloseHandle(handle);k.FreeConsole()
+except BaseException as ex:response={'available':False,'error_type':type(ex).__name__}
+os.write(result_fd,json.dumps(response).encode('utf-8'));os.close(result_fd)

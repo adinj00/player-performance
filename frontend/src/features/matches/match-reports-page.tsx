@@ -1,3 +1,6 @@
+import { LoadingState } from "@/components/common/loading-state";
+import { ArrowRight } from "lucide-react";
+import { ListPagination } from "@/components/common/list-pagination";
 import {
   flexRender,
   getCoreRowModel,
@@ -15,6 +18,7 @@ import { DatePicker } from "@/components/common/date-picker";
 import { ErrorState } from "@/components/common/error-state";
 import { FilterSelect } from "@/components/common/filter-select";
 import { PageHeader } from "@/components/common/page-header";
+import { Field, FieldLabel } from "@/components/ui/field";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -31,7 +35,6 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from "@/components/ui/empty";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
   TableBody,
@@ -46,7 +49,10 @@ import type {
   MatchReportListItem,
   MatchReportStatus,
 } from "@/features/matches/types/match";
-import { reportStatusLabels } from "@/features/matches/utils/reports";
+import {
+  reportStatusLabels,
+  reportStatusVariants,
+} from "@/features/matches/utils/reports";
 import { settingsApi } from "@/features/settings/api";
 import { formatUtcDateTime } from "@/lib/date-format";
 
@@ -119,10 +125,14 @@ export function MatchReportsPage() {
         cell: (item: MatchReportListItem) => (
           <div className="flex flex-col gap-1">
             <Link
-              className="font-medium hover:underline"
+              className="app-row-link"
               to={`${routePaths.matchDetail(item.matchId)}?tab=audit`}
             >
               {item.team.name} – {item.opponent.name}
+              <ArrowRight
+                aria-hidden="true"
+                className="inline size-3.5 align-text-bottom"
+              />
             </Link>
             <span className="text-muted-foreground text-sm">
               {formatUtcDateTime(item.kickoffAtUtc)}
@@ -137,7 +147,9 @@ export function MatchReportsPage() {
       {
         header: "Status",
         cell: (item: MatchReportListItem) => (
-          <Badge variant="secondary">{reportStatusLabels[item.status]}</Badge>
+          <Badge variant={reportStatusVariants[item.status]}>
+            {reportStatusLabels[item.status]}
+          </Badge>
         ),
       },
       {
@@ -209,7 +221,7 @@ export function MatchReportsPage() {
         title="Izvještaji utakmica"
         description="Red za pregled i tok verifikacije izvještaja utakmica."
       />
-      <section className="border-border bg-card grid gap-3 rounded-xl border p-4 sm:grid-cols-2 md:flex md:flex-wrap">
+      <section className="bg-card grid items-end gap-3 rounded-xl p-5 sm:grid-cols-2 md:flex md:flex-wrap lg:p-6">
         <FilterSelect
           label="Sezona"
           emptyLabel="Sve sezone"
@@ -251,44 +263,50 @@ export function MatchReportsPage() {
           className="w-full md:w-52"
           onChange={(status) => change({ status })}
         />
-        <DatePicker
-          id="reports-date-from"
-          value={filters.dateFrom ?? undefined}
-          placeholder="Datum od"
-          className="w-full md:w-44"
-          onChange={(dateFrom) =>
-            change({
-              dateFrom,
-              dateTo:
-                filters.dateTo && dateFrom > filters.dateTo
-                  ? null
-                  : filters.dateTo,
-            })
-          }
-        />
-        <DatePicker
-          id="reports-date-to"
-          value={filters.dateTo ?? undefined}
-          placeholder="Datum do"
-          className="w-full md:w-44"
-          onChange={(dateTo) =>
-            change({
-              dateTo,
-              dateFrom:
-                filters.dateFrom && dateTo < filters.dateFrom
-                  ? null
-                  : filters.dateFrom,
-            })
-          }
-        />
+        <Field className="w-full gap-2 md:w-44">
+          <FieldLabel htmlFor="reports-date-from">Datum od</FieldLabel>
+          <DatePicker
+            id="reports-date-from"
+            value={filters.dateFrom ?? undefined}
+            placeholder="Datum od"
+            className="w-full"
+            onChange={(dateFrom) =>
+              change({
+                dateFrom,
+                dateTo:
+                  filters.dateTo && dateFrom > filters.dateTo
+                    ? null
+                    : filters.dateTo,
+              })
+            }
+          />
+        </Field>
+        <Field className="w-full gap-2 md:w-44">
+          <FieldLabel htmlFor="reports-date-to">Datum do</FieldLabel>
+          <DatePicker
+            id="reports-date-to"
+            value={filters.dateTo ?? undefined}
+            placeholder="Datum do"
+            className="w-full"
+            onChange={(dateTo) =>
+              change({
+                dateTo,
+                dateFrom:
+                  filters.dateFrom && dateTo < filters.dateFrom
+                    ? null
+                    : filters.dateFrom,
+              })
+            }
+          />
+        </Field>
         {hasFilters ? (
-          <Button variant="outline" onClick={clear}>
+          <Button variant="ghost" onClick={clear}>
             Poništi filtere
           </Button>
         ) : null}
       </section>
       {reports.isLoading || options.isLoading ? (
-        <Skeleton className="h-96 w-full" />
+        <LoadingState layout="table" />
       ) : reports.isError ? (
         <ErrorState
           description="Izvještaje nije moguće učitati."
@@ -316,7 +334,7 @@ export function MatchReportsPage() {
           </EmptyHeader>
           <EmptyContent>
             {hasFilters ? (
-              <Button variant="outline" onClick={clear}>
+              <Button variant="ghost" onClick={clear}>
                 Poništi filtere
               </Button>
             ) : null}
@@ -324,58 +342,45 @@ export function MatchReportsPage() {
         </Empty>
       ) : (
         <>
-          <div className="border-border overflow-x-auto rounded-xl border">
-            <Table>
-              <TableHeader className="bg-muted">
-                {table.getHeaderGroups().map((group) => (
-                  <TableRow key={group.id}>
-                    {group.headers.map((header) => (
-                      <TableHead key={header.id}>
-                        {flexRender(
-                          header.column.columnDef.header,
-                          header.getContext(),
-                        )}
-                      </TableHead>
-                    ))}
-                  </TableRow>
-                ))}
-              </TableHeader>
-              <TableBody>
-                {table.getRowModel().rows.map((row) => (
-                  <TableRow key={row.id}>
-                    {row.getVisibleCells().map((cell) => (
-                      <TableCell key={cell.id}>
-                        {flexRender(
-                          cell.column.columnDef.cell,
-                          cell.getContext(),
-                        )}
-                      </TableCell>
-                    ))}
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-          <div className="flex items-center justify-between gap-3">
+          <Table regionLabel="Izvještaji utakmica">
+            <TableHeader>
+              {table.getHeaderGroups().map((group) => (
+                <TableRow key={group.id}>
+                  {group.headers.map((header) => (
+                    <TableHead key={header.id}>
+                      {flexRender(
+                        header.column.columnDef.header,
+                        header.getContext(),
+                      )}
+                    </TableHead>
+                  ))}
+                </TableRow>
+              ))}
+            </TableHeader>
+            <TableBody>
+              {table.getRowModel().rows.map((row) => (
+                <TableRow key={row.id}>
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell key={cell.id}>
+                      {flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext(),
+                      )}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-muted-foreground text-sm">
               Ukupno: {page?.totalCount ?? 0}
             </p>
-            <div className="flex gap-2">
-              <Button
-                disabled={!page || page.page <= 1}
-                variant="outline"
-                onClick={() => change({ page: page!.page - 1 })}
-              >
-                Prethodna
-              </Button>
-              <Button
-                disabled={!page || page.page >= page.totalPages}
-                variant="outline"
-                onClick={() => change({ page: page!.page + 1 })}
-              >
-                Sljedeća
-              </Button>
-            </div>
+            <ListPagination
+              page={page?.page ?? 1}
+              total={page?.totalPages ?? 1}
+              queryKey="page"
+            />
           </div>
         </>
       )}

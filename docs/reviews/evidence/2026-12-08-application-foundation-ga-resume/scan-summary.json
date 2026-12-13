@@ -1,0 +1,195 @@
+{
+  "scanner_version": "8.30.1",
+  "intended_scan_exit": 23,
+  "report_findings": 16,
+  "findings": [
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 13,
+      "rule": "generic-api-key"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 22,
+      "rule": "generic-api-key"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 28,
+      "rule": "generic-api-key"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 42,
+      "rule": "generic-api-key"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 43,
+      "rule": "generic-api-key"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 47,
+      "rule": "generic-api-key"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 124,
+      "rule": "generic-api-key"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 125,
+      "rule": "generic-api-key"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 138,
+      "rule": "generic-api-key"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 174,
+      "rule": "generic-api-key"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 188,
+      "rule": "generic-api-key"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 189,
+      "rule": "generic-api-key"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 236,
+      "rule": "generic-api-key"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 249,
+      "rule": "generic-api-key"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 278,
+      "rule": "generic-api-key"
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 279,
+      "rule": "generic-api-key"
+    }
+  ],
+  "actual_index_unchanged": true,
+  "scope": "all tracked changes and nonignored untracked files via temporary index",
+  "prior_exact_fingerprint_exclusions": 42,
+  "temporary_index": "TEMP_ROOT\\scratch-run-28\\index",
+  "additional_exact_source_hash_false_positives": [
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 13,
+      "fingerprint": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json:generic-api-key:13",
+      "validated_source_sha256": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 22,
+      "fingerprint": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json:generic-api-key:22",
+      "validated_source_sha256": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 28,
+      "fingerprint": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json:generic-api-key:28",
+      "validated_source_sha256": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 42,
+      "fingerprint": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json:generic-api-key:42",
+      "validated_source_sha256": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 43,
+      "fingerprint": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json:generic-api-key:43",
+      "validated_source_sha256": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 47,
+      "fingerprint": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json:generic-api-key:47",
+      "validated_source_sha256": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 124,
+      "fingerprint": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json:generic-api-key:124",
+      "validated_source_sha256": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 125,
+      "fingerprint": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json:generic-api-key:125",
+      "validated_source_sha256": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 138,
+      "fingerprint": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json:generic-api-key:138",
+      "validated_source_sha256": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 174,
+      "fingerprint": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json:generic-api-key:174",
+      "validated_source_sha256": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 188,
+      "fingerprint": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json:generic-api-key:188",
+      "validated_source_sha256": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 189,
+      "fingerprint": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json:generic-api-key:189",
+      "validated_source_sha256": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 236,
+      "fingerprint": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json:generic-api-key:236",
+      "validated_source_sha256": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 249,
+      "fingerprint": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json:generic-api-key:249",
+      "validated_source_sha256": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 278,
+      "fingerprint": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json:generic-api-key:278",
+      "validated_source_sha256": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json",
+      "line": 279,
+      "fingerprint": "docs/reviews/evidence/2026-11-30-application-foundation-debug/preservation.json:generic-api-key:279",
+      "validated_source_sha256": true
+    }
+  ],
+  "reviewed_intended_scan_exit": 0,
+  "reviewed_findings": 0,
+  "final_intended_scan_exit": 0,
+  "final_intended_findings": 0,
+  "final_evidence_scan_exit": 0,
+  "final_evidence_findings": 0
+}

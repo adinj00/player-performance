@@ -1,3 +1,4 @@
+import { RequiredFieldsNote } from "@/components/common/required-fields-note";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Archive, ArrowDown, ArrowUp, RotateCcw } from "lucide-react";
 import {
@@ -16,6 +17,7 @@ import { ErrorState } from "@/components/common/error-state";
 import { DatePicker } from "@/components/common/date-picker";
 import { FormErrorSummary } from "@/components/common/form-error-summary";
 import { PageHeader } from "@/components/common/page-header";
+import { PageBreadcrumb } from "@/components/common/page-breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -78,6 +80,10 @@ export function SettingsLayout() {
   }
   return (
     <div className="flex flex-col gap-6">
+      <PageBreadcrumb
+        parent={{ label: "Postavke" }}
+        current={activeSettingsLabel}
+      />
       <PageHeader
         title="Postavke"
         description="Upravljajte osnovnim podacima koji se koriste kroz sistem."
@@ -238,28 +244,43 @@ export function SettingFormDialog({
           </DialogDescription>
         </DialogHeader>
         <form
+          noValidate
           onSubmit={form.handleSubmit(onSubmit)}
           className="flex flex-col gap-5"
         >
           <FormErrorSummary errors={error ? safeError(error) : null} />
+          <RequiredFieldsNote />
           <FieldGroup>
             <Field data-invalid={Boolean(field("name"))}>
-              <FieldLabel htmlFor="setting-name">Naziv</FieldLabel>
+              <FieldLabel htmlFor="setting-name" required>
+                Naziv
+              </FieldLabel>
               <Input
                 id="setting-name"
+                required
+                aria-describedby={
+                  field("name") ? "setting-name-error" : undefined
+                }
                 autoFocus
                 aria-invalid={Boolean(field("name"))}
                 {...form.register("name")}
               />
-              <FieldError>{field("name")}</FieldError>
+              <FieldError id="setting-name-error">{field("name")}</FieldError>
             </Field>
             {kind === "season" ? (
               <>
                 <Field data-invalid={Boolean(field("startDate"))}>
-                  <FieldLabel htmlFor="start-date">Datum početka</FieldLabel>
+                  <FieldLabel htmlFor="start-date" required>
+                    Datum početka
+                  </FieldLabel>
                   <DatePicker
                     id="start-date"
+                    required
+                    aria-describedby={
+                      field("startDate") ? "start-date-error" : undefined
+                    }
                     aria-invalid={Boolean(field("startDate"))}
+                    ref={(element) => form.register("startDate").ref(element)}
                     value={values.startDate}
                     onChange={(value) =>
                       form.setValue("startDate", value, {
@@ -267,13 +288,22 @@ export function SettingFormDialog({
                       })
                     }
                   />
-                  <FieldError>{field("startDate")}</FieldError>
+                  <FieldError id="start-date-error">
+                    {field("startDate")}
+                  </FieldError>
                 </Field>
                 <Field data-invalid={Boolean(field("endDate"))}>
-                  <FieldLabel htmlFor="end-date">Datum završetka</FieldLabel>
+                  <FieldLabel htmlFor="end-date" required>
+                    Datum završetka
+                  </FieldLabel>
                   <DatePicker
                     id="end-date"
+                    required
+                    aria-describedby={
+                      field("endDate") ? "end-date-error" : undefined
+                    }
                     aria-invalid={Boolean(field("endDate"))}
+                    ref={(element) => form.register("endDate").ref(element)}
                     value={values.endDate}
                     onChange={(value) =>
                       form.setValue("endDate", value, {
@@ -281,20 +311,39 @@ export function SettingFormDialog({
                       })
                     }
                   />
-                  <FieldError>{field("endDate")}</FieldError>
+                  <FieldError id="end-date-error">
+                    {field("endDate")}
+                  </FieldError>
                 </Field>
               </>
             ) : null}
             {kind === "team" ? (
               <Field data-invalid={Boolean(field("trackingLevel"))}>
-                <FieldLabel>Nivo praćenja</FieldLabel>
+                <FieldLabel htmlFor="setting-tracking" required>
+                  Nivo praćenja
+                </FieldLabel>
                 <Select
                   value={values.trackingLevel as TeamTrackingLevel}
                   onValueChange={(value) =>
-                    form.setValue("trackingLevel", value as TeamTrackingLevel)
+                    form.setValue("trackingLevel", value as TeamTrackingLevel, {
+                      shouldValidate: Boolean(field("trackingLevel")),
+                    })
                   }
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger
+                    id="setting-tracking"
+                    ref={(element) =>
+                      form.register("trackingLevel").ref(element)
+                    }
+                    aria-required="true"
+                    aria-invalid={Boolean(field("trackingLevel"))}
+                    aria-describedby={
+                      field("trackingLevel")
+                        ? "setting-tracking-help setting-tracking-error"
+                        : "setting-tracking-help"
+                    }
+                    className="w-full"
+                  >
                     <SelectValue>
                       {
                         trackingLevelLabels[
@@ -315,10 +364,13 @@ export function SettingFormDialog({
                     </SelectGroup>
                   </SelectContent>
                 </Select>
-                <FieldDescription>
+                <FieldDescription id="setting-tracking-help">
                   {trackingLevelHelp[values.trackingLevel as TeamTrackingLevel]}{" "}
                   Nivo određuje budući obim dostupnih podataka i tokova rada.
                 </FieldDescription>
+                <FieldError id="setting-tracking-error">
+                  {field("trackingLevel")}
+                </FieldError>
               </Field>
             ) : null}
           </FieldGroup>

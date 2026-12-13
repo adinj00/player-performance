@@ -1,0 +1,1075 @@
+[
+  {
+    "name": "first-paint light-opposing",
+    "status": "PASS",
+    "data": {
+      "scenario": {
+        "name": "light-opposing",
+        "saved": "light",
+        "os": "dark",
+        "expected": "light"
+      },
+      "early": {
+        "theme": {
+          "mode": "light",
+          "resolved": "light"
+        },
+        "dark": false,
+        "background": "rgb(238, 241, 245)",
+        "scheme": "light",
+        "meta": "#eef1f5",
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "app": {
+        "theme": {
+          "mode": "light",
+          "resolved": "light"
+        },
+        "dark": false,
+        "background": "rgb(238, 241, 245)",
+        "scheme": "light",
+        "meta": "#eef1f5",
+        "width": 390,
+        "scrollWidth": 390
+      }
+    }
+  },
+  {
+    "name": "first-paint dark-opposing",
+    "status": "PASS",
+    "data": {
+      "scenario": {
+        "name": "dark-opposing",
+        "saved": "dark",
+        "os": "light",
+        "expected": "dark"
+      },
+      "early": {
+        "theme": {
+          "mode": "dark",
+          "resolved": "dark"
+        },
+        "dark": true,
+        "background": "rgb(11, 19, 38)",
+        "scheme": "dark",
+        "meta": "#0b1326",
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "app": {
+        "theme": {
+          "mode": "dark",
+          "resolved": "dark"
+        },
+        "dark": true,
+        "background": "rgb(11, 19, 38)",
+        "scheme": "dark",
+        "meta": "#0b1326",
+        "width": 390,
+        "scrollWidth": 390
+      }
+    }
+  },
+  {
+    "name": "first-paint system-light",
+    "status": "PASS",
+    "data": {
+      "scenario": {
+        "name": "system-light",
+        "saved": "system",
+        "os": "light",
+        "expected": "light"
+      },
+      "early": {
+        "theme": {
+          "mode": "system",
+          "resolved": "light"
+        },
+        "dark": false,
+        "background": "rgb(238, 241, 245)",
+        "scheme": "light",
+        "meta": "#eef1f5",
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "app": {
+        "theme": {
+          "mode": "system",
+          "resolved": "light"
+        },
+        "dark": false,
+        "background": "rgb(238, 241, 245)",
+        "scheme": "light",
+        "meta": "#eef1f5",
+        "width": 390,
+        "scrollWidth": 390
+      }
+    }
+  },
+  {
+    "name": "first-paint system-dark",
+    "status": "PASS",
+    "data": {
+      "scenario": {
+        "name": "system-dark",
+        "saved": "system",
+        "os": "dark",
+        "expected": "dark"
+      },
+      "early": {
+        "theme": {
+          "mode": "system",
+          "resolved": "dark"
+        },
+        "dark": true,
+        "background": "rgb(11, 19, 38)",
+        "scheme": "dark",
+        "meta": "#0b1326",
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "app": {
+        "theme": {
+          "mode": "system",
+          "resolved": "dark"
+        },
+        "dark": true,
+        "background": "rgb(11, 19, 38)",
+        "scheme": "dark",
+        "meta": "#0b1326",
+        "width": 390,
+        "scrollWidth": 390
+      }
+    }
+  },
+  {
+    "name": "first-paint missing",
+    "status": "PASS",
+    "data": {
+      "scenario": {
+        "name": "missing",
+        "os": "dark",
+        "expected": "light"
+      },
+      "early": {
+        "theme": {
+          "mode": "light",
+          "resolved": "light"
+        },
+        "dark": false,
+        "background": "rgb(238, 241, 245)",
+        "scheme": "light",
+        "meta": "#eef1f5",
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "app": {
+        "theme": {
+          "mode": "light",
+          "resolved": "light"
+        },
+        "dark": false,
+        "background": "rgb(238, 241, 245)",
+        "scheme": "light",
+        "meta": "#eef1f5",
+        "width": 390,
+        "scrollWidth": 390
+      }
+    }
+  },
+  {
+    "name": "first-paint invalid",
+    "status": "PASS",
+    "data": {
+      "scenario": {
+        "name": "invalid",
+        "saved": "bad",
+        "os": "dark",
+        "expected": "light"
+      },
+      "early": {
+        "theme": {
+          "mode": "light",
+          "resolved": "light"
+        },
+        "dark": false,
+        "background": "rgb(238, 241, 245)",
+        "scheme": "light",
+        "meta": "#eef1f5",
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "app": {
+        "theme": {
+          "mode": "light",
+          "resolved": "light"
+        },
+        "dark": false,
+        "background": "rgb(238, 241, 245)",
+        "scheme": "light",
+        "meta": "#eef1f5",
+        "width": 390,
+        "scrollWidth": 390
+      }
+    }
+  },
+  {
+    "name": "first-paint read-throws",
+    "status": "PASS",
+    "data": {
+      "scenario": {
+        "name": "read-throws",
+        "saved": "dark",
+        "os": "dark",
+        "fault": "read",
+        "expected": "light"
+      },
+      "early": {
+        "theme": {
+          "mode": "light",
+          "resolved": "light"
+        },
+        "dark": false,
+        "background": "rgb(238, 241, 245)",
+        "scheme": "light",
+        "meta": "#eef1f5",
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "app": {
+        "theme": {
+          "mode": "light",
+          "resolved": "light"
+        },
+        "dark": false,
+        "background": "rgb(238, 241, 245)",
+        "scheme": "light",
+        "meta": "#eef1f5",
+        "width": 390,
+        "scrollWidth": 390
+      }
+    }
+  },
+  {
+    "name": "first-paint system-unavailable",
+    "status": "PASS",
+    "data": {
+      "scenario": {
+        "name": "system-unavailable",
+        "saved": "system",
+        "os": "dark",
+        "fault": "media",
+        "expected": "light"
+      },
+      "early": {
+        "theme": {
+          "mode": "system",
+          "resolved": "light"
+        },
+        "dark": false,
+        "background": "rgb(238, 241, 245)",
+        "scheme": "light",
+        "meta": "#eef1f5",
+        "width": 390,
+        "scrollWidth": 390
+      },
+      "app": {
+        "theme": {
+          "mode": "system",
+          "resolved": "light"
+        },
+        "dark": false,
+        "background": "rgb(238, 241, 245)",
+        "scheme": "light",
+        "meta": "#eef1f5",
+        "width": 390,
+        "scrollWidth": 390
+      }
+    }
+  },
+  {
+    "name": "auth geometry, invalid, focus and Alert light",
+    "status": "PASS",
+    "data": {
+      "invalid": [
+        {
+          "tag": "BUTTON",
+          "id": "base-ui-_r_0_",
+          "role": "combobox",
+          "type": "button",
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 120.453125
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_0_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 99.25,
+          "width": 318
+        },
+        {
+          "tag": "INPUT",
+          "id": "sign-in-email",
+          "role": null,
+          "type": "email",
+          "name": "E-mail adresa*",
+          "required": true,
+          "invalid": "true",
+          "described": "sign-in-email-error",
+          "descriptions": [
+            {
+              "id": "sign-in-email-error",
+              "exists": true,
+              "text": "Unesite e-mail adresu."
+            }
+          ],
+          "height": 44,
+          "width": 318,
+          "autocomplete": "username"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 99.25,
+          "width": 318
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 318
+        },
+        {
+          "tag": "INPUT",
+          "id": "sign-in-password",
+          "role": null,
+          "type": "password",
+          "name": "Lozinka*",
+          "required": true,
+          "invalid": "true",
+          "described": "sign-in-password-error",
+          "descriptions": [
+            {
+              "id": "sign-in-password-error",
+              "exists": true,
+              "text": "Unesite lozinku."
+            }
+          ],
+          "height": 44,
+          "width": 274,
+          "autocomplete": "current-password"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 44
+        }
+      ],
+      "geometry": [
+        {
+          "id": "sign-in-email",
+          "h": 44,
+          "outline": "2px",
+          "offset": "2px",
+          "color": "rgb(31, 42, 62)",
+          "background": "rgb(246, 248, 251)",
+          "border": "rgb(135, 85, 96)"
+        },
+        {
+          "id": "sign-in-password",
+          "h": 44,
+          "outline": "3px",
+          "offset": "0px",
+          "color": "rgb(15, 23, 42)",
+          "background": "rgb(246, 248, 251)",
+          "border": "rgb(15, 23, 42)"
+        }
+      ],
+      "recovery": {
+        "x": 36,
+        "y": 660,
+        "width": 318,
+        "height": 44
+      },
+      "alert": {
+        "role": "alert",
+        "live": "polite",
+        "focused": true,
+        "bg": "rgb(254, 226, 226)",
+        "color": "rgb(153, 27, 27)"
+      }
+    }
+  },
+  {
+    "name": "auth geometry, invalid, focus and Alert dark",
+    "status": "PASS",
+    "data": {
+      "invalid": [
+        {
+          "tag": "BUTTON",
+          "id": "base-ui-_r_0_",
+          "role": "combobox",
+          "type": "button",
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 115.984375
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_0_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 99.25,
+          "width": 318
+        },
+        {
+          "tag": "INPUT",
+          "id": "sign-in-email",
+          "role": null,
+          "type": "email",
+          "name": "E-mail adresa*",
+          "required": true,
+          "invalid": "true",
+          "described": "sign-in-email-error",
+          "descriptions": [
+            {
+              "id": "sign-in-email-error",
+              "exists": true,
+              "text": "Unesite e-mail adresu."
+            }
+          ],
+          "height": 44,
+          "width": 318,
+          "autocomplete": "username"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 99.25,
+          "width": 318
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 318
+        },
+        {
+          "tag": "INPUT",
+          "id": "sign-in-password",
+          "role": null,
+          "type": "password",
+          "name": "Lozinka*",
+          "required": true,
+          "invalid": "true",
+          "described": "sign-in-password-error",
+          "descriptions": [
+            {
+              "id": "sign-in-password-error",
+              "exists": true,
+              "text": "Unesite lozinku."
+            }
+          ],
+          "height": 44,
+          "width": 274,
+          "autocomplete": "current-password"
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 44
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 0,
+          "width": 0
+        }
+      ],
+      "geometry": [
+        {
+          "id": "sign-in-email",
+          "h": 44,
+          "outline": "2px",
+          "offset": "2px",
+          "color": "rgb(241, 245, 249)",
+          "background": "rgb(19, 29, 49)",
+          "border": "rgb(176, 144, 162)"
+        },
+        {
+          "id": "sign-in-password",
+          "h": 44,
+          "outline": "3px",
+          "offset": "0px",
+          "color": "rgb(241, 245, 249)",
+          "background": "rgb(19, 29, 49)",
+          "border": "rgb(241, 245, 249)"
+        }
+      ],
+      "recovery": {
+        "x": 36,
+        "y": 660,
+        "width": 318,
+        "height": 44
+      },
+      "alert": {
+        "role": "alert",
+        "live": "polite",
+        "focused": true,
+        "bg": "rgb(76, 5, 25)",
+        "color": "rgb(253, 164, 175)"
+      }
+    }
+  },
+  {
+    "name": "invitation validation light",
+    "status": "PASS",
+    "data": [
+      {
+        "tag": "BUTTON",
+        "id": "base-ui-_r_0_",
+        "role": "combobox",
+        "type": "button",
+        "name": "",
+        "required": null,
+        "invalid": null,
+        "described": null,
+        "descriptions": [],
+        "height": 44,
+        "width": 120.453125
+      },
+      {
+        "tag": "INPUT",
+        "id": "base-ui-_r_0_-hidden-input",
+        "role": null,
+        "type": null,
+        "name": "",
+        "required": null,
+        "invalid": null,
+        "described": null,
+        "descriptions": [],
+        "height": 1,
+        "width": 1,
+        "autocomplete": ""
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "role": "group",
+        "type": null,
+        "name": "",
+        "required": null,
+        "invalid": null,
+        "described": null,
+        "descriptions": [],
+        "height": 99.25,
+        "width": 318
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "role": "group",
+        "type": null,
+        "name": "",
+        "required": null,
+        "invalid": null,
+        "described": null,
+        "descriptions": [],
+        "height": 44,
+        "width": 318
+      },
+      {
+        "tag": "INPUT",
+        "id": "invite-password",
+        "role": null,
+        "type": "password",
+        "name": "Nova lozinka*",
+        "required": true,
+        "invalid": "true",
+        "described": "invite-password-error",
+        "descriptions": [
+          {
+            "id": "invite-password-error",
+            "exists": true,
+            "text": "Lozinka mora imati najmanje 8 znakova."
+          }
+        ],
+        "height": 44,
+        "width": 274,
+        "autocomplete": "new-password"
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "role": "group",
+        "type": null,
+        "name": "",
+        "required": null,
+        "invalid": null,
+        "described": null,
+        "descriptions": [],
+        "height": 44,
+        "width": 44
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "role": "group",
+        "type": null,
+        "name": "",
+        "required": null,
+        "invalid": null,
+        "described": null,
+        "descriptions": [],
+        "height": 99.25,
+        "width": 318
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "role": "group",
+        "type": null,
+        "name": "",
+        "required": null,
+        "invalid": null,
+        "described": null,
+        "descriptions": [],
+        "height": 44,
+        "width": 318
+      },
+      {
+        "tag": "INPUT",
+        "id": "invite-confirmPassword",
+        "role": null,
+        "type": "password",
+        "name": "Potvrdite lozinku*",
+        "required": true,
+        "invalid": "true",
+        "described": "invite-confirmPassword-error",
+        "descriptions": [
+          {
+            "id": "invite-confirmPassword-error",
+            "exists": true,
+            "text": "Potvrda lozinke se ne podudara."
+          }
+        ],
+        "height": 44,
+        "width": 274,
+        "autocomplete": "new-password"
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "role": "group",
+        "type": null,
+        "name": "",
+        "required": null,
+        "invalid": null,
+        "described": null,
+        "descriptions": [],
+        "height": 44,
+        "width": 44
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "role": "group",
+        "type": null,
+        "name": "",
+        "required": null,
+        "invalid": null,
+        "described": null,
+        "descriptions": [],
+        "height": 0,
+        "width": 0
+      }
+    ]
+  },
+  {
+    "name": "invitation validation dark",
+    "status": "PASS",
+    "data": [
+      {
+        "tag": "BUTTON",
+        "id": "base-ui-_r_0_",
+        "role": "combobox",
+        "type": "button",
+        "name": "",
+        "required": null,
+        "invalid": null,
+        "described": null,
+        "descriptions": [],
+        "height": 44,
+        "width": 115.984375
+      },
+      {
+        "tag": "INPUT",
+        "id": "base-ui-_r_0_-hidden-input",
+        "role": null,
+        "type": null,
+        "name": "",
+        "required": null,
+        "invalid": null,
+        "described": null,
+        "descriptions": [],
+        "height": 1,
+        "width": 1,
+        "autocomplete": ""
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "role": "group",
+        "type": null,
+        "name": "",
+        "required": null,
+        "invalid": null,
+        "described": null,
+        "descriptions": [],
+        "height": 99.25,
+        "width": 318
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "role": "group",
+        "type": null,
+        "name": "",
+        "required": null,
+        "invalid": null,
+        "described": null,
+        "descriptions": [],
+        "height": 44,
+        "width": 318
+      },
+      {
+        "tag": "INPUT",
+        "id": "invite-password",
+        "role": null,
+        "type": "password",
+        "name": "Nova lozinka*",
+        "required": true,
+        "invalid": "true",
+        "described": "invite-password-error",
+        "descriptions": [
+          {
+            "id": "invite-password-error",
+            "exists": true,
+            "text": "Lozinka mora imati najmanje 8 znakova."
+          }
+        ],
+        "height": 44,
+        "width": 274,
+        "autocomplete": "new-password"
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "role": "group",
+        "type": null,
+        "name": "",
+        "required": null,
+        "invalid": null,
+        "described": null,
+        "descriptions": [],
+        "height": 44,
+        "width": 44
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "role": "group",
+        "type": null,
+        "name": "",
+        "required": null,
+        "invalid": null,
+        "described": null,
+        "descriptions": [],
+        "height": 99.25,
+        "width": 318
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "role": "group",
+        "type": null,
+        "name": "",
+        "required": null,
+        "invalid": null,
+        "described": null,
+        "descriptions": [],
+        "height": 44,
+        "width": 318
+      },
+      {
+        "tag": "INPUT",
+        "id": "invite-confirmPassword",
+        "role": null,
+        "type": "password",
+        "name": "Potvrdite lozinku*",
+        "required": true,
+        "invalid": "true",
+        "described": "invite-confirmPassword-error",
+        "descriptions": [
+          {
+            "id": "invite-confirmPassword-error",
+            "exists": true,
+            "text": "Potvrda lozinke se ne podudara."
+          }
+        ],
+        "height": 44,
+        "width": 274,
+        "autocomplete": "new-password"
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "role": "group",
+        "type": null,
+        "name": "",
+        "required": null,
+        "invalid": null,
+        "described": null,
+        "descriptions": [],
+        "height": 44,
+        "width": 44
+      },
+      {
+        "tag": "DIV",
+        "id": "",
+        "role": "group",
+        "type": null,
+        "name": "",
+        "required": null,
+        "invalid": null,
+        "described": null,
+        "descriptions": [],
+        "height": 0,
+        "width": 0
+      }
+    ]
+  },
+  {
+    "name": "forced colors and spacing auth",
+    "status": "PASS",
+    "data": {
+      "focus": {
+        "outline": "rgb(55, 0, 110) solid 2px",
+        "offset": "2px"
+      },
+      "appearance": {
+        "theme": {
+          "mode": "dark",
+          "resolved": "dark"
+        },
+        "dark": true,
+        "background": "rgb(11, 19, 38)",
+        "scheme": "dark",
+        "meta": "#0b1326",
+        "width": 320,
+        "scrollWidth": 320
+      },
+      "pointer": {
+        "fine": true,
+        "coarse": false
+      }
+    }
+  },
+  {
+    "name": "real staff login and proxy",
+    "status": "PASS",
+    "data": {
+      "route": "/",
+      "appearance": {
+        "theme": {
+          "mode": "light",
+          "resolved": "light"
+        },
+        "dark": false,
+        "background": "rgb(238, 241, 245)",
+        "scheme": "light",
+        "meta": "#eef1f5",
+        "width": 1440,
+        "scrollWidth": 1440
+      },
+      "session": {
+        "status": 200,
+        "authenticated": true,
+        "role": "ADMIN"
+      }
+    }
+  },
+  {
+    "name": "staff initial inventory",
+    "status": "PASS",
+    "data": {
+      "snapshot": "Kontrolna ploča\nUtakmice\nGA provjera selekcije – GA protivnik\nOdigrana\nNacrt\nGA provjera selekcije – GA protivnik\n\nRezultat\n\n2\n:\n1\n\n01.12.2026. 17:00 · GA provjera takmičenja · GA\n\nUredi utakmicu\nArhiviraj\nPregled\nSastav\nStatistika\nGPS / Fizički podaci\nMediji\nRevizija\nStatistika\nNacrt\n\nNivo praćenja: Puni\n\nUredi statistiku\nKompletnost statistike\n80%\nx\n\nIgrači: 2/3 · Golmani: 2/2\n\nIgrači (uključujući golmane)\nGolmani (dodatno)\nIgrač\tGOL\tAST\tŽK\tCK\tUD\tUO\tPD\tUD\tKD\tDU\tOD\tNP\tIP\tZAL\tOL\tIL\n\n\nEmir Drugi golman\n\n90 min · Nedostaju podaci\n\n\t8\t—\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\n\n\nAmar Golman\n\n90 min · Kompletno\n\n\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\n\n\nDženan Šačić veoma dugo prezime za provjeru\n\n90 min · Kompletno\n\n\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0",
+      "buttons": [
+        "synthetic-admin@example.testAdministrator",
+        "Uredi utakmicu",
+        "Arhiviraj",
+        "Uredi statistiku",
+        "GOL",
+        "AST",
+        "ŽK",
+        "CK",
+        "UD",
+        "UO",
+        "PD",
+        "UD",
+        "KD",
+        "DU",
+        "OD",
+        "NP",
+        "IP",
+        "ZAL",
+        "OL",
+        "IL"
+      ],
+      "inputs": [
+        {
+          "tag": "BUTTON",
+          "id": "base-ui-_r_7_",
+          "role": "combobox",
+          "type": "button",
+          "name": "Odaberite sadržaj utakmice",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 0,
+          "width": 0
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_7_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 0,
+          "width": 0,
+          "autocomplete": ""
+        }
+      ]
+    }
+  },
+  {
+    "name": "browser page exceptions",
+    "status": "PASS",
+    "data": []
+  },
+  {
+    "name": "theme live system, explicit, two tabs and failed write",
+    "status": "PASS",
+    "data": {
+      "twoTabReload": true,
+      "systemLive": true,
+      "explicitIgnoresOS": true,
+      "failedWriteDocumentOnly": true
+    }
+  }
+]

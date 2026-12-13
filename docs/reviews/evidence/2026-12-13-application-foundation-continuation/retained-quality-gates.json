@@ -1,0 +1,29 @@
+{
+  "source": "Retained successful December 12 tool observations and checkpoint, application source unchanged during verification",
+  "commands": [
+    {
+      "command": "npm.cmd --prefix frontend run build",
+      "exit": 0
+    },
+    {
+      "command": "npm.cmd --prefix frontend run lint",
+      "exit": 0
+    },
+    {
+      "command": "npm.cmd --prefix frontend run format:check",
+      "exit": 0
+    },
+    {
+      "command": "npm.cmd --prefix frontend run test -- --configLoader runner",
+      "exit": 0,
+      "files": 7,
+      "passed": 28
+    }
+  ],
+  "prechange_baseline": {
+    "files": 5,
+    "passed": 24,
+    "failures": 0
+  },
+  "backend": "Retained spec 0003 campaign and independent resume"
+}

@@ -1,0 +1,36 @@
+{
+  "verified": true,
+  "native_masked_prompt_interrupt_recorded": true,
+  "operator_confirmed_no_password_entered": true,
+  "independent_query": "SELECT count(*) FROM staff_users; SELECT count(*) FROM staff_access_profiles;",
+  "scratch_counts_before": [
+    [
+      0
+    ],
+    [
+      0
+    ]
+  ],
+  "scratch_counts_after": [
+    [
+      0
+    ],
+    [
+      0
+    ]
+  ],
+  "development_counts_after": [
+    [
+      1
+    ],
+    [
+      1
+    ]
+  ],
+  "same_development_administrator": true,
+  "development_database_reset": false,
+  "verifier_interruption_after_cancellation": {
+    "function": "_wait_for_tstate_lock",
+    "line": 1169
+  }
+}

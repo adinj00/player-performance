@@ -54,7 +54,7 @@ Staff can manually record tracking level driven player and goalkeeper statistics
 
 **Done when:** the full player and goalkeeper statistics grid supports fast entry, clear field feedback, safe recovery from conflicts, protected unsaved work, and focused automated coverage.
 
-Reproduce the reported draft loss and missing field feedback. Use `/architect` if conflict recovery or navigation protection needs a durable decision before completion.
+The numeric field error associations reported as F5 passed the [foundation retest](../reviews/2026-12-08-application-foundation-verification.md#december-13-f5-repair-verification) in both statistics grids. The remaining backlog covers relationship validation, conflict recovery, navigation protection for unsaved work and focused automated coverage. Use `/architect` if conflict recovery or navigation protection needs a durable decision before completion.
 
 - [x] Build the backend and the usable interface from legacy specs Units 33 and 36
 - [ ] Baseline it: `/check verify manual match statistics`

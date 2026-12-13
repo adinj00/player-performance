@@ -9,10 +9,20 @@ using PlayerPerformance.Infrastructure.Identity;
 using PlayerPerformance.Api.Authorization;
 using PlayerPerformance.Infrastructure.Teams;
 using System.Text.Json.Serialization;
+using Microsoft.EntityFrameworkCore;
+using PlayerPerformance.Infrastructure.Persistence;
 
-var builder = WebApplication.CreateBuilder(args);
+var bootstrapFromStdin = args.Contains(LocalBootstrap.Switch, StringComparer.Ordinal);
+var builder = WebApplication.CreateBuilder(args.Where(arg => arg != LocalBootstrap.Switch).ToArray());
 
-builder.Configuration.AddLocalDotEnvIfPresent(builder.Environment.ContentRootPath, builder.Environment);
+LocalConfiguration.ValidateEnvironmentSelectors(builder.Environment);
+LocalConfiguration.ValidateProtectedArguments(args, builder.Environment);
+LocalConfiguration.ValidateBootstrapProviders(builder.Configuration);
+if (builder.Environment.IsDevelopment())
+    LocalConfiguration.ValidateDatabase(builder.Configuration);
+else if (bootstrapFromStdin)
+    throw new InvalidOperationException("Local bootstrap requires Development.");
+var localBootstrap = bootstrapFromStdin ? new LocalBootstrap() : null;
 builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
 builder.Logging.AddDebug();
@@ -31,6 +41,8 @@ builder.Services
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration, builder.Environment);
+if (localBootstrap is not null)
+    builder.Services.AddSingleton<Microsoft.Extensions.Options.IOptions<FirstAdminBootstrapOptions>>(localBootstrap);
 builder.Services.AddProductionConfiguration(builder.Configuration, builder.Environment);
 builder.Services.AddApiAuthentication(builder.Environment);
 builder.Services.AddApiCors(builder.Configuration, builder.Environment);
@@ -48,13 +60,28 @@ if (!app.Environment.IsDevelopment())
     app.UseHttpsRedirection();
 }
 
+if (app.Environment.IsDevelopment() || (app.Environment.IsEnvironment("Testing") && builder.Configuration.GetValue<bool>("PostgresDevelopment:Enabled")))
+{
+    await using var targetScope = app.Services.CreateAsyncScope();
+    var targetContext = targetScope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await targetContext.Database.OpenConnectionAsync();
+    if (app.Environment.IsDevelopment() && (await targetContext.Database.GetPendingMigrationsAsync()).Any())
+        throw new InvalidOperationException("Apply explicit PostgreSQL migrations before starting the API.");
+    await targetContext.Database.CloseConnectionAsync();
+}
+
+if (localBootstrap is not null)
+    await localBootstrap.ReadAsync();
+
 await app.Services.BootstrapFirstAdminAsync(app.Environment);
 await app.Services.InitializeTeamsAsync(app.Environment);
 
 app.UseApiExceptionHandling();
 app.UseApiStatusCodeProblemDetails();
 app.UseMiddleware<SecurityHeadersMiddleware>();
-if (deployment.IsSplitOrigin || app.Environment.IsDevelopment() || app.Environment.IsEnvironment("Testing")) app.UseCors(ApiCorsConstants.FrontendPolicyName);
+if ((!app.Environment.IsDevelopment() && !app.Environment.IsEnvironment("Testing") && deployment.IsSplitOrigin) ||
+    (app.Environment.IsEnvironment("Testing") && !string.IsNullOrWhiteSpace(builder.Configuration["PlayerPerformance:FrontendOrigin"])))
+    app.UseCors(ApiCorsConstants.FrontendPolicyName);
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseMiddleware<PasswordChangeRequiredMiddleware>();

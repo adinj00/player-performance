@@ -64,7 +64,7 @@ export function MediaLinksSection({
   return (
     <section className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-heading text-xl">{title}</h2>
+        <h2 className="text-lg leading-[1.625rem] font-semibold">{title}</h2>
         <Button
           nativeButton={false}
           variant="outline"

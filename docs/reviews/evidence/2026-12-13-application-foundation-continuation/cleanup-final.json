@@ -1,0 +1,47 @@
+{
+  "projects": [
+    {
+      "Name": "barbershop-project",
+      "Status": "exited(4)",
+      "ConfigFiles": "USER_PROFILE\\Documents\\GitHub\\barbershop-project\\docker-compose.yml"
+    },
+    {
+      "Name": "investor-portal",
+      "Status": "exited(1)",
+      "ConfigFiles": "USER_PROFILE\\Documents\\GitHub\\investor-portal\\docker-compose.yml,USER_PROFILE\\Documents\\GitHub\\investor-portal\\web\\.local\\docker-compose.ports.yml"
+    },
+    {
+      "Name": "player-performance",
+      "Status": "exited(1)",
+      "ConfigFiles": "REPO_ROOT\\compose.yaml"
+    },
+    {
+      "Name": "scratch-run-09",
+      "Status": "exited(1)",
+      "ConfigFiles": "REPO_ROOT\\compose.yaml"
+    }
+  ],
+  "removed": [
+    {
+      "project": "scratch-run-06",
+      "cleanup_exit": 0,
+      "remaining_resources": {
+        "container": "",
+        "network": "",
+        "volume": ""
+      }
+    },
+    {
+      "project": "scratch-run-13",
+      "cleanup_exit": 0,
+      "remaining_resources": {
+        "container": "",
+        "network": "",
+        "volume": ""
+      }
+    }
+  ],
+  "retained_disposable": "scratch-run-09",
+  "retained_state": "stopped",
+  "scope": "Only receipt owned disposable projects received lifecycle operations. Development and unrelated projects preserved."
+}

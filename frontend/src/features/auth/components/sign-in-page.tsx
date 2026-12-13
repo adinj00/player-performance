@@ -1,5 +1,4 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -8,9 +7,14 @@ import { z } from "zod";
 import { routePaths } from "@/app/route-paths";
 import { FormErrorSummary } from "@/components/common/form-error-summary";
 import { FormFieldMessage } from "@/components/common/form-field-message";
-import { Button } from "@/components/ui/button";
+import { Field, FieldLabel } from "@/components/ui/field";
+import { RequiredFieldsNote } from "@/components/common/required-fields-note";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { Input } from "@/components/ui/input";
 import { getSignInErrorMessage } from "@/features/auth/auth-error-messages";
 import { AuthPageShell } from "@/features/auth/components/auth-page-shell";
+import { PasswordInput } from "@/features/auth/components/password-input";
 import { useLogin } from "@/features/auth/hooks/use-auth-mutations";
 import { resolveSafeReturnPath } from "@/features/auth/route-decisions";
 
@@ -30,7 +34,6 @@ export function SignInPage() {
   const location = useLocation();
   const loginMutation = useLogin();
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const form = useForm<SignInValues>({
     resolver: zodResolver(signInSchema),
     defaultValues: { email: "", password: "" },
@@ -69,19 +72,17 @@ export function SignInPage() {
         noValidate
       >
         <FormErrorSummary errors={submitError} />
+        <RequiredFieldsNote />
 
-        <div className="flex flex-col gap-2">
-          <label
-            className="text-foreground text-sm font-medium"
-            htmlFor="sign-in-email"
-          >
+        <Field data-invalid={Boolean(form.formState.errors.email)}>
+          <FieldLabel htmlFor="sign-in-email" required>
             E-mail adresa
-          </label>
-          <input
+          </FieldLabel>
+          <Input
             id="sign-in-email"
+            required
             type="email"
             autoComplete="username"
-            className="border-input bg-background text-foreground focus-visible:border-ring focus-visible:ring-ring/50 h-11 rounded-lg border px-3 text-sm outline-none focus-visible:ring-2"
             aria-invalid={Boolean(form.formState.errors.email)}
             aria-describedby={
               form.formState.errors.email ? "sign-in-email-error" : undefined
@@ -89,64 +90,45 @@ export function SignInPage() {
             disabled={loginMutation.isPending}
             {...form.register("email")}
           />
-          <div id="sign-in-email-error">
-            <FormFieldMessage error={form.formState.errors.email} />
-          </div>
-        </div>
+          <FormFieldMessage
+            id="sign-in-email-error"
+            error={form.formState.errors.email}
+          />
+        </Field>
 
-        <div className="flex flex-col gap-2">
-          <label
-            className="text-foreground text-sm font-medium"
-            htmlFor="sign-in-password"
-          >
+        <Field data-invalid={Boolean(form.formState.errors.password)}>
+          <FieldLabel htmlFor="sign-in-password" required>
             Lozinka
-          </label>
-          <div className="relative">
-            <input
-              id="sign-in-password"
-              type={isPasswordVisible ? "text" : "password"}
-              autoComplete="current-password"
-              className="border-input bg-background text-foreground focus-visible:border-ring focus-visible:ring-ring/50 h-11 w-full rounded-lg border px-3 pr-11 text-sm outline-none focus-visible:ring-2"
-              aria-invalid={Boolean(form.formState.errors.password)}
-              aria-describedby={
-                form.formState.errors.password
-                  ? "sign-in-password-error"
-                  : undefined
-              }
-              disabled={loginMutation.isPending}
-              {...form.register("password")}
-            />
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              className="absolute top-1/2 right-1 -translate-y-1/2"
-              aria-label={
-                isPasswordVisible ? "Sakrij lozinku" : "Prikaži lozinku"
-              }
-              aria-pressed={isPasswordVisible}
-              disabled={loginMutation.isPending}
-              onClick={() => setIsPasswordVisible((visible) => !visible)}
-            >
-              {isPasswordVisible ? (
-                <EyeOff aria-hidden="true" />
-              ) : (
-                <Eye aria-hidden="true" />
-              )}
-            </Button>
-          </div>
-          <div id="sign-in-password-error">
-            <FormFieldMessage error={form.formState.errors.password} />
-          </div>
-        </div>
+          </FieldLabel>
+          <PasswordInput
+            id="sign-in-password"
+            required
+            autoComplete="current-password"
+            aria-invalid={Boolean(form.formState.errors.password)}
+            aria-describedby={
+              form.formState.errors.password
+                ? "sign-in-password-error"
+                : undefined
+            }
+            disabled={loginMutation.isPending}
+            registration={form.register("password")}
+          />
+          <FormFieldMessage
+            id="sign-in-password-error"
+            error={form.formState.errors.password}
+          />
+        </Field>
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <Button type="submit" disabled={loginMutation.isPending}>
-            {loginMutation.isPending ? "Prijava..." : "Prijavi se"}
+            {loginMutation.isPending ? "Prijava…" : "Prijavi se"}
           </Button>
           <Link
             to={routePaths.forgotPassword}
-            className="text-primary text-sm underline-offset-4 hover:underline"
+            className={cn(
+              buttonVariants({ variant: "link" }),
+              "px-0 underline",
+            )}
           >
             Zaboravljena lozinka
           </Link>

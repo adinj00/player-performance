@@ -1,6 +1,5 @@
 import { getCsrf } from "@/features/auth/api/auth-api";
 import { apiRequest } from "@/lib/api/api-client";
-import { getRequiredApiBaseUrl } from "@/lib/env";
 import type {
   MediaCapabilities,
   MediaCategory,
@@ -89,7 +88,7 @@ export const mediaApi = {
       );
       body.append("file", file, file.name);
       const request = new XMLHttpRequest();
-      request.open("POST", `${getRequiredApiBaseUrl()}/api/media/assets`);
+      request.open("POST", "/api/media/assets");
       request.withCredentials = true;
       request.setRequestHeader(csrf.headerName, csrf.token);
       request.upload.onprogress = (event) => {

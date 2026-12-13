@@ -1,0 +1,10 @@
+{
+  "console_buffer_observation_available": true,
+  "console": {
+    "real_terminal": true,
+    "native_windows_getwch_used": true,
+    "successful_password_absent_from_console": true
+  },
+  "PASS": false,
+  "error_type": "AssertionError"
+}

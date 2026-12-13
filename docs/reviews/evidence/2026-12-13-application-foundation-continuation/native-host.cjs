@@ -1,0 +1,3 @@
+const fs=require('fs'),path=require('path');
+const {chromium}=require('USER_PROFILE/AppData/Local/npm-cache/_npx/31e32ef8478fbf80/node_modules/playwright');
+(async()=>{const b=await chromium.launch({channel:'msedge',headless:false,args:['--window-size=1440,1000','--remote-debugging-port=9224']});const c=await b.newContext({viewport:null}),p=await c.newPage();await p.goto('http://localhost:5173/sign-in');await p.waitForLoadState('networkidle');await p.evaluate(()=>document.title='Foundation native zoom verification');console.log('Dedicated native window ready');while(!fs.existsSync(path.join(__dirname,'native-stop'))){await p.waitForTimeout(500)}await b.close()})().catch(e=>{console.error(e.message);process.exitCode=1});

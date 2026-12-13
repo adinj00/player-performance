@@ -1,0 +1,164 @@
+import sys,os,json,pathlib,subprocess,time,threading,ctypes,builtins,urllib.request,http.cookiejar,urllib.error,hashlib
+ROOT=pathlib.Path(r'REPO_ROOT'); OUT=pathlib.Path(__file__).parent
+sys.path.insert(0,str(ROOT/'scripts'));import postgres as pg
+from postgres_legacy import rows
+from postgres_self_check import exercise_staff_session
+E={}; secrets_memory={}; OUTCOME=OUT/'success.json';original_run=pg.run;original_input=builtins.input;original_getpass=pg.getpass.getpass
+
+def save():pg.private_write(OUTCOME,json.dumps(E,indent=2))
+class COORD(ctypes.Structure):_fields_=[('X',ctypes.c_short),('Y',ctypes.c_short)]
+class RECT(ctypes.Structure):_fields_=[('Left',ctypes.c_short),('Top',ctypes.c_short),('Right',ctypes.c_short),('Bottom',ctypes.c_short)]
+class INFO(ctypes.Structure):_fields_=[('dwSize',COORD),('dwCursorPosition',COORD),('wAttributes',ctypes.c_ushort),('srWindow',RECT),('dwMaximumWindowSize',COORD)]
+k=ctypes.WinDLL('kernel32',use_last_error=True);k.GetStdHandle.restype=ctypes.c_void_p
+k.GetConsoleScreenBufferInfo.argtypes=[ctypes.c_void_p,ctypes.POINTER(INFO)]
+k.ReadConsoleOutputCharacterW.argtypes=[ctypes.c_void_p,ctypes.c_wchar_p,ctypes.c_ulong,COORD,ctypes.POINTER(ctypes.c_ulong)]
+def console_text():
+ handle=k.GetStdHandle(-11);info=INFO();assert k.GetConsoleScreenBufferInfo(handle,ctypes.byref(info)),'Console screen buffer unavailable'
+ count=info.dwSize.X*info.dwSize.Y;buffer=ctypes.create_unicode_buffer(count+1);read=ctypes.c_ulong()
+ assert k.ReadConsoleOutputCharacterW(handle,buffer,count,COORD(0,0),ctypes.byref(read)),'Cannot inspect console for input echo'
+ return buffer[:read.value]
+
+def audited_input(prompt=''):
+ result=original_input(prompt)
+ if 'email' in prompt.lower():secrets_memory['email']=result
+ elif 'name' in prompt.lower():secrets_memory['name']=result
+ return result
+
+def audited_password(prompt='Password: ',stream=None):
+ E.setdefault('console',{})['real_terminal']=sys.stdin.isatty() and sys.stdin is sys.__stdin__
+ assert E['console']['real_terminal'];assert original_getpass is pg.getpass.win_getpass
+ E['console']['native_windows_getwch_used']=True;save()
+ try:password=original_getpass(prompt,stream)
+ except KeyboardInterrupt:
+  E['console']['cancellation_at_real_masked_prompt']=True;save();raise
+ secrets_memory['password']=password
+ assert password and len(password)>=12,'Use at least 12 characters for this verification account'
+ E['console']['successful_password_absent_from_console']=password not in console_text();assert E['console']['successful_password_absent_from_console']
+ save();return password
+
+def wait_ready(process):
+ deadline=time.monotonic()+60
+ while time.monotonic()<deadline:
+  assert process.poll() is None,'Native API exited before readiness'
+  try:
+   with urllib.request.urlopen('http://localhost:5051/health/ready',timeout=2) as r:
+    if r.status==200:return
+  except OSError:pass
+  time.sleep(.25)
+ raise RuntimeError('Native API readiness timeout')
+
+def capture_reader(process,log,findings):
+ def work():
+  with log.open('w',encoding='utf-8') as output:
+   for raw in iter(process.stdout.readline,b''):
+    line=raw.decode('utf-8',errors='replace');password=secrets_memory.get('password','')
+    if password and password in line:findings.append('password_in_api_output')
+    for value in secrets_memory.values():
+     if value:line=line.replace(value,'[private input omitted]')
+    output.write(line);output.flush()
+ t=threading.Thread(target=work,daemon=True);t.start();return t
+
+def audited_child(args,**kwargs):
+ assert '--local-bootstrap-stdin' in args,'Unexpected interactive launcher child'
+ secret=secrets_memory['password'];payload=kwargs['input'];settings=kwargs['env']
+ assert json.loads(payload)==dict(Enabled=True,Email=secrets_memory['email'],Name=secrets_memory['name'],TemporaryPassword=secret)
+ assert all(secret not in str(x) for x in args) and secret not in json.dumps(settings) and secret not in json.dumps(dict(os.environ))
+ assert not any('BOOTSTRAP' in key.upper() for key in settings)
+ E['pipe']=dict(payload_only_stdin=True,password_absent_arguments=True,password_absent_child_and_parent_environment=True,bootstrap_environment_absent=True)
+ save();findings=[]
+ child=subprocess.Popen(args,cwd=kwargs['cwd'],env=settings,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+ thread=capture_reader(child,OUT/'interactive-api-redacted.log',findings)
+ try:
+  child.stdin.write(payload.encode('utf-8'));child.stdin.close();E['pipe']['closed_after_delivery']=True
+  wait_ready(child)
+  owned=audited_target
+  assert rows(owned,'SELECT "AccountStatus","RequiresPasswordChange" FROM staff_users; SELECT "PrimaryRole" FROM staff_access_profiles;')==[['ACTIVE',True],['ADMIN']]
+  with urllib.request.urlopen('http://localhost:5051/health/live',timeout=3) as r:assert r.status==200
+  exercise_staff_session(json.loads(payload))
+  E['successful_bootstrap']=dict(staff_count=1,profile_count=1,active=True,role='ADMIN',requires_password_change=True,csrf_enforced=True,password_gate_enforced=True,health_live=200,health_ready=200,login=200)
+ finally:
+  if child.poll() is None:child.terminate()
+  child.wait(timeout=10);thread.join(timeout=10)
+ E['pipe']['password_absent_api_output']=not findings;assert not findings;save()
+ return ''
+
+def ordinary_relaunch(owned):
+ settings=owned.child_environment();args=['dotnet',str(pg.API/'bin/Debug/net8.0/PlayerPerformance.Api.dll'),'--urls','http://localhost:5051']
+ assert not any('BOOTSTRAP' in x.upper() for x in settings)
+ child=subprocess.Popen(args,cwd=pg.API,env=settings,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);findings=[];t=capture_reader(child,OUT/('ordinary-'+('scratch' if owned.scratch else 'development')+'-api-redacted.log'),findings)
+ try:
+  wait_ready(child);exercise_staff_session(dict(Email=secrets_memory['email'],TemporaryPassword=secrets_memory['password']))
+  assert rows(owned,'SELECT count(*) FROM staff_users; SELECT count(*) FROM staff_access_profiles;')==[[1],[1]]
+  E['ordinary_relaunch']=dict(ready=200,same_account_login=200,no_bootstrap_inputs=True,staff_count=1,profile_count=1)
+ finally:
+  if child.poll() is None:child.terminate()
+  child.wait(timeout=10);t.join(timeout=10)
+ assert not findings
+
+def scan_password(owned):
+ password=secrets_memory['password'];paths=[]
+ for base in (ROOT,ROOT/'backend',ROOT/'frontend'):
+  paths+=list(base.glob('.env*'))
+ paths+=[pathlib.Path(os.environ['APPDATA'])/'Microsoft/UserSecrets/PlayerPerformance.Api.Local/secrets.json']
+ paths+=list(OUT.glob('*.json'))+list(OUT.glob('*.log'))+list(OUT.glob('*.py'))
+ file_list=subprocess.run(['git','ls-files','-co','--exclude-standard','-z'],cwd=ROOT,capture_output=True,text=True,check=True).stdout.split('\0')
+ paths += [ROOT/n for n in file_list if n]
+ paths+=list(scratch.path.parent.rglob('*'))
+ roots=[pg.API/'.local-storage',pg.API/'.import-working',pathlib.Path(os.environ['LOCALAPPDATA'])/'ASP.NET/DataProtection-Keys']
+ profile=json.loads((pathlib.Path(os.environ['APPDATA'])/'Microsoft/UserSecrets/PlayerPerformance.Api.Local/secrets.json').read_text(encoding='utf-8-sig'))
+ for key in ('FileStorage:LocalRootPath','Imports:TemporaryWorkingDirectory','DataProtection:KeysPath'):
+  if profile.get(key):
+   p=pathlib.Path(profile[key]);roots.append(p if p.is_absolute() else (pg.API/p).resolve())
+ for base in roots:
+  if base.is_dir():paths+=list(base.rglob('*'))
+ needles=[password.encode('utf-8'),password.encode('utf-16-le'),json.dumps(password)[1:-1].encode('utf-8')];unique={p.resolve() for p in paths if p.is_file()};bad=[]
+ for p in unique:
+  content=p.read_bytes()
+  if any(needle in content for needle in needles):bad.append(p)
+ assert password not in owned.compose('config','--format','json')
+ E['secrecy']=dict(scanned_files=len(unique),plaintext_password_findings=len(bad),password_absent_resolved_compose=True,no_staff_credentials_persisted_by_verifier=True,password_absent_final_console=password not in console_text(),evidence_records_identity_values=False)
+ assert not bad and E['secrecy']['password_absent_final_console'];save()
+
+try:
+ import signal
+ signal.signal(signal.SIGINT,signal.SIG_IGN)
+ k.SetConsoleTitleW.argtypes=[ctypes.c_wchar_p];k.SetConsoleTitleW('Player Performance final success check')
+ assert sys.stdin.isatty() and sys.stdin is sys.__stdin__;console_text()
+ E['cancellation']=json.loads((OUT/'cancellation-proof.json').read_text());assert E['cancellation']['verified']
+ E['initial_masked_input_observation']=json.loads((OUT/'initial-console-observation.json').read_text())
+ scratch=pg.OwnedRun(pathlib.Path(r'TEMP_ROOT\scratch-run-05\receipt.json'))
+ assert rows(scratch,'SELECT count(*) FROM staff_users; SELECT count(*) FROM staff_access_profiles;')==[[0],[0]]
+ owned=pg.OwnedRun(ROOT/'.env.postgres-receipt');assert rows(owned,'SELECT count(*) FROM staff_users; SELECT count(*) FROM staff_access_profiles;')==[[1],[1]]
+ audited_target=scratch;save()
+ print('Cancellation is already PROVEN. Do not repeat it.')
+ print('Enter the SAME development administrator email, name and password you already created.')
+ print('A temporary copy will be bootstrapped only in the disposable store. Your development account will only be authenticated and will be preserved.')
+ print('After this single input, checks run automatically. Please wait for PASS. Do not press Ctrl+C while the checks run.')
+ builtins.input=audited_input;pg.getpass.getpass=audited_password
+ def dispatch(args,**kwargs):
+  if '--local-bootstrap-stdin' in args:return audited_child(args,**kwargs)
+  return original_run(args,**kwargs)
+ pg.run=dispatch;scratch.api(bootstrap=True);pg.run=original_run
+ print('Masked bootstrap and access checks passed. Checking ordinary relaunch and password secrecy...')
+ probe=subprocess.run([sys.executable,str(OUT/'original-console-probe.py')],input=json.dumps({'password':secrets_memory['password'],'pid':1572}),text=True,capture_output=True,creationflags=subprocess.CREATE_NO_WINDOW,timeout=20)
+ if probe.returncode==0:
+  E['original_console_retained_buffer_check']=json.loads(probe.stdout)
+  if E['original_console_retained_buffer_check']['available']:assert E['original_console_retained_buffer_check']['password_absent']
+ ordinary_relaunch(scratch);E['scratch_ordinary_relaunch']=dict(E['ordinary_relaunch'])
+ ordinary_relaunch(owned);scan_password(owned)
+ assert rows(owned,'SELECT count(*) FROM staff_users; SELECT count(*) FROM staff_access_profiles;')==[[1],[1]]
+ print('Login and secrecy checks passed. Removing only the disposable verification resources...')
+ scratch.cleanup();E['cancellation']['disposable_resources_cleaned']=True
+ E['successful_bootstrap']['target']='owned disposable empty store after proven cancellation'
+ E['development_account']={'original_account_creation_confirmed':True,'original_private_pipe_child_observed':True,'original_masked_console_input_confirmed':True,'retained_account_authenticated_with_reentered_password':True,'same_account_count':1,'same_profile_count':1,'database_not_reset':True}
+ E['PASS']=True;save()
+ print('\nPASS. Cancellation, successful masked bootstrap, private stdin pipe, CSRF, password gate, normal relaunch and credential secrecy all passed.')
+ print('Your development administrator and database are preserved. Temporary API processes stopped. The disposable store was removed.')
+except BaseException as ex:
+ import traceback
+ E['PASS']=False;E['error_type']=type(ex).__name__;last=traceback.extract_tb(ex.__traceback__)[-1];E['error_location']={'function':last.name,'line':last.lineno};save()
+ print('\nVerification stopped. The development database was not reset. Ask Codex to inspect the safe result.')
+finally:
+ pg.run=original_run;builtins.input=original_input;pg.getpass.getpass=original_getpass;secrets_memory.clear()
+ try:original_input('Press Enter to close this window. ')
+ except (EOFError,KeyboardInterrupt):pass

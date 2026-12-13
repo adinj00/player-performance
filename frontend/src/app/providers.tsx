@@ -3,6 +3,7 @@ import type { PropsWithChildren } from "react";
 import { useState } from "react";
 
 import { Toaster } from "@/components/ui/sonner";
+import { useTheme } from "@/lib/theme";
 
 function createQueryClient() {
   return new QueryClient({
@@ -25,7 +26,12 @@ export function AppProviders({ children }: PropsWithChildren) {
   return (
     <QueryClientProvider client={queryClient}>
       {children}
-      <Toaster />
+      <ThemedToaster />
     </QueryClientProvider>
   );
+}
+
+function ThemedToaster() {
+  const { resolved } = useTheme();
+  return <Toaster theme={resolved} />;
 }

@@ -1,6 +1,8 @@
 import { AlertCircle } from "lucide-react";
 import { useEffect, useRef } from "react";
 
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+
 import {
   DEFAULT_FORM_ERROR_MESSAGE,
   normalizeFormErrors,
@@ -11,7 +13,7 @@ interface FormErrorSummaryProps {
 }
 
 export function FormErrorSummary({ errors }: FormErrorSummaryProps) {
-  const summaryRef = useRef<HTMLElement>(null);
+  const summaryRef = useRef<HTMLDivElement>(null);
   const normalizedErrors = normalizeFormErrors(errors);
   const summaryErrors =
     normalizedErrors.length > 0
@@ -31,32 +33,25 @@ export function FormErrorSummary({ errors }: FormErrorSummaryProps) {
   }
 
   return (
-    <section
+    <Alert
+      variant="destructive"
       aria-live="polite"
-      className="border-destructive/20 bg-destructive/10 rounded-xl border px-4 py-3"
       ref={summaryRef}
-      role="alert"
       tabIndex={-1}
     >
-      <div className="flex gap-3">
-        <div className="bg-destructive/15 text-destructive flex h-8 w-8 shrink-0 items-center justify-center rounded-lg">
-          <AlertCircle className="h-4 w-4" aria-hidden="true" />
-        </div>
-
-        <div className="min-w-0 space-y-2">
-          <p className="font-medium">Provjerite unesene podatke.</p>
-
-          {summaryErrors.length === 1 ? (
-            <p className="text-sm leading-6">{summaryErrors[0]}</p>
-          ) : (
-            <ul className="list-disc space-y-1 pl-5 text-sm leading-6">
-              {summaryErrors.map((error) => (
-                <li key={error}>{error}</li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </div>
-    </section>
+      <AlertCircle aria-hidden="true" />
+      <AlertTitle>Provjerite unesene podatke.</AlertTitle>
+      <AlertDescription className="min-w-0 wrap-anywhere">
+        {summaryErrors.length === 1 ? (
+          <p>{summaryErrors[0]}</p>
+        ) : (
+          <ul className="list-disc space-y-1 pl-5">
+            {summaryErrors.map((error) => (
+              <li key={error}>{error}</li>
+            ))}
+          </ul>
+        )}
+      </AlertDescription>
+    </Alert>
   );
 }

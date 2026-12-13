@@ -20,6 +20,8 @@ public class TestApplicationFactory : WebApplicationFactory<Program>
     private readonly string fileStorageRoot = Path.Combine(Path.GetTempPath(), "player-performance-integration-storage", Guid.NewGuid().ToString("N"));
 
     protected virtual bool UseInMemoryDatabase => false;
+    protected virtual string DatabaseConnection => "Host=127.0.0.1;Port=1;Database=player_performance_tests;Username=test_user;Password=test_password;Timeout=1;Command Timeout=1";
+    protected virtual string? PostgresTargetFile => null;
     public TestApplicationFactory()
     {
     }
@@ -29,7 +31,10 @@ public class TestApplicationFactory : WebApplicationFactory<Program>
         builder.UseEnvironment("Testing");
         builder.UseSetting("PlayerPerformance:ServiceName", "PlayerPerformance.Api.Tests");
         builder.UseSetting("PlayerPerformance:FrontendOrigin", "https://frontend.test");
-        builder.UseSetting("ConnectionStrings:DefaultConnection", "Host=127.0.0.1;Port=1;Database=player_performance_tests;Username=test_user;Password=test_password;Timeout=1;Command Timeout=1");
+        builder.UseSetting("ConnectionStrings:DefaultConnection", DatabaseConnection);
+        builder.UseSetting("PostgresDevelopment:Enabled", (PostgresTargetFile is not null).ToString());
+        if (PostgresTargetFile is not null)
+            builder.UseSetting("PLAYER_PERFORMANCE_POSTGRES_TARGET_FILE", PostgresTargetFile);
         builder.UseSetting("FileStorage:Provider", "Local");
         builder.UseSetting("FileStorage:LocalRootPath", fileStorageRoot);
         builder.UseSetting("FileStorage:MaxObjectSizeBytes", "1024");

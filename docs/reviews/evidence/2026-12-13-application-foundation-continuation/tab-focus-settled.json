@@ -1,0 +1,114 @@
+[
+  {
+    "name": "settled selected tab focus light",
+    "status": "PASS",
+    "data": {
+      "text": "Igrači (uključujući golmane)",
+      "role": "tab",
+      "color": "rgb(15, 23, 42)",
+      "bg": "rgb(120, 134, 155)",
+      "border": "rgba(0, 0, 0, 0)",
+      "borderWidth": "1px",
+      "outline": "rgb(15, 23, 42)",
+      "outlineWidth": "2px",
+      "offset": "-2px",
+      "shadow": "none",
+      "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "radius": "8px",
+      "rect": {
+        "x": 323,
+        "y": 621.5,
+        "width": 201.09375,
+        "height": 40,
+        "top": 621.5,
+        "right": 524.09375,
+        "bottom": 661.5,
+        "left": 323
+      },
+      "backgrounds": [
+        {
+          "tag": "DIV",
+          "bg": "rgb(242, 245, 249)"
+        },
+        {
+          "tag": "DIV",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "FORM",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "DIV",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "DIV",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "DIV",
+          "bg": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    }
+  },
+  {
+    "name": "settled selected tab focus dark",
+    "status": "PASS",
+    "data": {
+      "text": "Igrači (uključujući golmane)",
+      "role": "tab",
+      "color": "rgb(11, 19, 38)",
+      "bg": "rgb(111, 127, 151)",
+      "border": "rgba(0, 0, 0, 0)",
+      "borderWidth": "1px",
+      "outline": "rgb(241, 245, 249)",
+      "outlineWidth": "2px",
+      "offset": "-2px",
+      "shadow": "none",
+      "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+      "fontSize": "14px",
+      "lineHeight": "20px",
+      "radius": "8px",
+      "rect": {
+        "x": 323,
+        "y": 621.5,
+        "width": 201.09375,
+        "height": 40,
+        "top": 621.5,
+        "right": 524.09375,
+        "bottom": 661.5,
+        "left": 323
+      },
+      "backgrounds": [
+        {
+          "tag": "DIV",
+          "bg": "rgb(20, 31, 50)"
+        },
+        {
+          "tag": "DIV",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "FORM",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "DIV",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "DIV",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "tag": "DIV",
+          "bg": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    }
+  }
+]

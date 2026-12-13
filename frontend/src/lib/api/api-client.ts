@@ -1,5 +1,3 @@
-import { getRequiredApiBaseUrl } from "@/lib/env";
-
 import { ApiError, normalizeApiError } from "./api-errors";
 
 export interface ApiRequestOptions extends Omit<
@@ -11,14 +9,15 @@ export interface ApiRequestOptions extends Omit<
   json?: unknown;
 }
 
-function buildApiUrl(path: string): string {
-  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  return `${getRequiredApiBaseUrl()}${normalizedPath}`;
-}
-
 function hasJsonContentType(headers: Headers): boolean {
-  const contentType = headers.get("content-type");
-  return contentType !== null && contentType.includes("application/json");
+  const mediaType = headers
+    .get("content-type")
+    ?.split(";", 1)[0]
+    ?.trim()
+    .toLowerCase();
+  return (
+    mediaType === "application/json" || mediaType?.endsWith("+json") === true
+  );
 }
 
 async function parseResponseBody(response: Response): Promise<unknown> {
@@ -47,7 +46,7 @@ async function parseResponseBody(response: Response): Promise<unknown> {
 
 function createHeaders(headers?: HeadersInit): Headers {
   const requestHeaders = new Headers(headers);
-  requestHeaders.set("Accept", "application/json");
+  requestHeaders.set("Accept", "application/json, application/problem+json");
   return requestHeaders;
 }
 
@@ -73,7 +72,7 @@ export async function apiRequest<TResponse>(
   const headers = createHeaders(options.headers);
   const body = resolveBody(options, headers);
 
-  const response = await fetch(buildApiUrl(path), {
+  const response = await fetch(path, {
     ...options,
     body,
     credentials: options.credentials ?? "include",

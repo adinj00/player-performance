@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.Options;
+using PlayerPerformance.Infrastructure.Files;
 
 namespace PlayerPerformance.Api.Configuration;
 
@@ -38,14 +39,16 @@ internal static class ProductionServiceCollectionExtensions
         });
 
         var protection = configuration.GetSection(DataProtectionSettings.SectionName).Get<DataProtectionSettings>();
-        if (!string.IsNullOrWhiteSpace(protection?.ApplicationName) && !string.IsNullOrWhiteSpace(protection.KeysPath))
+        var dataProtection = services.AddDataProtection();
+        if (!string.IsNullOrWhiteSpace(protection?.ApplicationName))
+            dataProtection.SetApplicationName(protection.ApplicationName);
+        if (!string.IsNullOrWhiteSpace(protection?.KeysPath))
         {
-            services.AddDataProtection()
-                .SetApplicationName(protection.ApplicationName)
-                .PersistKeysToFileSystem(new DirectoryInfo(protection.KeysPath));
+            var keysPath = environment.IsDevelopment()
+                ? LocalPrivatePath.Resolve(protection.KeysPath, environment.ContentRootPath)
+                : protection.KeysPath;
+            dataProtection.PersistKeysToFileSystem(new DirectoryInfo(keysPath));
         }
-        else
-            services.AddDataProtection();
 
         return services;
     }

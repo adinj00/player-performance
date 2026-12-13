@@ -225,20 +225,89 @@ public sealed class AuthEndpointsTests : IClassFixture<IdentityTestApplicationFa
 
     private readonly TestApplicationFactory _factory;
 
-    private async Task<string> GetCsrfTokenAsync()
+    // Spec 0003 AC-6: valid credentials must not bypass the CSRF check.
+    [Theory]
+    [InlineData(null)]
+    [InlineData("invalid-token")]
+    public async Task PostLogin_ShouldRejectMissingOrInvalidCsrfHeader(string? header)
     {
-        using var response = await _client.GetAsync("/api/auth/csrf");
+        const string email = "csrf-check@example.com";
+        const string password = "Temporary!Pass123";
+        await using var factory = new IdentityTestApplicationFactory();
+        using var client = factory.CreateClient(new WebApplicationFactoryClientOptions
+        {
+            BaseAddress = new Uri("https://localhost")
+        });
+        await factory.CreateUserAsync(email, password);
+        using var csrf = await client.GetAsync("/api/auth/csrf");
+        csrf.EnsureSuccessStatusCode();
+        using var request = new HttpRequestMessage(HttpMethod.Post, "/api/auth/login")
+        {
+            Content = JsonContent.Create(new { email, password })
+        };
+        if (header is not null)
+            request.Headers.Add("X-CSRF-TOKEN", header);
+
+        using var response = await client.SendAsync(request);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        var problem = await response.Content.ReadFromJsonAsync<ProblemDetails>();
+        Assert.Equal("Invalid CSRF token", problem!.Title);
+        using var session = await client.GetAsync("/api/auth/session");
+        using var payload = await JsonDocument.ParseAsync(await session.Content.ReadAsStreamAsync());
+        Assert.False(payload.RootElement.GetProperty("isAuthenticated").GetBoolean());
+    }
+
+    [Fact]
+    public async Task PostLogin_ShouldLockAccountAfterRepeatedIncorrectPasswords()
+    {
+        const string email = "lockout-check@example.com";
+        await using var factory = new IdentityTestApplicationFactory();
+        using var client = factory.CreateClient(new WebApplicationFactoryClientOptions
+        {
+            BaseAddress = new Uri("https://localhost")
+        });
+        await factory.CreateUserAsync(email, "Temporary!Pass123");
+        var csrfToken = await GetCsrfTokenAsync(client);
+
+        for (var attempt = 1; attempt <= 5; attempt++)
+        {
+            using var failed = await PostJsonAsync("/api/auth/login", csrfToken, new
+            {
+                email,
+                password = "Incorrect!Pass123"
+            }, client);
+            Assert.Equal(attempt < 5 ? HttpStatusCode.Unauthorized : HttpStatusCode.Forbidden, failed.StatusCode);
+        }
+
+        using var response = await PostJsonAsync("/api/auth/login", csrfToken, new
+        {
+            email,
+            password = "Temporary!Pass123"
+        }, client);
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+        var problem = await response.Content.ReadFromJsonAsync<ProblemDetails>();
+        Assert.Equal("account_unavailable", problem!.Extensions["code"]?.ToString());
+        using var session = await client.GetAsync("/api/auth/session");
+        using var payload = await JsonDocument.ParseAsync(await session.Content.ReadAsStreamAsync());
+        Assert.False(payload.RootElement.GetProperty("isAuthenticated").GetBoolean());
+    }
+
+    private async Task<string> GetCsrfTokenAsync(HttpClient? client = null)
+    {
+        using var response = await (client ?? _client).GetAsync("/api/auth/csrf");
         using var payload = await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync());
         return payload.RootElement.GetProperty("requestToken").GetString()!;
     }
 
-    private Task<HttpResponseMessage> PostJsonAsync(string path, string csrfToken, object body)
+    private async Task<HttpResponseMessage> PostJsonAsync(string path, string csrfToken, object body, HttpClient? client = null)
     {
-        var request = new HttpRequestMessage(HttpMethod.Post, path)
+        using var request = new HttpRequestMessage(HttpMethod.Post, path)
         {
             Content = JsonContent.Create(body)
         };
         request.Headers.Add("X-CSRF-TOKEN", csrfToken);
-        return _client.SendAsync(request);
+        return await (client ?? _client).SendAsync(request);
     }
 }

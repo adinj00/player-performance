@@ -1,0 +1,146 @@
+[
+  {
+    "theme": "light",
+    "fill": "rgb(211, 19, 44)",
+    "stroke": "none",
+    "strokeWidth": "1px",
+    "background": "rgb(242, 245, 249)",
+    "ancestors": [
+      {
+        "tag": "path",
+        "slot": null,
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "g",
+        "slot": null,
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "g",
+        "slot": null,
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "g",
+        "slot": null,
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "g",
+        "slot": null,
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "g",
+        "slot": null,
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "g",
+        "slot": null,
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "svg",
+        "slot": null,
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "DIV",
+        "slot": null,
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "DIV",
+        "slot": null,
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "DIV",
+        "slot": null,
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "DIV",
+        "slot": "chart",
+        "background": "rgb(242, 245, 249)"
+      }
+    ],
+    "contrast": 4.92507496371037,
+    "required": 3,
+    "status": "PASS"
+  },
+  {
+    "theme": "dark",
+    "fill": "rgb(211, 19, 44)",
+    "stroke": "none",
+    "strokeWidth": "1px",
+    "background": "rgb(20, 31, 50)",
+    "ancestors": [
+      {
+        "tag": "path",
+        "slot": null,
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "g",
+        "slot": null,
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "g",
+        "slot": null,
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "g",
+        "slot": null,
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "g",
+        "slot": null,
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "g",
+        "slot": null,
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "g",
+        "slot": null,
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "svg",
+        "slot": null,
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "DIV",
+        "slot": null,
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "DIV",
+        "slot": null,
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "DIV",
+        "slot": null,
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "tag": "DIV",
+        "slot": "chart",
+        "background": "rgb(20, 31, 50)"
+      }
+    ],
+    "contrast": 3.065973335479664,
+    "required": 3,
+    "status": "PASS"
+  }
+]

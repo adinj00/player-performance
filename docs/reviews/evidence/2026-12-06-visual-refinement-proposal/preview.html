@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FK Velež Mostar · Prijedlog interfejsa</title>
+<script>
+const params=new URLSearchParams(location.search);
+const view=params.get('view')||'dashboard';
+document.documentElement.classList.toggle('dark',params.get('theme')==='dark');
+document.documentElement.dataset.view=view;
+</script>
+<style>
+@font-face{font-family:Fira;src:url('../../../../frontend/node_modules/@fontsource/fira-sans/files/fira-sans-latin-400-normal.woff2');font-weight:400}
+@font-face{font-family:Fira;src:url('../../../../frontend/node_modules/@fontsource/fira-sans/files/fira-sans-latin-600-normal.woff2');font-weight:600}
+@font-face{font-family:Fira;src:url('../../../../frontend/node_modules/@fontsource/fira-sans/files/fira-sans-latin-ext-400-normal.woff2');font-weight:400;unicode-range:U+0100-02FF}
+@font-face{font-family:Fira;src:url('../../../../frontend/node_modules/@fontsource/fira-sans/files/fira-sans-latin-ext-600-normal.woff2');font-weight:600;unicode-range:U+0100-02FF}
+@font-face{font-family:Oswald;src:url('../../../../frontend/node_modules/@fontsource-variable/oswald/files/oswald-latin-wght-normal.woff2');font-weight:200 700}
+@font-face{font-family:Oswald;src:url('../../../../frontend/node_modules/@fontsource-variable/oswald/files/oswald-latin-ext-wght-normal.woff2');font-weight:200 700;unicode-range:U+0100-02FF}
+:root{color-scheme:light;--bg:#f8fafc;--text:#0f172a;--card:#fff;--muted:#f1f5f9;--meta:#475569;--line:#cbd5e1;--accent:#e2e8f0;--hover:#cbd5e1;--edge:#526176;--input:#fff;--ring:#334155;--link:#9f1239;--primary:#d3132c;--primary-edge:#d3132c;--primary-hover:#b00d22;--primary-active:#930018;--chart1:#b00d22;--chart2:#925400;--info:#dbeafe;--info-text:#1e40af;--success:#dcfce7;--success-text:#166534;--warning:#fef3c7;--warning-text:#78350f}
+:root.dark{color-scheme:dark;--bg:#0f172a;--text:#f1f5f9;--card:#1e293b;--muted:#141e30;--meta:#94a3b8;--line:#334155;--accent:#253348;--hover:#334155;--edge:#94a3b8;--input:#151e2e;--ring:#f1f5f9;--link:#fecdd3;--primary-edge:#fb7185;--chart1:#fb7185;--chart2:#fbbf24;--info:#172554;--info-text:#bfdbfe;--success:#143523;--success-text:#86efac;--warning:#3b2a0a;--warning-text:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/20px Fira,system-ui,sans-serif}p,h1,h2,ul,figure{margin:0}h1,.score{font-family:Oswald,Fira,sans-serif;font-weight:500}h1{font-size:38px;line-height:1.18;text-wrap:balance}h2{font-size:18px;line-height:26px;font-weight:600}.meta{color:var(--meta)}.small{font-size:12px;line-height:16px}.mono{font-variant-numeric:tabular-nums}a{color:var(--link)}button,input,select{font:inherit}button{cursor:pointer}.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}.crest{width:44px;height:44px;object-fit:contain}.brand{display:flex;gap:12px;align-items:center}.brand strong{font-size:16px;font-weight:600;display:block}.brand .meta{display:block} :focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 16px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--text);font-weight:600;text-decoration:none}.button:hover{background:var(--accent)}.button:active{background:var(--hover)}.button.icon-only{width:44px;padding:0}.button.secondary{background:var(--accent)}.button.secondary:hover{background:var(--hover)}.button.primary{background:var(--primary);border-color:var(--primary-edge);color:#fff}.button.primary:hover{background:var(--primary-hover)}.button.primary:active{background:var(--primary-active)}
+input,select,.group{min-height:40px;border:1px solid var(--edge);border-radius:8px;color:var(--text);background:var(--input);padding:8px 12px}label{font-weight:600;display:grid;gap:8px}.group{padding:0;display:flex;align-items:stretch}.group input{min-width:0;flex:1;border:0;background:transparent;outline:0}.group:has(input:focus-visible){outline:2px solid var(--ring);outline-offset:2px}.group .button{margin:0;border:0;min-height:44px}.group .button:focus-visible{outline-offset:-2px}
+.card{background:var(--card);border-radius:12px;padding:24px}.standalone{display:none}[data-view=dashboard] .dashboard,[data-view=statistics] .statistics,[data-view=signin] .signin{display:block}
+.shell{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:32px;padding:24px 16px;border-inline-end:1px solid var(--line)}.sidebar .brand{margin:0 6px}.sidebar nav{flex:1}.nav-group{display:grid;gap:4px;margin-bottom:20px}.nav-group p{margin:0 12px 4px}.nav-item{position:relative;display:flex;align-items:center;gap:12px;padding:8px 12px;min-height:40px;border-radius:8px;color:var(--text);text-decoration:none}.nav-item:hover{background:var(--muted)}.nav-item[aria-current]{background:var(--accent);font-weight:600}.nav-item[aria-current]::before{content:'';position:absolute;inset:10px auto 10px 0;width:3px;border-radius:3px;background:var(--link)}.staff{justify-content:flex-start;padding:8px;text-align:left}.staff span{flex:1;display:grid;gap:2px}.staff small{font-weight:400}.workspace{padding:34px 40px 48px;max-width:1512px;width:100%;margin:0 auto;display:grid;gap:28px;align-content:start}.title-row{display:flex;align-items:end;justify-content:space-between;gap:20px}.title-row .meta{font-size:16px;line-height:24px;margin-top:6px}.filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:16px}.filters select{width:100%}.context-note{margin-top:-14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.match-feature{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}.match-info{display:grid;gap:10px}.match-info .teams{font-size:20px;line-height:1.3;font-weight:600}.score{font-size:56px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}.status{display:inline-flex;width:max-content;max-width:100%;align-items:center;gap:5px;padding:3px 9px;border-radius:8px;background:var(--muted);color:var(--text);font-size:12px;line-height:16px}.status.info{background:var(--info);color:var(--info-text)}.status.success{background:var(--success);color:var(--success-text)}.status.warning{background:var(--warning);color:var(--warning-text)}
+.lower{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr);gap:24px;align-items:start}.results,.workflow{display:grid;gap:16px}.match-list{list-style:none;padding:0}.match-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:11px 0}.match-list li+li{border-top:1px solid var(--line)}.match-list strong{display:block}.row-score{font-size:16px;font-weight:600}.counts{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--muted);border-radius:8px;padding:16px}.counts strong{display:block;font-size:24px;line-height:32px}.workflow ul{list-style:none;padding:0;display:grid;gap:10px}.workflow li{display:flex;justify-content:space-between;gap:8px}.workflow .button{justify-self:start;margin-left:-12px;color:var(--link)}.chart{display:grid;gap:8px}.chart-plot{display:grid;grid-template-columns:20px minmax(0,1fr);align-items:end}.chart-ticks{height:59px;display:flex;flex-direction:column;justify-content:space-between;text-align:right;padding-right:6px;line-height:1}.chart-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;position:relative;border-bottom:1px solid var(--line);min-height:73px;background:repeating-linear-gradient(to top,transparent 0 28px,var(--line) 28px 29px) bottom / 100% 58px no-repeat}.bars{display:flex;justify-content:center;align-items:end;gap:5px}.bars i{background:var(--chart1);width:min(30%,30px);height:calc(var(--goals)*29px)}.bars i.away{background:repeating-linear-gradient(135deg,var(--chart2) 0 6px,var(--card) 6px 7px);height:calc(var(--goals)*29px)}.chart-labels{padding-left:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;text-align:center}.legend{display:flex;gap:18px;justify-content:center}.legend span{display:flex;gap:6px;align-items:center}.legend i{width:9px;height:9px;border-radius:2px;background:var(--chart1)}.legend span+span i{background:repeating-linear-gradient(135deg,var(--chart2) 0 3px,var(--card) 3px 4px)}
+.mobile-bar{display:flex;gap:10px;align-items:center;min-height:64px;border-bottom:1px solid var(--line);padding:8px 12px}.mobile-main{padding:20px 16px 32px;display:grid;gap:24px;max-width:720px;margin:auto}.match-mobile{display:grid;gap:14px;padding:20px}.match-mobile h1{font-size:30px}.mobile-scoreline{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px}.mobile-scoreline .score{font-size:42px}.mobile-scoreline span:last-child{text-align:right}.mobile-main select{width:100%}.stats-summary{display:grid;gap:10px}.stats-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.progress-label{display:flex;justify-content:space-between;gap:8px}.progress{height:5px;border-radius:999px;background:var(--accent);overflow:hidden}.progress strong{display:block;width:67%;height:100%;background:var(--primary)}.tabpanel{display:grid;gap:10px}.tabs{display:flex;border-bottom:1px solid var(--line);gap:8px}.tabs button{flex:1;border-radius:8px 8px 0 0;position:relative}.tabs [aria-selected=true]{color:var(--text);background:var(--accent)}.tabs [aria-selected=true]::after{content:'';position:absolute;bottom:0;left:10px;right:10px;height:2px;background:var(--link)}.grid-scroll{max-width:100%;overflow:auto;background:var(--card);border-radius:12px}.grid-scroll :focus-visible{outline-offset:-2px}table{border-collapse:collapse;width:max-content;text-align:left}th,td{border-bottom:1px solid var(--line);padding:8px 12px}th{font-weight:600}td:first-child{min-width:142px}td:not(:first-child),th:not(:first-child){text-align:right}td input{width:64px;text-align:right}.actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.signin-wrap{min-height:100svh;display:grid;place-items:center;padding:24px 16px}.signin-stack{width:min(100%,450px);display:grid;gap:24px}.signin-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.theme{display:flex;align-items:center;gap:8px;color:var(--meta);font-weight:400}.theme select{padding-inline:9px}.auth-form{display:grid;gap:24px;padding:28px}.auth-form h1{font-size:34px}.auth-form p{margin:8px 0 0;font-size:16px;line-height:24px}.auth-form form{display:grid;gap:20px}.auth-form input,.auth-form select,.auth-form .primary{min-height:44px}.auth-form form>a{width:max-content}
+@media(max-width:940px){.workspace{padding:28px 24px}.shell{grid-template-columns:190px minmax(0,1fr)}.lower{grid-template-columns:1fr}}
+@media(max-width:700px){.shell{display:block}.sidebar{display:none}.workspace{padding:24px 16px;gap:24px}.filters{grid-template-columns:1fr}.filters .button{justify-self:start}.match-feature{gap:16px}.match-feature .score{font-size:42px}.card{padding:20px}h1{font-size:32px}.auth-form{padding:22px}.button,input,select{min-height:44px}.mobile-main{gap:18px}}
+@media(forced-colors:active){:focus-visible,.group:has(input:focus-visible){outline-color:Highlight}}
+.report-queue{display:none}
+[data-view=reports] .dashboard,[data-view=matches] .dashboard{display:block}
+[data-view=reports] .dashboard-home,[data-view=matches] .dashboard-home{display:none}
+[data-view=reports] .report-queue,[data-view=matches] .report-queue{display:grid}
+.report-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.report-filters label>:is(select,input){width:100%;min-width:0;font-weight:400}
+.date-trigger{min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--edge);border-radius:8px;padding:8px 12px;color:var(--text);background:var(--input);font-weight:400}
+.filter-footer,.pager{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.filter-footer{margin-top:-14px}.filter-footer button{padding-inline:0}
+.report-table{background:var(--card);border-radius:12px;overflow:auto;max-width:100%}
+.report-table table{width:100%;min-width:590px}
+.report-table th,.report-table td{text-align:left;padding:13px 16px}
+.report-table th{background:var(--muted)}
+.report-table tr:last-child td{border-bottom:0}
+.report-table a{font-weight:600;text-underline-offset:3px}
+.report-table td:last-child{text-align:right}
+.report-table .status{font-size:14px;line-height:20px}
+.report-table :focus-visible{outline-offset:-2px}
+.pager-buttons{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.pager .button:disabled{background:var(--muted);color:var(--meta);cursor:default}
+.crumbs ol{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap}
+.crumbs li{max-width:100%;min-width:0;overflow-wrap:anywhere}
+.crumbs a{text-underline-offset:3px;display:inline-flex;min-height:40px;align-items:center}
+.crumbs .separator{color:var(--meta);user-select:none}
+.mobile-main{row-gap:19px}
+.staff-shell{position:relative}
+.staff-shell summary{list-style:none;width:100%}
+.staff-shell summary::-webkit-details-marker{display:none}
+.staff-shell[open] summary{background:var(--accent)}
+.staff-popover{position:absolute;bottom:calc(100% + 8px);left:0;min-width:192px;width:100%;z-index:3;padding:8px;border-radius:12px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px #02061726}
+.staff-popover fieldset{border:0;margin:0;padding:0;min-width:0}
+.staff-popover legend{padding:8px 10px 4px;font-weight:600}
+.theme-option{display:grid;grid-template-columns:18px 1fr auto;align-items:center;gap:9px;padding:7px 10px;min-height:40px;border-radius:8px;font-weight:400;cursor:pointer;position:relative}
+.theme-option input{position:absolute;width:1px;height:1px;min-height:0;opacity:0}
+.theme-option:hover,.theme-option:has(input:checked){background:var(--accent)}
+.theme-option:has(input:focus-visible){outline:2px solid var(--ring);outline-offset:-2px}
+.theme-option .check{visibility:hidden}
+.theme-option:has(input:checked) .check{visibility:visible}
+.staff-popover hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+.staff-popover>.button{width:100%;justify-content:flex-start;padding-inline:10px}
+.staff-popover>.logout{color:#991b1b}
+.dark .staff-popover>.logout{color:#fda4af}
+@media(max-width:840px){.report-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(width < 48rem){.crumbs a,.theme-option{min-height:44px}.crumbs .root,.crumbs .root+li{display:none}}
+@media(max-width:700px){.report-filters{grid-template-columns:minmax(0,1fr)}}
+@media(width < 64rem),(any-pointer:coarse){.button,input,select,.date-trigger,.crumbs a,.theme-option{min-height:44px}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="layout" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M8 21h8m-4-4v4M7 4h10v7a5 5 0 0 1-10 0V4zm0 2H4v2a4 4 0 0 0 3 4m10-6h3v2a4 4 0 0 1-3 4"/></symbol>
+<symbol id="report" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2m-6 9 2 2 4-4"/></symbol>
+<symbol id="people" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4"/><circle cx="9" cy="7" r="4"/><path d="M16 3a4 4 0 0 1 0 8"/></symbol>
+<symbol id="activity" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/><path d="M3.5 11h4l2-3 3 7 2-4h5"/></symbol>
+<symbol id="film" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18m8-18v18M4 8h4m8 0h4M4 16h4m8 0h4"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M6 7a7 7 0 0 1 12-1l2 6M4 12l2 6a7 7 0 0 0 12-1"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6 19a6 6 0 0 1 12 0"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1 9 9 0 1 0 20.9 13.4Z"/></symbol>
+<symbol id="monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="logout" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m9-9h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></symbol>
+<symbol id="ellipsis" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+</svg>
+<div class="dashboard standalone">
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand"><img class="crest" src="../../../../frontend/public/fk-velez-mostar-logo.svg" alt=""><div><strong>FK Velež Mostar</strong><span class="meta small">Analitika učinka</span></div></div>
+ <nav aria-label="Glavna navigacija">
+  <div class="nav-group"><p class="meta small">Pregled</p><a href="#" class="nav-item" aria-current="page"><svg class="icon"><use href="#layout"/></svg>Kontrolna ploča</a></div>
+  <div class="nav-group"><p class="meta small">Performanse</p><a href="?view=statistics" class="nav-item"><svg class="icon"><use href="#cup"/></svg>Utakmice</a><a href="#" class="nav-item"><svg class="icon"><use href="#report"/></svg>Izvještaji utakmica</a><a href="#" class="nav-item"><svg class="icon"><use href="#people"/></svg>Igrači</a><a href="#" class="nav-item"><svg class="icon"><use href="#activity"/></svg>Treninzi i GPS</a><a href="#" class="nav-item"><svg class="icon"><use href="#heart"/></svg>Dostupnost igrača</a></div>
+  <div class="nav-group"><p class="meta small">Klub</p><a href="#" class="nav-item"><svg class="icon"><use href="#people"/></svg>Timovi / Selekcije</a><a href="#" class="nav-item"><svg class="icon"><use href="#film"/></svg>Medijateka</a></div>
+ </nav>
+ <details class="staff-shell" id="staff-menu">
+  <summary class="button staff"><svg class="icon"><use href="#person"/></svg><span>Analitika<small class="meta small">Operater podataka</small></span><svg class="icon" viewBox="0 0 24 24"><path d="m8 9 4 4 4-4"/></svg></summary>
+  <div class="staff-popover"><fieldset><legend>Tema</legend>
+   <label class="theme-option"><input type="radio" name="staff-theme" value="light"><svg class="icon"><use href="#sun"/></svg>Svijetla<svg class="icon check"><use href="#check"/></svg></label>
+   <label class="theme-option"><input type="radio" name="staff-theme" value="dark"><svg class="icon"><use href="#moon"/></svg>Tamna<svg class="icon check"><use href="#check"/></svg></label>
+   <label class="theme-option"><input type="radio" name="staff-theme" value="system"><svg class="icon"><use href="#monitor"/></svg>Sistemska<svg class="icon check"><use href="#check"/></svg></label>
+  </fieldset><hr><button class="button logout" type="button"><svg class="icon"><use href="#logout"/></svg>Odjava</button></div>
+ </details>
+</aside>
+<main class="workspace dashboard-home">
+ <header class="title-row"><div><h1>Kontrolna ploča</h1><p class="meta">Operativni pregled odabrane selekcije i sezone.</p></div></header>
+ <div class="filters"><label>Selekcija<select><option>Prvi tim</option></select></label><label>Sezona<select><option>2026/27</option></select></label><button class="button" type="button"><svg class="icon"><use href="#refresh"/></svg>Osvježi</button></div>
+ <div class="context-note small meta"><span>Aktivna selekcija · 01.07.2026. – 30.06.2027.</span><span>Pregled generisan u 15:29</span></div>
+ <section class="match-feature card" aria-label="Posljednja utakmica">
+  <div class="match-info"><p class="meta small">Posljednja utakmica · 22.11.2026. · Premijer liga BiH</p><p class="teams">FK Velež Mostar – Borac</p><span class="status">Nacrt izvještaja</span></div>
+  <p class="score" aria-label="Rezultat 2 prema 1">2 : 1</p>
+ </section>
+ <div class="lower">
+  <section class="card results">
+   <h2>Prethodni rezultati</h2>
+   <ul class="match-list">
+
+    <li><div><strong>Željezničar</strong><span class="meta small">15.11.2026. · Spremno za pregled</span></div><span class="row-score mono">1 : 1</span></li>
+    <li><div><strong>Sarajevo</strong><span class="meta small">08.11.2026. · Verificirano</span></div><span class="row-score mono">1 : 0</span></li>
+   </ul>
+   <figure class="chart"><figcaption class="meta small">Golovi u posljednjim utakmicama</figcaption><div class="chart-plot" aria-hidden="true"><div class="chart-ticks small meta"><span>2</span><span>1</span><span>0</span></div><div class="chart-grid"><div class="bars"><i style="--goals:2"></i><i class="away" style="--goals:1"></i></div><div class="bars"><i style="--goals:1"></i><i class="away" style="--goals:1"></i></div><div class="bars"><i style="--goals:1"></i><i class="away" style="--goals:0"></i></div></div></div><div class="chart-labels small meta"><span>22.11.</span><span>15.11.</span><span>08.11.</span></div><div class="legend small"><span><i></i>FK Velež</span><span><i></i>Protivnik</span></div></figure>
+  </section>
+  <section class="card workflow">
+   <h2>Izvještaji utakmica</h2>
+   <div class="counts"><div><strong class="mono">3</strong><span class="meta small">Odigrane utakmice</span></div><div><strong class="mono">0</strong><span class="meta small">Nedostajući izvještaji</span></div></div>
+   <ul><li><span>Nacrt</span><strong class="mono">1</strong></li><li><span class="status info">Spremno za pregled</span><strong class="mono">1</strong></li><li><span class="status success">Verificirano</span><strong class="mono">1</strong></li></ul>
+   <a class="button" href="#">Otvori izvještaje utakmica<svg class="icon"><use href="#arrow"/></svg></a>
+  </section>
+ </div>
+</main>
+<main class="workspace report-queue">
+ <header class="title-row"><div><h1>Izvještaji utakmica</h1><p class="meta">Pregled i verifikacija izvještaja utakmica.</p></div></header>
+ <form class="report-filters" aria-label="Filteri izvještaja">
+  <label>Sezona<select><option>2026/27</option></select></label>
+  <label>Selekcija<select><option>Prvi tim</option></select></label>
+  <label>Takmičenje<select><option>Sva takmičenja</option><option>Premijer liga BiH</option></select></label>
+  <label>Status izvještaja<select><option>Svi izvještaji</option><option>Spremno za pregled</option></select></label>
+  <div><label for="date-from">Datum od</label><button id="date-from" class="date-trigger" type="button" style="margin-top:8px;width:100%">01.11.2026.<svg class="icon"><use href="#calendar"/></svg></button></div>
+  <div><label for="date-to">Datum do</label><button id="date-to" class="date-trigger" type="button" style="margin-top:8px;width:100%">30.11.2026.<svg class="icon"><use href="#calendar"/></svg></button></div>
+ </form>
+ <div class="filter-footer"><span class="meta">Prvi tim · 2026/27</span><button class="button" type="button">Poništi filtere</button></div>
+ <div class="report-table" role="region" aria-label="Izvještaji utakmica" tabindex="0">
+  <table><thead><tr><th scope="col">Utakmica</th><th scope="col">Datum</th><th scope="col">Takmičenje</th><th scope="col">Status</th><th scope="col"><span aria-label="Radnje"></span></th></tr></thead><tbody>
+   <tr><td><a href="?view=statistics&theme=dark">FK Velež Mostar – Borac</a></td><td>22.11.2026.</td><td>Premijer liga BiH</td><td><span class="status">Nacrt</span></td><td><button class="button icon-only" aria-label="Radnje za utakmicu protiv Borca"><svg class="icon"><use href="#ellipsis"/></svg></button></td></tr>
+   <tr><td><a href="?view=statistics&theme=dark">FK Velež Mostar – Željezničar</a></td><td>15.11.2026.</td><td>Premijer liga BiH</td><td><span class="status info">Spremno za pregled</span></td><td><button class="button icon-only" aria-label="Radnje za utakmicu protiv Željezničara"><svg class="icon"><use href="#ellipsis"/></svg></button></td></tr>
+   <tr><td><a href="?view=statistics&theme=dark">FK Velež Mostar – Sarajevo</a></td><td>08.11.2026.</td><td>Premijer liga BiH</td><td><span class="status success">Verificirano</span></td><td><button class="button icon-only" aria-label="Radnje za utakmicu protiv Sarajeva"><svg class="icon"><use href="#ellipsis"/></svg></button></td></tr>
+  </tbody></table>
+ </div>
+ <nav class="pager" aria-label="Stranice izvještaja"><span class="meta">Stranica 1 od 2</span><div class="pager-buttons"><button type="button" class="button" disabled>Prethodna</button><button type="button" class="button">Sljedeća<svg class="icon"><use href="#arrow"/></svg></button></div></nav>
+</main></div></div>
+<div class="statistics standalone">
+<header class="mobile-bar"><button class="button icon-only" aria-label="Otvori navigaciju"><svg class="icon"><use href="#menu"/></svg></button><div class="brand"><img class="crest" src="../../../../frontend/public/fk-velez-mostar-logo.svg" alt=""><div><strong>FK Velež Mostar</strong><span class="meta small">Analitika učinka</span></div></div></header>
+<main class="mobile-main">
+ <nav class="crumbs" aria-label="Putanja stranice"><ol>
+  <li class="root"><a href="?view=dashboard">Kontrolna ploča</a></li>
+  <li class="separator" aria-hidden="true">›</li>
+  <li><a href="?view=matches&theme=dark">Utakmice</a></li>
+  <li class="separator" aria-hidden="true">›</li>
+  <li aria-current="page">FK Velež Mostar – Borac</li>
+ </ol></nav>
+ <section class="card match-mobile" aria-labelledby="match-title">
+  <h1 id="match-title">FK Velež Mostar – Borac</h1>
+  <div class="stats-heading"><p class="meta small">22.11.2026. · Premijer liga BiH</p><span class="status">Nacrt</span></div>
+  <div class="mobile-scoreline"><span>Velež</span><strong class="score mono">2 : 1</strong><span>Borac</span></div>
+ </section>
+ <label>Prikaz utakmice<select><option>Statistika</option></select></label>
+ <section class="stats-summary" aria-labelledby="stats-title">
+  <div class="stats-heading"><h2 id="stats-title">Statistika</h2><span class="status warning">Nesačuvane promjene</span></div>
+  <div class="progress-label"><span class="meta">Kompletnost statistike</span><strong class="mono">67%</strong></div>
+  <div class="progress" role="progressbar" aria-label="Kompletnost statistike" aria-valuenow="67"><strong></strong></div>
+  <p class="meta small">Igrači 2/3 · Golmani 1/1 · Puni nivo praćenja</p>
+ </section>
+ <section class="tabpanel" aria-label="Unos statistike">
+  <div class="tabs" role="tablist"><button class="button" role="tab" aria-selected="true">Igrači (uključujući golmane)</button><button class="button" role="tab" aria-selected="false">Golmani (dodatno)</button></div>
+  <div class="grid-scroll" role="region" aria-label="Statistika igrača" tabindex="0">
+  <table><thead><tr><th scope="col">Igrač</th><th scope="col">Golovi</th><th scope="col">Asist.</th><th scope="col">Udarci</th><th scope="col">Pasovi</th></tr></thead><tbody>
+   <tr><td><strong>Amar Željeznički</strong><br><span class="meta small">90 min</span></td><td><input inputmode="numeric" aria-label="Amar Željeznički, Golovi" value="2"></td><td><input inputmode="numeric" aria-label="Amar Željeznički, Asistencije" value="1"></td><td><input inputmode="numeric" aria-label="Amar Željeznički, Udarci" value="4"></td><td><input inputmode="numeric" aria-label="Amar Željeznički, Pasovi" value="31"></td></tr>
+   <tr><td><strong>Kenan Čuvar</strong><br><span class="meta small">90 min</span></td><td><input inputmode="numeric" aria-label="Kenan Čuvar, Golovi" value="0"></td><td><input inputmode="numeric" aria-label="Kenan Čuvar, Asistencije" value="0"></td><td><input inputmode="numeric" aria-label="Kenan Čuvar, Udarci" value="0"></td><td><input inputmode="numeric" aria-label="Kenan Čuvar, Pasovi" value="14"></td></tr>
+  </tbody></table></div>
+  <div class="actions"><button class="button">Odustani</button><button class="button primary">Sačuvaj statistiku</button></div>
+ </section>
+</main></div>
+<div class="signin standalone"><main class="signin-wrap"><div class="signin-stack">
+ <div class="signin-header"><div class="brand"><img class="crest" src="../../../../frontend/public/fk-velez-mostar-logo.svg" alt=""><div><strong>FK Velež Mostar</strong><span class="meta small">Analitika učinka</span></div></div><label class="theme">Tema<select id="theme"><option value="light">Svijetla</option><option value="dark">Tamna</option><option value="system">Sistemska</option></select></label></div>
+ <section class="card auth-form">
+  <header><h1>Prijava za osoblje</h1><p class="meta">Prijavite se svojim službenim korisničkim podacima.</p></header>
+  <form><label for="email">E-mail adresa<input id="email" type="email" autocomplete="username"></label><div><label for="password" style="margin-bottom:8px">Lozinka</label><div class="group"><input id="password" type="password" autocomplete="current-password"><button class="button icon-only" id="eye-button" type="button" aria-label="Prikaži lozinku" aria-pressed="false"><svg class="icon"><use href="#eye"/></svg></button></div></div>
+   <button class="button primary" type="button">Prijavi se</button><a href="#">Zaboravljena lozinka</a></form>
+ </section>
+</div></main></div>
+<script>
+const navItems=[...document.querySelectorAll('.nav-item')];
+const homeLink=navItems.find(link=>link.textContent.trim()==='Kontrolna ploča');
+const reportsLink=navItems.find(link=>link.textContent.trim()==='Izvještaji utakmica');
+const matchesLink=navItems.find(link=>link.textContent.trim()==='Utakmice');
+homeLink.href='?view=dashboard';
+reportsLink.href='?view=reports';
+matchesLink.href='?view=matches';
+if(view==='reports'){homeLink.removeAttribute('aria-current');reportsLink.setAttribute('aria-current','page');}
+if(view==='matches'){
+ homeLink.removeAttribute('aria-current');matchesLink.setAttribute('aria-current','page');
+ document.querySelector('.report-queue h1').textContent='Utakmice';
+ document.querySelector('.report-queue .title-row .meta').textContent='Pregled rasporeda i rezultata utakmica.';
+ document.querySelector('.report-queue .report-filters').setAttribute('aria-label','Filteri utakmica');
+ const status=document.querySelector('.report-queue label:nth-of-type(4)');
+ status.firstChild.textContent='Status utakmice';
+ status.querySelector('select').replaceChildren(new Option('Sve utakmice'),new Option('Odigrana'));
+ for(const badge of document.querySelectorAll('.report-table .status')){badge.className='status';badge.textContent='Odigrana';}
+}
+for(const link of document.querySelectorAll('a[href^="?view="]'))link.addEventListener('click',()=>{
+ const target=new URL(link.href);
+ target.searchParams.set('theme',document.documentElement.classList.contains('dark')?'dark':'light');
+ link.href=target.href;
+});
+const staff=document.getElementById('staff-menu');
+staff.open=params.get('menu')==='staff';
+for(const radio of staff.querySelectorAll('input[type=radio]')){
+ radio.checked=radio.value===(params.get('theme')==='dark'?'dark':'light');
+ radio.addEventListener('change',()=>document.documentElement.classList.toggle('dark',radio.value==='dark'||radio.value==='system'&&matchMedia('(prefers-color-scheme:dark)').matches));
+}
+staff.addEventListener('keydown',event=>{if(event.key==='Escape'&&staff.open){staff.open=false;staff.querySelector('summary').focus();}});
+const theme=document.getElementById('theme');theme.value=params.get('theme')==='dark'?'dark':'light';
+theme.addEventListener('change',()=>document.documentElement.classList.toggle('dark',theme.value==='dark'||theme.value==='system'&&matchMedia('(prefers-color-scheme:dark)').matches));
+const toggle=document.getElementById('eye-button'),password=document.getElementById('password');
+toggle.addEventListener('click',()=>{const visible=password.type==='password';password.type=visible?'text':'password';toggle.setAttribute('aria-pressed',String(visible));toggle.setAttribute('aria-label',visible?'Sakrij lozinku':'Prikaži lozinku');});
+</script>
+</body></html>
+

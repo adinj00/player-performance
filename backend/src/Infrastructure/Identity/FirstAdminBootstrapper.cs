@@ -43,7 +43,7 @@ public sealed class FirstAdminBootstrapper(
 
         if (!result.Succeeded)
         {
-            var errors = string.Join(" ", result.Errors.Select(error => error.Description));
+            var errors = string.Join(", ", result.Errors.Select(error => error.Code));
             throw new InvalidOperationException($"First admin bootstrap could not create the account. {errors}");
         }
     }

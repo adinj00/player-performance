@@ -1,0 +1,23 @@
+{
+  "markdown_links_checked": 24,
+  "broken_links": [],
+  "known_private_values_absent": true,
+  "new_bootstrap_credential_was_process_only": true,
+  "json_valid": true,
+  "trailing_whitespace_absent": true,
+  "existing_source_files_changed": [],
+  "new_files": [
+    "docs/reviews/2026-11-29-application-foundation-postgresql-verification.md",
+    "docs/reviews/evidence/2026-11-29-application-foundation-postgresql/artifact-validation.json",
+    "docs/reviews/evidence/2026-11-29-application-foundation-postgresql/fresh-commands.json",
+    "docs/reviews/evidence/2026-11-29-application-foundation-postgresql/fresh-execution.json",
+    "docs/reviews/evidence/2026-11-29-application-foundation-postgresql/prior-chromium.png",
+    "docs/reviews/evidence/2026-11-29-application-foundation-postgresql/reset-preflight.json",
+    "docs/reviews/evidence/2026-11-29-application-foundation-postgresql/resource-preservation.json",
+    "docs/reviews/evidence/2026-11-29-application-foundation-postgresql/retained-independent-evidence.json",
+    "docs/reviews/evidence/2026-11-29-application-foundation-postgresql/retained-quality-evidence.json",
+    "docs/reviews/evidence/2026-11-29-application-foundation-postgresql/source-preservation.json"
+  ],
+  "git_diff_check_exit": 0,
+  "verification_controller_exit": 0
+}

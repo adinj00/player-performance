@@ -1,0 +1,912 @@
+[
+  {
+    "name": "dashboard-light-390",
+    "status": "PASS",
+    "url": "http://localhost:5173/?teamId=09a6c4b3-f569-4259-994c-bb1e1f4c6a7f&seasonId=b50ac989-a94a-4c6c-bc73-fef892d08f11",
+    "capture": "dashboard-light-390.png",
+    "metrics": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1,
+      "documentWidth": 390,
+      "requestedTheme": {
+        "mode": "light",
+        "resolved": "light"
+      },
+      "dark": false
+    },
+    "details": {
+      "title": "Kontrolna ploča",
+      "chart": [],
+      "panels": []
+    }
+  },
+  {
+    "name": "reports-light-390",
+    "status": "PASS",
+    "url": "http://localhost:5173/match-reports?teamId=09a6c4b3-f569-4259-994c-bb1e1f4c6a7f",
+    "capture": "reports-light-390.png",
+    "metrics": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1,
+      "documentWidth": 390,
+      "requestedTheme": {
+        "mode": "light",
+        "resolved": "light"
+      },
+      "dark": false
+    },
+    "details": {
+      "snapshot": "- main:\n  - heading \"Izvještaji utakmica\" [level=1]\n  - paragraph: Red za pregled i tok verifikacije izvještaja utakmica.\n  - group:\n    - text: Sezona\n    - combobox \"Sezona\": Sve sezone\n  - group:\n    - text: Selekcija\n    - combobox \"Selekcija\": GA provjera selekcije\n  - group:\n    - text: Takmičenje\n    - combobox \"Takmičenje\": Sva takmičenja\n  - group:\n    - text: Status izvještaja\n    - combobox \"Status izvještaja\": Svi izvještaji\n  - group:\n    - text: Datum od\n    - button \"Datum od\"\n  - group:\n    - text: Datum do\n    - button \"Datum do\"\n  - button \"Poništi filtere\"\n  - region \"Izvještaji utakmica\":\n    - table:\n      - rowgroup:\n        - row \"Utakmica Takmičenje Status Poslano Verificirano Korekcija\":\n          - columnheader \"Utakmica\"\n          - columnheader \"Takmičenje\"\n          - columnheader \"Status\"\n          - columnheader \"Poslano\"\n          - columnheader \"Verificirano\"\n          - columnheader \"Korekcija\"\n          - columnheader\n      - rowgroup:\n        - row \"GA provjera selekcije – GA protivnik 01.12.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 01.12.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=audit\n            - text: 01.12.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 26.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 26.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/34dbf5fe-95f1-4fd9-9ced-95e8ae4b7280?tab=audit\n            - text: 26.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 25.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 25.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/ecde71ed-819f-4935-96c9-45752a3f3879?tab=audit\n            - text: 25.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 24.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 24.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/5a1c9c66-71aa-4c77-a04a-a4a16e4fcedd?tab=audit\n            - text: 24.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 23.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 23.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/d9adeb83-928e-462d-9854-974547f5dd96?tab=audit\n            - text: 23.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 22.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 22.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/b4303ed8-20e3-4d66-8663-a4109fa51121?tab=audit\n            - text: 22.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 21.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 21.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/114b3cc4-c5bd-439f-9618-a0dc8dae574d?tab=audit\n            - text: 21.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 20.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 20.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/05c3d534-b1ef-4008-9a41-ee0d4727a44c?tab=audit\n            - text: 20.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 19.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 19.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/8d746629-c54b-431d-b2e6-a5d7b4197137?tab=audit\n            - text: 19.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 18.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 18.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/22319a07-fe47-4401-834c-f50eb32fc71c?tab=audit\n            - text: 18.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 17.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 17.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/6262c944-2dc6-4c2c-aaec-31bb953e73d4?tab=audit\n            - text: 17.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 16.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 16.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/cd7592b7-0513-4805-97a0-ad3228b802f7?tab=audit\n            - text: 16.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 15.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 15.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/3c7905c6-4b80-4967-b6fe-436af6eff3b1?tab=audit\n            - text: 15.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 14.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 14.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/b6a65b03-cb19-442a-a8ab-d5fcccba1c27?tab=audit\n            - text: 14.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 13.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 13.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/c86c7b65-815a-42a1-b01e-ed978978261d?tab=audit\n            - text: 13.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 12.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 12.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/15be81bd-32c5-4b39-b359-292bb7f51516?tab=audit\n            - text: 12.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 11.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 11.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/d09b11e5-3517-4f19-a6e4-b067fec3329a?tab=audit\n            - text: 11.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 10.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 10.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/1e83c8d5-d4e4-49f6-bb00-6947baf05901?tab=audit\n            - text: 10.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 09.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 09.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/32926d45-c1d5-4153-a980-62a92b73e582?tab=audit\n            - text: 09.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 08.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 08.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/49adf4a8-fbc2-49e9-8324-b9ed311f3326?tab=audit\n            - text: 08.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 07.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 07.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/6c5b4c69-891b-4a38-9a65-85c9926cde28?tab=audit\n            - text: 07.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 06.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 06.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/76e4256b-2be7-42e0-b968-e5eed6fc143a?tab=audit\n            - text: 06.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 05.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 05.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/03e5e993-767b-4462-836c-c9aa487c24f8?tab=audit\n            - text: 05.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 04.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 04.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/1bfe07f8-d8f4-40cd-b174-e6c9a5a58733?tab=audit\n            - text: 04.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 03.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 03.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/1e4d65c5-e675-4667-b1d8-e7ac073e9f4b?tab=audit\n            - text: 03.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n  - paragraph: \"Ukupno: 27\"\n  - navigation \"Stranice rezultata\":\n    - list:\n      - listitem: Stranica 1 od 2\n      - listitem:\n        - button \"Prethodna\" [disabled]\n      - listitem:\n        - link \"Sljedeća\":\n          - /url: /match-reports?teamId=09a6c4b3-f569-4259-994c-bb1e1f4c6a7f&page=2"
+    }
+  },
+  {
+    "name": "staff-form-light-390",
+    "status": "PASS",
+    "url": "http://localhost:5173/settings/seasons",
+    "capture": "staff-form-light-390.png",
+    "metrics": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1,
+      "documentWidth": 390,
+      "requestedTheme": {
+        "mode": "light",
+        "resolved": "light"
+      },
+      "dark": false
+    },
+    "details": {
+      "dialog": {
+        "text": "Nova sezonaPopunite obavezna polja i sačuvajte promjene.* Obavezna poljaNaziv*Unesite naziv.Datum početka*Odaberite datumObavezno polje.Unesite datum početka.Datum završetka*Odaberite datumObavezno polje.Unesite datum završetka.OdustaniSačuvajZatvori",
+        "role": "dialog",
+        "color": "rgb(15, 23, 42)",
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(220, 227, 238)",
+        "borderWidth": "0px",
+        "outline": "rgb(15, 23, 42)",
+        "outlineWidth": "3px",
+        "offset": "0px",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.36) 0px 16px 40px -12px",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "12px",
+        "rect": {
+          "x": 16,
+          "y": 137.75,
+          "width": 358,
+          "height": 568.5,
+          "top": 137.75,
+          "right": 374,
+          "bottom": 706.25,
+          "left": 16
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "BODY",
+            "bg": "rgb(238, 241, 245)"
+          },
+          {
+            "tag": "HTML",
+            "bg": "rgb(238, 241, 245)"
+          }
+        ]
+      },
+      "snapshot": "- dialog \"Nova sezona\":\n  - heading \"Nova sezona\" [level=2]\n  - paragraph: Popunite obavezna polja i sačuvajte promjene.\n  - paragraph: \"* Obavezna polja\"\n  - group:\n    - text: Naziv\n    - textbox \"Naziv\" [invalid]\n    - alert: Unesite naziv.\n  - group:\n    - text: Datum početka\n    - button \"Datum početka\": Odaberite datum\n    - text: Obavezno polje.\n    - alert: Unesite datum početka.\n  - group:\n    - text: Datum završetka\n    - button \"Datum završetka\": Odaberite datum\n    - text: Obavezno polje.\n    - alert: Unesite datum završetka.\n  - button \"Odustani\"\n  - button \"Sačuvaj\"\n  - button \"Zatvori\""
+    }
+  },
+  {
+    "name": "dropdown-light-390",
+    "status": "PASS",
+    "url": "http://localhost:5173/?teamId=09a6c4b3-f569-4259-994c-bb1e1f4c6a7f&seasonId=b50ac989-a94a-4c6c-bc73-fef892d08f11",
+    "capture": "dropdown-light-390.png",
+    "metrics": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1,
+      "documentWidth": 390,
+      "requestedTheme": {
+        "mode": "light",
+        "resolved": "light"
+      },
+      "dark": false
+    },
+    "details": {
+      "snapshot": "- menu \"Otvori korisnički meni za synthetic-admin@example.test\":\n  - group \"Tema\":\n    - text: Tema\n    - menuitemradio \"Svijetla\" [checked]\n    - menuitemradio \"Tamna\"\n    - menuitemradio \"Sistemska\"\n  - separator\n  - group:\n    - menuitem \"Odjava\"",
+      "focused": {
+        "text": "Svijetla",
+        "rect": {
+          "x": 16,
+          "y": 581,
+          "width": 256,
+          "height": 44,
+          "top": 581,
+          "right": 272,
+          "bottom": 625,
+          "left": 16
+        }
+      }
+    }
+  },
+  {
+    "name": "player-grid-light-390",
+    "status": "PASS",
+    "url": "http://localhost:5173/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+    "capture": "player-grid-light-390.png",
+    "metrics": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1,
+      "documentWidth": 390,
+      "requestedTheme": {
+        "mode": "light",
+        "resolved": "light"
+      },
+      "dark": false
+    },
+    "details": {
+      "theme": "light",
+      "region": "Statistika igrača",
+      "selectedTab": {
+        "text": "Igrači (uključujući golmane)",
+        "role": "tab",
+        "color": "rgb(15, 23, 42)",
+        "bg": "rgb(120, 134, 155)",
+        "border": "rgba(0, 0, 0, 0)",
+        "borderWidth": "1px",
+        "outline": "rgb(15, 23, 42)",
+        "outlineWidth": "3px",
+        "offset": "0px",
+        "shadow": "none",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "8px",
+        "rect": {
+          "x": 19,
+          "y": 506,
+          "width": 201.09375,
+          "height": 44,
+          "top": 506,
+          "right": 220.09375,
+          "bottom": 550,
+          "left": 19
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgb(242, 245, 249)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "FORM",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      },
+      "snapshot": "- region \"Statistika igrača\":\n  - table:\n    - rowgroup:\n      - row \"Igrač Golovi Asistencije Žuti kartoni Crveni kartoni Udarci Udarci u okvir Pokušaji dodavanja Uspješna dodavanja Ključna dodavanja Dueli Osvojeni dueli Napravljeni prekršaji Iznuđeni prekršaji Zaleđa Osvojene lopte Izgubljene lopte\":\n        - columnheader \"Igrač\"\n        - columnheader \"Golovi\":\n          - button \"Golovi\": GOL\n        - columnheader \"Asistencije\":\n          - button \"Asistencije\": AST\n        - columnheader \"Žuti kartoni\":\n          - button \"Žuti kartoni\": ŽK\n        - columnheader \"Crveni kartoni\":\n          - button \"Crveni kartoni\": CK\n        - columnheader \"Udarci\":\n          - button \"Udarci\": UD\n        - columnheader \"Udarci u okvir\":\n          - button \"Udarci u okvir\": UO\n        - columnheader \"Pokušaji dodavanja\":\n          - button \"Pokušaji dodavanja\": PD\n        - columnheader \"Uspješna dodavanja\":\n          - button \"Uspješna dodavanja\": UD\n        - columnheader \"Ključna dodavanja\":\n          - button \"Ključna dodavanja\": KD\n        - columnheader \"Dueli\":\n          - button \"Dueli\": DU\n        - columnheader \"Osvojeni dueli\":\n          - button \"Osvojeni dueli\": OD\n        - columnheader \"Napravljeni prekršaji\":\n          - button \"Napravljeni prekršaji\": NP\n        - columnheader \"Iznuđeni prekršaji\":\n          - button \"Iznuđeni prekršaji\": IP\n        - columnheader \"Zaleđa\":\n          - button \"Zaleđa\": ZAL\n        - columnheader \"Osvojene lopte\":\n          - button \"Osvojene lopte\": OL\n        - columnheader \"Izgubljene lopte\":\n          - button \"Izgubljene lopte\": IL\n    - rowgroup:\n      - row \"Emir Drugi golman 90 min · Nedostaju podaci 25 0 0 0 0 0 0 0 0 0 0 0 0 0 0\":\n        - rowheader \"Emir Drugi golman 90 min · Nedostaju podaci\":\n          - paragraph: Emir Drugi golman\n          - paragraph: 90 min · Nedostaju podaci\n        - cell \"25\":\n          - textbox \"Emir Drugi golman, Golovi\": \"25\"\n        - cell:\n          - textbox \"Emir Drugi golman, Asistencije\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Žuti kartoni\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Crveni kartoni\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Udarci\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Udarci u okvir\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Pokušaji dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Uspješna dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Ključna dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Dueli\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Osvojeni dueli\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Napravljeni prekršaji\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Iznuđeni prekršaji\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Zaleđa\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Osvojene lopte\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Izgubljene lopte\": \"0\"\n      - row \"Amar Golman 90 min · Kompletno 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\":\n        - rowheader \"Amar Golman 90 min · Kompletno\":\n          - paragraph: Amar Golman\n          - paragraph: 90 min · Kompletno\n        - cell \"0\":\n          - textbox \"Amar Golman, Golovi\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Asistencije\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Žuti kartoni\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Crveni kartoni\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Udarci\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Udarci u okvir\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Pokušaji dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Uspješna dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Ključna dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Dueli\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Osvojeni dueli\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Napravljeni prekršaji\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Iznuđeni prekršaji\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Zaleđa\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Osvojene lopte\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Izgubljene lopte\": \"0\"\n      - row \"Dženan Šačić veoma dugo prezime za provjeru 90 min · Kompletno 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\":\n        - rowheader \"Dženan Šačić veoma dugo prezime za provjeru 90 min · Kompletno\":\n          - paragraph: Dženan Šačić veoma dugo prezime za provjeru\n          - paragraph: 90 min · Kompletno\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Golovi\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Asistencije\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Žuti kartoni\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Crveni kartoni\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Udarci\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Udarci u okvir\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Pokušaji dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Uspješna dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Ključna dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Dueli\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Osvojeni dueli\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Napravljeni prekršaji\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Iznuđeni prekršaji\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Zaleđa\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Osvojene lopte\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Izgubljene lopte\": \"0\"",
+      "note": "Unsaved editor opened for visual capture only. No statistics save or remove action was submitted."
+    }
+  },
+  {
+    "name": "keeper-grid-light-390",
+    "status": "PASS",
+    "url": "http://localhost:5173/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+    "capture": "keeper-grid-light-390.png",
+    "metrics": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1,
+      "documentWidth": 390,
+      "requestedTheme": {
+        "mode": "light",
+        "resolved": "light"
+      },
+      "dark": false
+    },
+    "details": {
+      "theme": "light",
+      "region": "Golmanska statistika",
+      "selectedTab": {
+        "text": "Golmani (dodatno)",
+        "role": "tab",
+        "color": "rgb(15, 23, 42)",
+        "bg": "rgb(120, 134, 155)",
+        "border": "rgba(0, 0, 0, 0)",
+        "borderWidth": "1px",
+        "outline": "rgb(15, 23, 42)",
+        "outlineWidth": "3px",
+        "offset": "0px",
+        "shadow": "none",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "8px",
+        "rect": {
+          "x": 219.890625,
+          "y": 506,
+          "width": 145.578125,
+          "height": 44,
+          "top": 506,
+          "right": 365.46875,
+          "bottom": 550,
+          "left": 219.890625
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgb(242, 245, 249)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "FORM",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      },
+      "snapshot": "- region \"Golmanska statistika\":\n  - table:\n    - rowgroup:\n      - row \"Golman Odbrane Primljeni golovi Sačuvana mreža Odbrane penala Radnje\":\n        - columnheader \"Golman\"\n        - columnheader \"Odbrane\":\n          - button \"Odbrane\": OD\n        - columnheader \"Primljeni golovi\":\n          - button \"Primljeni golovi\": PG\n        - columnheader \"Sačuvana mreža\":\n          - button \"Sačuvana mreža\": SM\n        - columnheader \"Odbrane penala\":\n          - button \"Odbrane penala\": OP\n        - columnheader \"Radnje\"\n    - rowgroup:\n      - row \"Amar Golman 90 min · Kompletno 35 1 0 Ukloni golmansku statistiku\":\n        - rowheader \"Amar Golman 90 min · Kompletno\":\n          - paragraph: Amar Golman\n          - paragraph: 90 min · Kompletno\n        - cell \"35\":\n          - textbox \"Amar Golman, Odbrane\": \"35\"\n        - cell \"1\":\n          - textbox \"Amar Golman, Primljeni golovi\": \"1\"\n        - cell:\n          - combobox \"Amar Golman, Sačuvana mreža\": Ne\n        - cell \"0\":\n          - textbox \"Amar Golman, Odbrane penala\": \"0\"\n        - cell \"Ukloni golmansku statistiku\":\n          - button \"Ukloni golmansku statistiku\"\n      - row \"Dženan Šačić veoma dugo prezime za provjeru 90 min · Kompletno 2 1 0 Ukloni golmansku statistiku\":\n        - rowheader \"Dženan Šačić veoma dugo prezime za provjeru 90 min · Kompletno\":\n          - paragraph: Dženan Šačić veoma dugo prezime za provjeru\n          - paragraph: 90 min · Kompletno\n        - cell \"2\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Odbrane\": \"2\"\n        - cell \"1\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Primljeni golovi\": \"1\"\n        - cell:\n          - combobox \"Dženan Šačić veoma dugo prezime za provjeru, Sačuvana mreža\": Ne\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Odbrane penala\": \"0\"\n        - cell \"Ukloni golmansku statistiku\":\n          - button \"Ukloni golmansku statistiku\"",
+      "note": "Unsaved editor opened for visual capture only. No statistics save or remove action was submitted."
+    }
+  },
+  {
+    "name": "player-grid-light-1440",
+    "status": "PASS",
+    "url": "http://localhost:5173/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+    "capture": "player-grid-light-1440.png",
+    "metrics": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "dpr": 1,
+      "documentWidth": 1440,
+      "requestedTheme": {
+        "mode": "light",
+        "resolved": "light"
+      },
+      "dark": false
+    },
+    "details": {
+      "theme": "light",
+      "region": "Statistika igrača",
+      "selectedTab": {
+        "text": "Igrači (uključujući golmane)",
+        "role": "tab",
+        "color": "rgb(15, 23, 42)",
+        "bg": "rgb(120, 134, 155)",
+        "border": "rgba(0, 0, 0, 0)",
+        "borderWidth": "1px",
+        "outline": "rgb(15, 23, 42)",
+        "outlineWidth": "3px",
+        "offset": "0px",
+        "shadow": "none",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "8px",
+        "rect": {
+          "x": 323,
+          "y": 621.5,
+          "width": 201.09375,
+          "height": 40,
+          "top": 621.5,
+          "right": 524.09375,
+          "bottom": 661.5,
+          "left": 323
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgb(242, 245, 249)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "FORM",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      },
+      "snapshot": "- region \"Statistika igrača\":\n  - table:\n    - rowgroup:\n      - row \"Igrač Golovi Asistencije Žuti kartoni Crveni kartoni Udarci Udarci u okvir Pokušaji dodavanja Uspješna dodavanja Ključna dodavanja Dueli Osvojeni dueli Napravljeni prekršaji Iznuđeni prekršaji Zaleđa Osvojene lopte Izgubljene lopte\":\n        - columnheader \"Igrač\"\n        - columnheader \"Golovi\":\n          - button \"Golovi\": GOL\n        - columnheader \"Asistencije\":\n          - button \"Asistencije\": AST\n        - columnheader \"Žuti kartoni\":\n          - button \"Žuti kartoni\": ŽK\n        - columnheader \"Crveni kartoni\":\n          - button \"Crveni kartoni\": CK\n        - columnheader \"Udarci\":\n          - button \"Udarci\": UD\n        - columnheader \"Udarci u okvir\":\n          - button \"Udarci u okvir\": UO\n        - columnheader \"Pokušaji dodavanja\":\n          - button \"Pokušaji dodavanja\": PD\n        - columnheader \"Uspješna dodavanja\":\n          - button \"Uspješna dodavanja\": UD\n        - columnheader \"Ključna dodavanja\":\n          - button \"Ključna dodavanja\": KD\n        - columnheader \"Dueli\":\n          - button \"Dueli\": DU\n        - columnheader \"Osvojeni dueli\":\n          - button \"Osvojeni dueli\": OD\n        - columnheader \"Napravljeni prekršaji\":\n          - button \"Napravljeni prekršaji\": NP\n        - columnheader \"Iznuđeni prekršaji\":\n          - button \"Iznuđeni prekršaji\": IP\n        - columnheader \"Zaleđa\":\n          - button \"Zaleđa\": ZAL\n        - columnheader \"Osvojene lopte\":\n          - button \"Osvojene lopte\": OL\n        - columnheader \"Izgubljene lopte\":\n          - button \"Izgubljene lopte\": IL\n    - rowgroup:\n      - row \"Emir Drugi golman 90 min · Nedostaju podaci 25 0 0 0 0 0 0 0 0 0 0 0 0 0 0\":\n        - rowheader \"Emir Drugi golman 90 min · Nedostaju podaci\":\n          - paragraph: Emir Drugi golman\n          - paragraph: 90 min · Nedostaju podaci\n        - cell \"25\":\n          - textbox \"Emir Drugi golman, Golovi\": \"25\"\n        - cell:\n          - textbox \"Emir Drugi golman, Asistencije\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Žuti kartoni\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Crveni kartoni\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Udarci\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Udarci u okvir\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Pokušaji dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Uspješna dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Ključna dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Dueli\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Osvojeni dueli\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Napravljeni prekršaji\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Iznuđeni prekršaji\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Zaleđa\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Osvojene lopte\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Izgubljene lopte\": \"0\"\n      - row \"Amar Golman 90 min · Kompletno 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\":\n        - rowheader \"Amar Golman 90 min · Kompletno\":\n          - paragraph: Amar Golman\n          - paragraph: 90 min · Kompletno\n        - cell \"0\":\n          - textbox \"Amar Golman, Golovi\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Asistencije\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Žuti kartoni\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Crveni kartoni\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Udarci\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Udarci u okvir\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Pokušaji dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Uspješna dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Ključna dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Dueli\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Osvojeni dueli\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Napravljeni prekršaji\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Iznuđeni prekršaji\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Zaleđa\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Osvojene lopte\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Izgubljene lopte\": \"0\"\n      - row \"Dženan Šačić veoma dugo prezime za provjeru 90 min · Kompletno 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\":\n        - rowheader \"Dženan Šačić veoma dugo prezime za provjeru 90 min · Kompletno\":\n          - paragraph: Dženan Šačić veoma dugo prezime za provjeru\n          - paragraph: 90 min · Kompletno\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Golovi\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Asistencije\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Žuti kartoni\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Crveni kartoni\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Udarci\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Udarci u okvir\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Pokušaji dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Uspješna dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Ključna dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Dueli\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Osvojeni dueli\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Napravljeni prekršaji\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Iznuđeni prekršaji\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Zaleđa\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Osvojene lopte\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Izgubljene lopte\": \"0\"",
+      "note": "Unsaved editor opened for visual capture only. No statistics save or remove action was submitted."
+    }
+  },
+  {
+    "name": "keeper-grid-light-1440",
+    "status": "PASS",
+    "url": "http://localhost:5173/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+    "capture": "keeper-grid-light-1440.png",
+    "metrics": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "dpr": 1,
+      "documentWidth": 1440,
+      "requestedTheme": {
+        "mode": "light",
+        "resolved": "light"
+      },
+      "dark": false
+    },
+    "details": {
+      "theme": "light",
+      "region": "Golmanska statistika",
+      "selectedTab": {
+        "text": "Golmani (dodatno)",
+        "role": "tab",
+        "color": "rgb(15, 23, 42)",
+        "bg": "rgb(120, 134, 155)",
+        "border": "rgba(0, 0, 0, 0)",
+        "borderWidth": "1px",
+        "outline": "rgb(15, 23, 42)",
+        "outlineWidth": "3px",
+        "offset": "0px",
+        "shadow": "none",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "8px",
+        "rect": {
+          "x": 523.890625,
+          "y": 621.5,
+          "width": 145.578125,
+          "height": 40,
+          "top": 621.5,
+          "right": 669.46875,
+          "bottom": 661.5,
+          "left": 523.890625
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgb(242, 245, 249)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "FORM",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      },
+      "snapshot": "- region \"Golmanska statistika\":\n  - table:\n    - rowgroup:\n      - row \"Golman Odbrane Primljeni golovi Sačuvana mreža Odbrane penala Radnje\":\n        - columnheader \"Golman\"\n        - columnheader \"Odbrane\":\n          - button \"Odbrane\": OD\n        - columnheader \"Primljeni golovi\":\n          - button \"Primljeni golovi\": PG\n        - columnheader \"Sačuvana mreža\":\n          - button \"Sačuvana mreža\": SM\n        - columnheader \"Odbrane penala\":\n          - button \"Odbrane penala\": OP\n        - columnheader \"Radnje\"\n    - rowgroup:\n      - row \"Amar Golman 90 min · Kompletno 35 1 0 Ukloni golmansku statistiku\":\n        - rowheader \"Amar Golman 90 min · Kompletno\":\n          - paragraph: Amar Golman\n          - paragraph: 90 min · Kompletno\n        - cell \"35\":\n          - textbox \"Amar Golman, Odbrane\": \"35\"\n        - cell \"1\":\n          - textbox \"Amar Golman, Primljeni golovi\": \"1\"\n        - cell:\n          - combobox \"Amar Golman, Sačuvana mreža\": Ne\n        - cell \"0\":\n          - textbox \"Amar Golman, Odbrane penala\": \"0\"\n        - cell \"Ukloni golmansku statistiku\":\n          - button \"Ukloni golmansku statistiku\"\n      - row \"Dženan Šačić veoma dugo prezime za provjeru 90 min · Kompletno 2 1 0 Ukloni golmansku statistiku\":\n        - rowheader \"Dženan Šačić veoma dugo prezime za provjeru 90 min · Kompletno\":\n          - paragraph: Dženan Šačić veoma dugo prezime za provjeru\n          - paragraph: 90 min · Kompletno\n        - cell \"2\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Odbrane\": \"2\"\n        - cell \"1\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Primljeni golovi\": \"1\"\n        - cell:\n          - combobox \"Dženan Šačić veoma dugo prezime za provjeru, Sačuvana mreža\": Ne\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Odbrane penala\": \"0\"\n        - cell \"Ukloni golmansku statistiku\":\n          - button \"Ukloni golmansku statistiku\"",
+      "note": "Unsaved editor opened for visual capture only. No statistics save or remove action was submitted."
+    }
+  },
+  {
+    "name": "dashboard-dark-390",
+    "status": "PASS",
+    "url": "http://localhost:5173/?teamId=09a6c4b3-f569-4259-994c-bb1e1f4c6a7f&seasonId=b50ac989-a94a-4c6c-bc73-fef892d08f11",
+    "capture": "dashboard-dark-390.png",
+    "metrics": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1,
+      "documentWidth": 390,
+      "requestedTheme": {
+        "mode": "dark",
+        "resolved": "dark"
+      },
+      "dark": true
+    },
+    "details": {
+      "title": "Kontrolna ploča",
+      "chart": [
+        "Golovi u posljednjim utakmicamaGolovi u posljednjim utakmicama. Tablica ili lista iznad sadrži isti podatak.\n [data-chart=chart-_r_e_] {\n  --color-za: var(--primary);\n  --color-protiv: var(--chart-2);\n}\n\n\n.dark [data-chart=chart-_r_e_] {\n  --color-za: var(--primary);\n  --color-protiv: var(--chart-2);\n}\nFK VeležProtivnik01.12.2026.25.11.2026.23.11.2026.01234"
+      ],
+      "panels": [
+        "Posljednje utakmice",
+        "Izvještaji utakmica",
+        "Trenutna dostupnost",
+        "Lideri statistike",
+        "Fizičko opterećenje"
+      ]
+    }
+  },
+  {
+    "name": "reports-dark-390",
+    "status": "PASS",
+    "url": "http://localhost:5173/match-reports?teamId=09a6c4b3-f569-4259-994c-bb1e1f4c6a7f",
+    "capture": "reports-dark-390.png",
+    "metrics": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1,
+      "documentWidth": 390,
+      "requestedTheme": {
+        "mode": "dark",
+        "resolved": "dark"
+      },
+      "dark": true
+    },
+    "details": {
+      "snapshot": "- main:\n  - heading \"Izvještaji utakmica\" [level=1]\n  - paragraph: Red za pregled i tok verifikacije izvještaja utakmica.\n  - group:\n    - text: Sezona\n    - combobox \"Sezona\": Sve sezone\n  - group:\n    - text: Selekcija\n    - combobox \"Selekcija\": GA provjera selekcije\n  - group:\n    - text: Takmičenje\n    - combobox \"Takmičenje\": Sva takmičenja\n  - group:\n    - text: Status izvještaja\n    - combobox \"Status izvještaja\": Svi izvještaji\n  - group:\n    - text: Datum od\n    - button \"Datum od\"\n  - group:\n    - text: Datum do\n    - button \"Datum do\"\n  - button \"Poništi filtere\"\n  - region \"Izvještaji utakmica\":\n    - table:\n      - rowgroup:\n        - row \"Utakmica Takmičenje Status Poslano Verificirano Korekcija\":\n          - columnheader \"Utakmica\"\n          - columnheader \"Takmičenje\"\n          - columnheader \"Status\"\n          - columnheader \"Poslano\"\n          - columnheader \"Verificirano\"\n          - columnheader \"Korekcija\"\n          - columnheader\n      - rowgroup:\n        - row \"GA provjera selekcije – GA protivnik 01.12.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 01.12.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=audit\n            - text: 01.12.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 26.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 26.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/34dbf5fe-95f1-4fd9-9ced-95e8ae4b7280?tab=audit\n            - text: 26.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 25.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 25.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/ecde71ed-819f-4935-96c9-45752a3f3879?tab=audit\n            - text: 25.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 24.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 24.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/5a1c9c66-71aa-4c77-a04a-a4a16e4fcedd?tab=audit\n            - text: 24.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 23.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 23.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/d9adeb83-928e-462d-9854-974547f5dd96?tab=audit\n            - text: 23.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 22.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 22.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/b4303ed8-20e3-4d66-8663-a4109fa51121?tab=audit\n            - text: 22.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 21.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 21.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/114b3cc4-c5bd-439f-9618-a0dc8dae574d?tab=audit\n            - text: 21.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 20.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 20.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/05c3d534-b1ef-4008-9a41-ee0d4727a44c?tab=audit\n            - text: 20.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 19.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 19.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/8d746629-c54b-431d-b2e6-a5d7b4197137?tab=audit\n            - text: 19.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 18.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 18.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/22319a07-fe47-4401-834c-f50eb32fc71c?tab=audit\n            - text: 18.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 17.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 17.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/6262c944-2dc6-4c2c-aaec-31bb953e73d4?tab=audit\n            - text: 17.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 16.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 16.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/cd7592b7-0513-4805-97a0-ad3228b802f7?tab=audit\n            - text: 16.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 15.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 15.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/3c7905c6-4b80-4967-b6fe-436af6eff3b1?tab=audit\n            - text: 15.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 14.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 14.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/b6a65b03-cb19-442a-a8ab-d5fcccba1c27?tab=audit\n            - text: 14.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 13.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 13.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/c86c7b65-815a-42a1-b01e-ed978978261d?tab=audit\n            - text: 13.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 12.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 12.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/15be81bd-32c5-4b39-b359-292bb7f51516?tab=audit\n            - text: 12.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 11.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 11.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/d09b11e5-3517-4f19-a6e4-b067fec3329a?tab=audit\n            - text: 11.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 10.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 10.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/1e83c8d5-d4e4-49f6-bb00-6947baf05901?tab=audit\n            - text: 10.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 09.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 09.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/32926d45-c1d5-4153-a980-62a92b73e582?tab=audit\n            - text: 09.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 08.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 08.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/49adf4a8-fbc2-49e9-8324-b9ed311f3326?tab=audit\n            - text: 08.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 07.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 07.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/6c5b4c69-891b-4a38-9a65-85c9926cde28?tab=audit\n            - text: 07.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 06.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 06.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/76e4256b-2be7-42e0-b968-e5eed6fc143a?tab=audit\n            - text: 06.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 05.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 05.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/03e5e993-767b-4462-836c-c9aa487c24f8?tab=audit\n            - text: 05.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 04.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 04.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/1bfe07f8-d8f4-40cd-b174-e6c9a5a58733?tab=audit\n            - text: 04.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n        - row \"GA provjera selekcije – GA protivnik 03.11.2026. 17:00 GA provjera takmičenja Nacrt — — — Radnje za izvještaj\":\n          - cell \"GA provjera selekcije – GA protivnik 03.11.2026. 17:00\":\n            - link \"GA provjera selekcije – GA protivnik\":\n              - /url: /matches/1e4d65c5-e675-4667-b1d8-e7ac073e9f4b?tab=audit\n            - text: 03.11.2026. 17:00\n          - cell \"GA provjera takmičenja\"\n          - cell \"Nacrt\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"—\"\n          - cell \"Radnje za izvještaj\":\n            - button \"Radnje za izvještaj\"\n  - paragraph: \"Ukupno: 27\"\n  - navigation \"Stranice rezultata\":\n    - list:\n      - listitem: Stranica 1 od 2\n      - listitem:\n        - button \"Prethodna\" [disabled]\n      - listitem:\n        - link \"Sljedeća\":\n          - /url: /match-reports?teamId=09a6c4b3-f569-4259-994c-bb1e1f4c6a7f&page=2"
+    }
+  },
+  {
+    "name": "staff-form-dark-390",
+    "status": "PASS",
+    "url": "http://localhost:5173/settings/seasons",
+    "capture": "staff-form-dark-390.png",
+    "metrics": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1,
+      "documentWidth": 390,
+      "requestedTheme": {
+        "mode": "dark",
+        "resolved": "dark"
+      },
+      "dark": true
+    },
+    "details": {
+      "dialog": {
+        "text": "Nova sezonaPopunite obavezna polja i sačuvajte promjene.* Obavezna poljaNaziv*Unesite naziv.Datum početka*Odaberite datumObavezno polje.Unesite datum početka.Datum završetka*Odaberite datumObavezno polje.Unesite datum završetka.OdustaniSačuvajZatvori",
+        "role": "dialog",
+        "color": "rgb(241, 245, 249)",
+        "bg": "rgb(39, 53, 77)",
+        "border": "rgb(50, 60, 82)",
+        "borderWidth": "0px",
+        "outline": "rgb(241, 245, 249)",
+        "outlineWidth": "3px",
+        "offset": "0px",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.36) 0px 16px 40px -12px",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "12px",
+        "rect": {
+          "x": 16,
+          "y": 137.75,
+          "width": 358,
+          "height": 568.5,
+          "top": 137.75,
+          "right": 374,
+          "bottom": 706.25,
+          "left": 16
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "BODY",
+            "bg": "rgb(11, 19, 38)"
+          },
+          {
+            "tag": "HTML",
+            "bg": "rgb(11, 19, 38)"
+          }
+        ]
+      },
+      "snapshot": "- dialog \"Nova sezona\":\n  - heading \"Nova sezona\" [level=2]\n  - paragraph: Popunite obavezna polja i sačuvajte promjene.\n  - paragraph: \"* Obavezna polja\"\n  - group:\n    - text: Naziv\n    - textbox \"Naziv\" [invalid]\n    - alert: Unesite naziv.\n  - group:\n    - text: Datum početka\n    - button \"Datum početka\": Odaberite datum\n    - text: Obavezno polje.\n    - alert: Unesite datum početka.\n  - group:\n    - text: Datum završetka\n    - button \"Datum završetka\": Odaberite datum\n    - text: Obavezno polje.\n    - alert: Unesite datum završetka.\n  - button \"Odustani\"\n  - button \"Sačuvaj\"\n  - button \"Zatvori\""
+    }
+  },
+  {
+    "name": "dropdown-dark-390",
+    "status": "PASS",
+    "url": "http://localhost:5173/?teamId=09a6c4b3-f569-4259-994c-bb1e1f4c6a7f&seasonId=b50ac989-a94a-4c6c-bc73-fef892d08f11",
+    "capture": "dropdown-dark-390.png",
+    "metrics": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1,
+      "documentWidth": 390,
+      "requestedTheme": {
+        "mode": "dark",
+        "resolved": "dark"
+      },
+      "dark": true
+    },
+    "details": {
+      "snapshot": "- menu \"Otvori korisnički meni za synthetic-admin@example.test\":\n  - group \"Tema\":\n    - text: Tema\n    - menuitemradio \"Svijetla\"\n    - menuitemradio \"Tamna\" [checked]\n    - menuitemradio \"Sistemska\"\n  - separator\n  - group:\n    - menuitem \"Odjava\"",
+      "focused": {
+        "text": "Svijetla",
+        "rect": {
+          "x": 16,
+          "y": 581,
+          "width": 256,
+          "height": 44,
+          "top": 581,
+          "right": 272,
+          "bottom": 625,
+          "left": 16
+        }
+      }
+    }
+  },
+  {
+    "name": "player-grid-dark-390",
+    "status": "PASS",
+    "url": "http://localhost:5173/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+    "capture": "player-grid-dark-390.png",
+    "metrics": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1,
+      "documentWidth": 390,
+      "requestedTheme": {
+        "mode": "dark",
+        "resolved": "dark"
+      },
+      "dark": true
+    },
+    "details": {
+      "theme": "dark",
+      "region": "Statistika igrača",
+      "selectedTab": {
+        "text": "Igrači (uključujući golmane)",
+        "role": "tab",
+        "color": "rgb(11, 19, 38)",
+        "bg": "rgb(111, 127, 151)",
+        "border": "rgba(0, 0, 0, 0)",
+        "borderWidth": "1px",
+        "outline": "rgb(11, 19, 38)",
+        "outlineWidth": "3px",
+        "offset": "0px",
+        "shadow": "none",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "8px",
+        "rect": {
+          "x": 19,
+          "y": 506,
+          "width": 201.09375,
+          "height": 44,
+          "top": 506,
+          "right": 220.09375,
+          "bottom": 550,
+          "left": 19
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgb(20, 31, 50)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "FORM",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      },
+      "snapshot": "- region \"Statistika igrača\":\n  - table:\n    - rowgroup:\n      - row \"Igrač Golovi Asistencije Žuti kartoni Crveni kartoni Udarci Udarci u okvir Pokušaji dodavanja Uspješna dodavanja Ključna dodavanja Dueli Osvojeni dueli Napravljeni prekršaji Iznuđeni prekršaji Zaleđa Osvojene lopte Izgubljene lopte\":\n        - columnheader \"Igrač\"\n        - columnheader \"Golovi\":\n          - button \"Golovi\": GOL\n        - columnheader \"Asistencije\":\n          - button \"Asistencije\": AST\n        - columnheader \"Žuti kartoni\":\n          - button \"Žuti kartoni\": ŽK\n        - columnheader \"Crveni kartoni\":\n          - button \"Crveni kartoni\": CK\n        - columnheader \"Udarci\":\n          - button \"Udarci\": UD\n        - columnheader \"Udarci u okvir\":\n          - button \"Udarci u okvir\": UO\n        - columnheader \"Pokušaji dodavanja\":\n          - button \"Pokušaji dodavanja\": PD\n        - columnheader \"Uspješna dodavanja\":\n          - button \"Uspješna dodavanja\": UD\n        - columnheader \"Ključna dodavanja\":\n          - button \"Ključna dodavanja\": KD\n        - columnheader \"Dueli\":\n          - button \"Dueli\": DU\n        - columnheader \"Osvojeni dueli\":\n          - button \"Osvojeni dueli\": OD\n        - columnheader \"Napravljeni prekršaji\":\n          - button \"Napravljeni prekršaji\": NP\n        - columnheader \"Iznuđeni prekršaji\":\n          - button \"Iznuđeni prekršaji\": IP\n        - columnheader \"Zaleđa\":\n          - button \"Zaleđa\": ZAL\n        - columnheader \"Osvojene lopte\":\n          - button \"Osvojene lopte\": OL\n        - columnheader \"Izgubljene lopte\":\n          - button \"Izgubljene lopte\": IL\n    - rowgroup:\n      - row \"Emir Drugi golman 90 min · Nedostaju podaci 25 0 0 0 0 0 0 0 0 0 0 0 0 0 0\":\n        - rowheader \"Emir Drugi golman 90 min · Nedostaju podaci\":\n          - paragraph: Emir Drugi golman\n          - paragraph: 90 min · Nedostaju podaci\n        - cell \"25\":\n          - textbox \"Emir Drugi golman, Golovi\": \"25\"\n        - cell:\n          - textbox \"Emir Drugi golman, Asistencije\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Žuti kartoni\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Crveni kartoni\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Udarci\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Udarci u okvir\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Pokušaji dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Uspješna dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Ključna dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Dueli\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Osvojeni dueli\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Napravljeni prekršaji\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Iznuđeni prekršaji\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Zaleđa\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Osvojene lopte\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Izgubljene lopte\": \"0\"\n      - row \"Amar Golman 90 min · Kompletno 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\":\n        - rowheader \"Amar Golman 90 min · Kompletno\":\n          - paragraph: Amar Golman\n          - paragraph: 90 min · Kompletno\n        - cell \"0\":\n          - textbox \"Amar Golman, Golovi\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Asistencije\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Žuti kartoni\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Crveni kartoni\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Udarci\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Udarci u okvir\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Pokušaji dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Uspješna dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Ključna dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Dueli\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Osvojeni dueli\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Napravljeni prekršaji\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Iznuđeni prekršaji\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Zaleđa\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Osvojene lopte\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Izgubljene lopte\": \"0\"\n      - row \"Dženan Šačić veoma dugo prezime za provjeru 90 min · Kompletno 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\":\n        - rowheader \"Dženan Šačić veoma dugo prezime za provjeru 90 min · Kompletno\":\n          - paragraph: Dženan Šačić veoma dugo prezime za provjeru\n          - paragraph: 90 min · Kompletno\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Golovi\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Asistencije\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Žuti kartoni\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Crveni kartoni\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Udarci\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Udarci u okvir\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Pokušaji dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Uspješna dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Ključna dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Dueli\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Osvojeni dueli\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Napravljeni prekršaji\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Iznuđeni prekršaji\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Zaleđa\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Osvojene lopte\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Izgubljene lopte\": \"0\"",
+      "note": "Unsaved editor opened for visual capture only. No statistics save or remove action was submitted."
+    }
+  },
+  {
+    "name": "keeper-grid-dark-390",
+    "status": "PASS",
+    "url": "http://localhost:5173/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+    "capture": "keeper-grid-dark-390.png",
+    "metrics": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 1,
+      "documentWidth": 390,
+      "requestedTheme": {
+        "mode": "dark",
+        "resolved": "dark"
+      },
+      "dark": true
+    },
+    "details": {
+      "theme": "dark",
+      "region": "Golmanska statistika",
+      "selectedTab": {
+        "text": "Golmani (dodatno)",
+        "role": "tab",
+        "color": "rgb(11, 19, 38)",
+        "bg": "rgb(111, 127, 151)",
+        "border": "rgba(0, 0, 0, 0)",
+        "borderWidth": "1px",
+        "outline": "rgb(11, 19, 38)",
+        "outlineWidth": "3px",
+        "offset": "0px",
+        "shadow": "none",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "8px",
+        "rect": {
+          "x": 219.890625,
+          "y": 506,
+          "width": 145.578125,
+          "height": 44,
+          "top": 506,
+          "right": 365.46875,
+          "bottom": 550,
+          "left": 219.890625
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgb(20, 31, 50)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "FORM",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      },
+      "snapshot": "- region \"Golmanska statistika\":\n  - table:\n    - rowgroup:\n      - row \"Golman Odbrane Primljeni golovi Sačuvana mreža Odbrane penala Radnje\":\n        - columnheader \"Golman\"\n        - columnheader \"Odbrane\":\n          - button \"Odbrane\": OD\n        - columnheader \"Primljeni golovi\":\n          - button \"Primljeni golovi\": PG\n        - columnheader \"Sačuvana mreža\":\n          - button \"Sačuvana mreža\": SM\n        - columnheader \"Odbrane penala\":\n          - button \"Odbrane penala\": OP\n        - columnheader \"Radnje\"\n    - rowgroup:\n      - row \"Amar Golman 90 min · Kompletno 35 1 0 Ukloni golmansku statistiku\":\n        - rowheader \"Amar Golman 90 min · Kompletno\":\n          - paragraph: Amar Golman\n          - paragraph: 90 min · Kompletno\n        - cell \"35\":\n          - textbox \"Amar Golman, Odbrane\": \"35\"\n        - cell \"1\":\n          - textbox \"Amar Golman, Primljeni golovi\": \"1\"\n        - cell:\n          - combobox \"Amar Golman, Sačuvana mreža\": Ne\n        - cell \"0\":\n          - textbox \"Amar Golman, Odbrane penala\": \"0\"\n        - cell \"Ukloni golmansku statistiku\":\n          - button \"Ukloni golmansku statistiku\"\n      - row \"Dženan Šačić veoma dugo prezime za provjeru 90 min · Kompletno 2 1 0 Ukloni golmansku statistiku\":\n        - rowheader \"Dženan Šačić veoma dugo prezime za provjeru 90 min · Kompletno\":\n          - paragraph: Dženan Šačić veoma dugo prezime za provjeru\n          - paragraph: 90 min · Kompletno\n        - cell \"2\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Odbrane\": \"2\"\n        - cell \"1\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Primljeni golovi\": \"1\"\n        - cell:\n          - combobox \"Dženan Šačić veoma dugo prezime za provjeru, Sačuvana mreža\": Ne\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Odbrane penala\": \"0\"\n        - cell \"Ukloni golmansku statistiku\":\n          - button \"Ukloni golmansku statistiku\"",
+      "note": "Unsaved editor opened for visual capture only. No statistics save or remove action was submitted."
+    }
+  },
+  {
+    "name": "player-grid-dark-1440",
+    "status": "PASS",
+    "url": "http://localhost:5173/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+    "capture": "player-grid-dark-1440.png",
+    "metrics": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "dpr": 1,
+      "documentWidth": 1440,
+      "requestedTheme": {
+        "mode": "dark",
+        "resolved": "dark"
+      },
+      "dark": true
+    },
+    "details": {
+      "theme": "dark",
+      "region": "Statistika igrača",
+      "selectedTab": {
+        "text": "Igrači (uključujući golmane)",
+        "role": "tab",
+        "color": "rgb(11, 19, 38)",
+        "bg": "rgb(111, 127, 151)",
+        "border": "rgba(0, 0, 0, 0)",
+        "borderWidth": "1px",
+        "outline": "rgb(11, 19, 38)",
+        "outlineWidth": "3px",
+        "offset": "0px",
+        "shadow": "none",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "8px",
+        "rect": {
+          "x": 323,
+          "y": 621.5,
+          "width": 201.09375,
+          "height": 40,
+          "top": 621.5,
+          "right": 524.09375,
+          "bottom": 661.5,
+          "left": 323
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgb(20, 31, 50)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "FORM",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      },
+      "snapshot": "- region \"Statistika igrača\":\n  - table:\n    - rowgroup:\n      - row \"Igrač Golovi Asistencije Žuti kartoni Crveni kartoni Udarci Udarci u okvir Pokušaji dodavanja Uspješna dodavanja Ključna dodavanja Dueli Osvojeni dueli Napravljeni prekršaji Iznuđeni prekršaji Zaleđa Osvojene lopte Izgubljene lopte\":\n        - columnheader \"Igrač\"\n        - columnheader \"Golovi\":\n          - button \"Golovi\": GOL\n        - columnheader \"Asistencije\":\n          - button \"Asistencije\": AST\n        - columnheader \"Žuti kartoni\":\n          - button \"Žuti kartoni\": ŽK\n        - columnheader \"Crveni kartoni\":\n          - button \"Crveni kartoni\": CK\n        - columnheader \"Udarci\":\n          - button \"Udarci\": UD\n        - columnheader \"Udarci u okvir\":\n          - button \"Udarci u okvir\": UO\n        - columnheader \"Pokušaji dodavanja\":\n          - button \"Pokušaji dodavanja\": PD\n        - columnheader \"Uspješna dodavanja\":\n          - button \"Uspješna dodavanja\": UD\n        - columnheader \"Ključna dodavanja\":\n          - button \"Ključna dodavanja\": KD\n        - columnheader \"Dueli\":\n          - button \"Dueli\": DU\n        - columnheader \"Osvojeni dueli\":\n          - button \"Osvojeni dueli\": OD\n        - columnheader \"Napravljeni prekršaji\":\n          - button \"Napravljeni prekršaji\": NP\n        - columnheader \"Iznuđeni prekršaji\":\n          - button \"Iznuđeni prekršaji\": IP\n        - columnheader \"Zaleđa\":\n          - button \"Zaleđa\": ZAL\n        - columnheader \"Osvojene lopte\":\n          - button \"Osvojene lopte\": OL\n        - columnheader \"Izgubljene lopte\":\n          - button \"Izgubljene lopte\": IL\n    - rowgroup:\n      - row \"Emir Drugi golman 90 min · Nedostaju podaci 25 0 0 0 0 0 0 0 0 0 0 0 0 0 0\":\n        - rowheader \"Emir Drugi golman 90 min · Nedostaju podaci\":\n          - paragraph: Emir Drugi golman\n          - paragraph: 90 min · Nedostaju podaci\n        - cell \"25\":\n          - textbox \"Emir Drugi golman, Golovi\": \"25\"\n        - cell:\n          - textbox \"Emir Drugi golman, Asistencije\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Žuti kartoni\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Crveni kartoni\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Udarci\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Udarci u okvir\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Pokušaji dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Uspješna dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Ključna dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Dueli\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Osvojeni dueli\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Napravljeni prekršaji\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Iznuđeni prekršaji\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Zaleđa\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Osvojene lopte\": \"0\"\n        - cell \"0\":\n          - textbox \"Emir Drugi golman, Izgubljene lopte\": \"0\"\n      - row \"Amar Golman 90 min · Kompletno 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\":\n        - rowheader \"Amar Golman 90 min · Kompletno\":\n          - paragraph: Amar Golman\n          - paragraph: 90 min · Kompletno\n        - cell \"0\":\n          - textbox \"Amar Golman, Golovi\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Asistencije\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Žuti kartoni\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Crveni kartoni\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Udarci\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Udarci u okvir\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Pokušaji dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Uspješna dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Ključna dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Dueli\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Osvojeni dueli\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Napravljeni prekršaji\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Iznuđeni prekršaji\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Zaleđa\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Osvojene lopte\": \"0\"\n        - cell \"0\":\n          - textbox \"Amar Golman, Izgubljene lopte\": \"0\"\n      - row \"Dženan Šačić veoma dugo prezime za provjeru 90 min · Kompletno 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\":\n        - rowheader \"Dženan Šačić veoma dugo prezime za provjeru 90 min · Kompletno\":\n          - paragraph: Dženan Šačić veoma dugo prezime za provjeru\n          - paragraph: 90 min · Kompletno\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Golovi\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Asistencije\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Žuti kartoni\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Crveni kartoni\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Udarci\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Udarci u okvir\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Pokušaji dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Uspješna dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Ključna dodavanja\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Dueli\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Osvojeni dueli\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Napravljeni prekršaji\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Iznuđeni prekršaji\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Zaleđa\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Osvojene lopte\": \"0\"\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Izgubljene lopte\": \"0\"",
+      "note": "Unsaved editor opened for visual capture only. No statistics save or remove action was submitted."
+    }
+  },
+  {
+    "name": "keeper-grid-dark-1440",
+    "status": "PASS",
+    "url": "http://localhost:5173/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=statistics",
+    "capture": "keeper-grid-dark-1440.png",
+    "metrics": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "dpr": 1,
+      "documentWidth": 1440,
+      "requestedTheme": {
+        "mode": "dark",
+        "resolved": "dark"
+      },
+      "dark": true
+    },
+    "details": {
+      "theme": "dark",
+      "region": "Golmanska statistika",
+      "selectedTab": {
+        "text": "Golmani (dodatno)",
+        "role": "tab",
+        "color": "rgb(11, 19, 38)",
+        "bg": "rgb(111, 127, 151)",
+        "border": "rgba(0, 0, 0, 0)",
+        "borderWidth": "1px",
+        "outline": "rgb(11, 19, 38)",
+        "outlineWidth": "3px",
+        "offset": "0px",
+        "shadow": "none",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "8px",
+        "rect": {
+          "x": 523.890625,
+          "y": 621.5,
+          "width": 145.578125,
+          "height": 40,
+          "top": 621.5,
+          "right": 669.46875,
+          "bottom": 661.5,
+          "left": 523.890625
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgb(20, 31, 50)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "FORM",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      },
+      "snapshot": "- region \"Golmanska statistika\":\n  - table:\n    - rowgroup:\n      - row \"Golman Odbrane Primljeni golovi Sačuvana mreža Odbrane penala Radnje\":\n        - columnheader \"Golman\"\n        - columnheader \"Odbrane\":\n          - button \"Odbrane\": OD\n        - columnheader \"Primljeni golovi\":\n          - button \"Primljeni golovi\": PG\n        - columnheader \"Sačuvana mreža\":\n          - button \"Sačuvana mreža\": SM\n        - columnheader \"Odbrane penala\":\n          - button \"Odbrane penala\": OP\n        - columnheader \"Radnje\"\n    - rowgroup:\n      - row \"Amar Golman 90 min · Kompletno 35 1 0 Ukloni golmansku statistiku\":\n        - rowheader \"Amar Golman 90 min · Kompletno\":\n          - paragraph: Amar Golman\n          - paragraph: 90 min · Kompletno\n        - cell \"35\":\n          - textbox \"Amar Golman, Odbrane\": \"35\"\n        - cell \"1\":\n          - textbox \"Amar Golman, Primljeni golovi\": \"1\"\n        - cell:\n          - combobox \"Amar Golman, Sačuvana mreža\": Ne\n        - cell \"0\":\n          - textbox \"Amar Golman, Odbrane penala\": \"0\"\n        - cell \"Ukloni golmansku statistiku\":\n          - button \"Ukloni golmansku statistiku\"\n      - row \"Dženan Šačić veoma dugo prezime za provjeru 90 min · Kompletno 2 1 0 Ukloni golmansku statistiku\":\n        - rowheader \"Dženan Šačić veoma dugo prezime za provjeru 90 min · Kompletno\":\n          - paragraph: Dženan Šačić veoma dugo prezime za provjeru\n          - paragraph: 90 min · Kompletno\n        - cell \"2\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Odbrane\": \"2\"\n        - cell \"1\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Primljeni golovi\": \"1\"\n        - cell:\n          - combobox \"Dženan Šačić veoma dugo prezime za provjeru, Sačuvana mreža\": Ne\n        - cell \"0\":\n          - textbox \"Dženan Šačić veoma dugo prezime za provjeru, Odbrane penala\": \"0\"\n        - cell \"Ukloni golmansku statistiku\":\n          - button \"Ukloni golmansku statistiku\"",
+      "note": "Unsaved editor opened for visual capture only. No statistics save or remove action was submitted."
+    }
+  }
+]

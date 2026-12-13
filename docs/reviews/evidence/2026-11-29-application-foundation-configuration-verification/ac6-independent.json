@@ -1,0 +1,81 @@
+{
+  "rejections": {
+    "JSON": {
+      "exit_nonzero": true,
+      "staff_rows": 0,
+      "profile_rows": 0,
+      "marker_in_diagnostics": false
+    },
+    "User Secrets": {
+      "exit_nonzero": true,
+      "staff_rows": 0,
+      "profile_rows": 0,
+      "marker_in_diagnostics": false
+    },
+    "environment": {
+      "exit_nonzero": true,
+      "staff_rows": 0,
+      "profile_rows": 0,
+      "marker_in_diagnostics": false
+    },
+    "arguments": {
+      "exit_nonzero": true,
+      "staff_rows": 0,
+      "profile_rows": 0,
+      "marker_in_diagnostics": false
+    },
+    "missing pipe": {
+      "exit_nonzero": true,
+      "staff_rows": 0,
+      "profile_rows": 0,
+      "marker_in_diagnostics": false
+    },
+    "missing target": {
+      "exit_nonzero": true,
+      "staff_rows": 0,
+      "profile_rows": 0,
+      "marker_in_diagnostics": false
+    },
+    "ordinary empty launch": {
+      "exit_nonzero": true,
+      "staff_rows": 0,
+      "profile_rows": 0,
+      "marker_in_diagnostics": false
+    }
+  },
+  "cancellation": {
+    "staff_rows": 0,
+    "profile_rows": 0,
+    "api_child_started": false,
+    "real_windows_terminal": true
+  },
+  "bootstrap_http": {
+    "csrf_missing": 400,
+    "login": 200,
+    "protected_gate": 403
+  },
+  "bootstrap_state": {
+    "staff": 1,
+    "access_profiles": 1,
+    "active": true,
+    "role": "ADMIN",
+    "password_change_required": true,
+    "live_child_args_and_env_clean": true,
+    "delivery": "stdin only"
+  },
+  "ordinary_relaunch_http": {
+    "csrf_missing": 400,
+    "login": 200,
+    "protected_gate": 403
+  },
+  "secrecy": {
+    "artifacts_scanned": 897,
+    "plaintext_matches": 0,
+    "native_stdout_and_stderr_clean": true,
+    "compose_clean": true,
+    "no_plaintext_in_identity_hash_field": true
+  },
+  "pass": true,
+  "scratch_cleanup": true,
+  "terminal_plaintext_absent": true
+}

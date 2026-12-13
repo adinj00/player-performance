@@ -1,3 +1,5 @@
+import { ArrowRight } from "lucide-react";
+import { ListPagination } from "@/components/common/list-pagination";
 import {
   flexRender,
   getCoreRowModel,
@@ -34,6 +36,7 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from "@/components/ui/empty";
+import { Field, FieldLabel } from "@/components/ui/field";
 import {
   Table,
   TableBody,
@@ -153,11 +156,12 @@ export function MatchesPage() {
       {
         header: "Datum i vrijeme",
         cell: (item: MatchResponse) => (
-          <Link
-            className="font-medium hover:underline"
-            to={routePaths.matchDetail(item.id)}
-          >
+          <Link className="app-row-link" to={routePaths.matchDetail(item.id)}>
             {formatUtcDateTime(item.kickoffAtUtc)}
+            <ArrowRight
+              aria-hidden="true"
+              className="inline size-3.5 align-text-bottom"
+            />
           </Link>
         ),
       },
@@ -181,7 +185,7 @@ export function MatchesPage() {
           <div className="flex flex-col gap-1">
             <Badge variant="secondary">{matchStatusLabels[item.status]}</Badge>
             {item.status === "PLAYED" ? (
-              <span className="font-mono">
+              <span className="font-heading tabular-nums">
                 {item.teamScore} : {item.opponentScore}
               </span>
             ) : null}
@@ -280,7 +284,7 @@ export function MatchesPage() {
           onClose={() => setArchiveTarget(null)}
         />
       ) : null}
-      <section className="border-border bg-card grid gap-3 rounded-xl border p-4 sm:grid-cols-2 md:flex md:flex-wrap">
+      <section className="bg-card grid items-end gap-3 rounded-xl p-5 sm:grid-cols-2 md:flex md:flex-wrap lg:p-6">
         <FilterSelect
           label="Sezona"
           emptyLabel="Sve sezone"
@@ -337,46 +341,52 @@ export function MatchesPage() {
           className="w-full md:w-40"
           onChange={(status) => change({ status })}
         />
-        <DatePicker
-          id="matches-date-from"
-          value={filters.dateFrom ?? undefined}
-          onChange={(dateFrom) =>
-            change({
-              dateFrom,
-              dateTo:
-                filters.dateTo && dateFrom > filters.dateTo
-                  ? null
-                  : filters.dateTo,
-            })
-          }
-          placeholder="Datum od"
-          className="w-full md:w-44"
-          disabledDates={
-            filters.dateTo
-              ? { after: new Date(`${filters.dateTo}T00:00:00`) }
-              : undefined
-          }
-        />
-        <DatePicker
-          id="matches-date-to"
-          value={filters.dateTo ?? undefined}
-          onChange={(dateTo) =>
-            change({
-              dateTo,
-              dateFrom:
-                filters.dateFrom && dateTo < filters.dateFrom
-                  ? null
-                  : filters.dateFrom,
-            })
-          }
-          placeholder="Datum do"
-          className="w-full md:w-44"
-          disabledDates={
-            filters.dateFrom
-              ? { before: new Date(`${filters.dateFrom}T00:00:00`) }
-              : undefined
-          }
-        />
+        <Field className="w-full gap-2 md:w-44">
+          <FieldLabel htmlFor="matches-date-from">Datum od</FieldLabel>
+          <DatePicker
+            id="matches-date-from"
+            value={filters.dateFrom ?? undefined}
+            onChange={(dateFrom) =>
+              change({
+                dateFrom,
+                dateTo:
+                  filters.dateTo && dateFrom > filters.dateTo
+                    ? null
+                    : filters.dateTo,
+              })
+            }
+            placeholder="Datum od"
+            className="w-full"
+            disabledDates={
+              filters.dateTo
+                ? { after: new Date(`${filters.dateTo}T00:00:00`) }
+                : undefined
+            }
+          />
+        </Field>
+        <Field className="w-full gap-2 md:w-44">
+          <FieldLabel htmlFor="matches-date-to">Datum do</FieldLabel>
+          <DatePicker
+            id="matches-date-to"
+            value={filters.dateTo ?? undefined}
+            onChange={(dateTo) =>
+              change({
+                dateTo,
+                dateFrom:
+                  filters.dateFrom && dateTo < filters.dateFrom
+                    ? null
+                    : filters.dateFrom,
+              })
+            }
+            placeholder="Datum do"
+            className="w-full"
+            disabledDates={
+              filters.dateFrom
+                ? { before: new Date(`${filters.dateFrom}T00:00:00`) }
+                : undefined
+            }
+          />
+        </Field>
         <label className="flex shrink-0 items-center gap-2 text-sm">
           <Checkbox
             id="matches-include-archived"
@@ -389,7 +399,7 @@ export function MatchesPage() {
         </label>
       </section>
       {matches.isLoading || settings.isLoading ? (
-        <LoadingState />
+        <LoadingState layout="table" />
       ) : matches.isError ? (
         <ErrorState
           description="Utakmice nije moguće učitati."
@@ -415,7 +425,7 @@ export function MatchesPage() {
           </EmptyHeader>
           <EmptyContent>
             {hasFilters ? (
-              <Button onClick={clear} variant="outline">
+              <Button onClick={clear} variant="ghost">
                 Poništi filtere
               </Button>
             ) : null}
@@ -423,58 +433,45 @@ export function MatchesPage() {
         </Empty>
       ) : (
         <>
-          <div className="border-border overflow-x-auto rounded-xl border">
-            <Table>
-              <TableHeader className="bg-muted">
-                {table.getHeaderGroups().map((group) => (
-                  <TableRow key={group.id}>
-                    {group.headers.map((header) => (
-                      <TableHead key={header.id}>
-                        {flexRender(
-                          header.column.columnDef.header,
-                          header.getContext(),
-                        )}
-                      </TableHead>
-                    ))}
-                  </TableRow>
-                ))}
-              </TableHeader>
-              <TableBody>
-                {table.getRowModel().rows.map((row) => (
-                  <TableRow key={row.id}>
-                    {row.getVisibleCells().map((cell) => (
-                      <TableCell key={cell.id}>
-                        {flexRender(
-                          cell.column.columnDef.cell,
-                          cell.getContext(),
-                        )}
-                      </TableCell>
-                    ))}
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-          <div className="flex items-center justify-between gap-3">
+          <Table regionLabel="Utakmice">
+            <TableHeader>
+              {table.getHeaderGroups().map((group) => (
+                <TableRow key={group.id}>
+                  {group.headers.map((header) => (
+                    <TableHead key={header.id}>
+                      {flexRender(
+                        header.column.columnDef.header,
+                        header.getContext(),
+                      )}
+                    </TableHead>
+                  ))}
+                </TableRow>
+              ))}
+            </TableHeader>
+            <TableBody>
+              {table.getRowModel().rows.map((row) => (
+                <TableRow key={row.id}>
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell key={cell.id}>
+                      {flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext(),
+                      )}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-muted-foreground text-sm">
               Ukupno: {page?.totalCount ?? 0}
             </p>
-            <div className="flex gap-2">
-              <Button
-                disabled={!page || page.page <= 1}
-                onClick={() => change({ page: page!.page - 1 })}
-                variant="outline"
-              >
-                Prethodna
-              </Button>
-              <Button
-                disabled={!page || page.page >= page.totalPages}
-                onClick={() => change({ page: page!.page + 1 })}
-                variant="outline"
-              >
-                Sljedeća
-              </Button>
-            </div>
+            <ListPagination
+              page={page?.page ?? 1}
+              total={page?.totalPages ?? 1}
+              queryKey="page"
+            />
           </div>
         </>
       )}

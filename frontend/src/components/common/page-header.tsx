@@ -17,14 +17,14 @@ export function PageHeader({
     <header className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
       <div className="min-w-0 space-y-2">
         {eyebrow ? (
-          <p className="text-muted-foreground font-mono text-xs tracking-[0.18em] uppercase">
+          <p className="text-muted-foreground font-sans text-xs tracking-[0.18em] uppercase">
             {eyebrow}
           </p>
         ) : null}
 
         <div className="space-y-2">
           <h1
-            className="font-heading text-foreground scroll-mt-24 text-3xl leading-tight outline-none md:text-4xl"
+            className="font-heading text-foreground scroll-mt-24 text-3xl leading-tight text-balance wrap-anywhere outline-none md:text-4xl"
             data-route-heading
             tabIndex={-1}
           >

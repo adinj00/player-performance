@@ -7,13 +7,13 @@ Player Performance is the internal FK Velež Mostar system for collecting, manag
 
 _These are recommendations that keep future work orderly. You may skip a stage when it does not fit, and you decide when a feature is done._
 
-The [as-built feature inventory](../reviews/2026-11-23-as-built-feature-inventory.md) records implementation and historical evidence. The Status column carries that implementation baseline. Current runtime verification is **UNVERIFIED / NOT RUN** for the 16 implemented or partially implemented active features. Production deployment (19) is **BLOCKED** pending approved operating decisions and a production storage adapter. The planned and dropped features have no current runtime verdict.
+The [as-built feature inventory](../reviews/2026-11-23-as-built-feature-inventory.md) records implementation and historical evidence. The Status column carries that implementation baseline and scoped work added since it was recorded. Feature 1 completed its GA workflow with passing runtime evidence for configuration and design. Its area records the evidence and followup boundaries. Other inventory runtime verdicts remain unchanged. Production deployment (19) is **BLOCKED** pending approved operating decisions and a production storage adapter. The planned and dropped features have no current runtime verdict.
 
 ## At a glance
 
 | # | Feature | Phase | Status |
 |---|---------|-------|--------|
-| 1 | Application foundation | Foundation | existing |
+| 1 | Application foundation | Foundation | done |
 | 2 | Staff authentication and sessions | Foundation | existing |
 | 3 | Staff access and account administration | Foundation | in-progress |
 | 4 | Responsive shell and accessibility | Foundation | existing |
@@ -38,7 +38,7 @@ The [as-built feature inventory](../reviews/2026-11-23-as-built-feature-inventor
 
 ## Areas
 
-[Foundations and access](foundations-and-access.md) has three existing features and one in progress. Start with application foundation, then authenticate and verify staff access.
+[Foundations and access](foundations-and-access.md) has one completed feature, two existing features and one in progress. Application foundation follows accepted [spec 0003](../specs/0003-application-configuration/index.md) for configuration and accepted [spec 0004](../specs/0004-application-design-system-refinement.md) for the design refinement. Its area retains the superseded spec 0002 evidence.
 
 [Core player and match loop](core-player-match-loop.md) has four existing features and three in progress. Baseline manual statistics before its remaining build work and collect audit evidence while checking mutations.
 
@@ -50,9 +50,11 @@ The [as-built feature inventory](../reviews/2026-11-23-as-built-feature-inventor
 
 ## Verification order
 
-**Next:** `/check verify application foundation`.
+**Next:** Scope the separate .NET 10 LTS upgrade. Use the completed Feature 1 evidence as the baseline for the next verification campaign.
 
-1. **1 → 2 → 4 (shell smoke).** Apply migrations explicitly to disposable PostgreSQL, inspect the migration history and schema, and prove API health, structured errors, and browser connectivity. Then prove staff bootstrap, CSRF, first password change, protected reload and logout. Use that session to smoke check shell navigation and focus.
+**Before wider feature verification:** Scope, design and verify a separate GA upgrade to .NET 10 LTS. Spec 0003 retains the current dependency versions.
+
+1. **2 → 4 (shell smoke).** After the separate .NET 10 LTS upgrade, prove staff sign in, CSRF, first password change, protected reload and logout. Use that session to smoke check shell navigation and focus.
 2. **3 → 5 → 6 → 7 → 8.** Start staff lifecycle checks, then use club reference workflows to establish two team contexts and finish testing selected team access. Create a player, dated assignment, played match, lineup and appearances. Reuse the fixtures for allowed and denied cases.
 3. **9 → 10.** Baseline manual statistics and resolve gaps that block reliable reviewed data. Verify report transitions and permission boundaries, including correction and locks on match, lineup and statistics edits.
 4. **16 → 17 → 18 → 12 and 14 → 4 (full workflows) → 11 (close).** Verify restricted availability and media before their consumers. Verify import preview after local storage and relevant match context. Complete profile and dashboard checks with the proven data, then finish keyboard and responsive checks with representative records. Collect audit evidence during 3, 5–10 and 16–18, then close the history check across its writers.
@@ -76,8 +78,8 @@ English localization remains unscheduled. Bosnian Latin is the only current inte
 
 **needs a decision:** `/architect` is the recommended next step because an important product or technical decision is still open.
 
-**Status:** `planned` means approved scope awaiting implementation. `in-progress` means partial, blocked, or historically incomplete. `existing` means the repository records earlier completion evidence. `dropped` means outside the active direction. Completed legacy boxes record historical work. Current acceptance requires fresh evidence.
+**Status:** `planned` means approved scope awaiting implementation. `in-progress` means partial, blocked, or historically incomplete. `done` means the feature completed its applicable workflow with current evidence. `existing` means the repository records earlier completion evidence. `dropped` means outside the active direction. Completed legacy boxes record historical work. Current acceptance requires fresh evidence.
 
 **Workflow:** a heading without a tier tag inherits Beta. A GA tag on a dropped feature records the depth if it is reopened.
 
-**Pointers:** existing feature specs are [legacy planning evidence](../legacy/context/feature-specs/00-build-plan.md) under `docs/legacy/context/feature-specs/`. They are not new `/architect` specifications under `docs/specs/`.
+**Pointers:** The Feature 1 section lists its accepted specifications under the lifecycle in spec 0001. Historical feature specs are [legacy planning evidence](../legacy/context/feature-specs/00-build-plan.md) under `docs/legacy/context/feature-specs/`. They are not new `/architect` specifications under `docs/specs/`.

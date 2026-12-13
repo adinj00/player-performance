@@ -1,5 +1,4 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
@@ -8,9 +7,12 @@ import { z } from "zod";
 import { routePaths } from "@/app/route-paths";
 import { FormErrorSummary } from "@/components/common/form-error-summary";
 import { FormFieldMessage } from "@/components/common/form-field-message";
+import { Field, FieldLabel } from "@/components/ui/field";
+import { RequiredFieldsNote } from "@/components/common/required-fields-note";
 import { Button } from "@/components/ui/button";
 import { getChangePasswordErrorMessage } from "@/features/auth/auth-error-messages";
 import { AuthPageShell } from "@/features/auth/components/auth-page-shell";
+import { PasswordInput } from "@/features/auth/components/password-input";
 import { useChangePassword } from "@/features/auth/hooks/use-auth-mutations";
 import { useLogout } from "@/features/auth/hooks/use-logout";
 import { isApiError } from "@/lib/api/api-client";
@@ -33,9 +35,6 @@ export function ChangePasswordPage() {
   const changePasswordMutation = useChangePassword();
   const logoutMutation = useLogout();
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [visiblePasswords, setVisiblePasswords] = useState<
-    Partial<Record<keyof ChangePasswordValues, boolean>>
-  >({});
   const form = useForm<ChangePasswordValues>({
     resolver: zodResolver(changePasswordSchema),
     defaultValues: {
@@ -95,6 +94,7 @@ export function ChangePasswordPage() {
           Nova lozinka mora ispunjavati sigurnosna pravila sistema.
         </p>
         <FormErrorSummary errors={submitError} />
+        <RequiredFieldsNote />
         {(
           [
             ["currentPassword", "Trenutna lozinka", "current-password"],
@@ -104,56 +104,24 @@ export function ChangePasswordPage() {
         ).map(([name, label, autoComplete]) => {
           const error = form.formState.errors[name];
           const id = `change-password-${name}`;
-          const isPasswordVisible = visiblePasswords[name] === true;
           const isPending =
             changePasswordMutation.isPending || logoutMutation.isPending;
           return (
-            <div className="flex flex-col gap-2" key={name}>
-              <label
-                className="text-foreground text-sm font-medium"
-                htmlFor={id}
-              >
+            <Field key={name} data-invalid={Boolean(error)}>
+              <FieldLabel htmlFor={id} required>
                 {label}
-              </label>
-              <div className="relative">
-                <input
-                  id={id}
-                  type={isPasswordVisible ? "text" : "password"}
-                  autoComplete={autoComplete}
-                  className="border-input bg-background text-foreground focus-visible:border-ring focus-visible:ring-ring/50 h-11 w-full rounded-lg border px-3 pr-11 text-sm outline-none focus-visible:ring-2"
-                  aria-invalid={Boolean(error)}
-                  aria-describedby={error ? `${id}-error` : undefined}
-                  disabled={isPending}
-                  {...form.register(name)}
-                />
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  className="absolute top-1/2 right-1 -translate-y-1/2"
-                  aria-label={
-                    isPasswordVisible ? "Sakrij lozinku" : "Prikaži lozinku"
-                  }
-                  aria-pressed={isPasswordVisible}
-                  disabled={isPending}
-                  onClick={() =>
-                    setVisiblePasswords((visible) => ({
-                      ...visible,
-                      [name]: !isPasswordVisible,
-                    }))
-                  }
-                >
-                  {isPasswordVisible ? (
-                    <EyeOff aria-hidden="true" />
-                  ) : (
-                    <Eye aria-hidden="true" />
-                  )}
-                </Button>
-              </div>
-              <div id={`${id}-error`}>
-                <FormFieldMessage error={error} />
-              </div>
-            </div>
+              </FieldLabel>
+              <PasswordInput
+                id={id}
+                required
+                autoComplete={autoComplete}
+                aria-invalid={Boolean(error)}
+                aria-describedby={error ? `${id}-error` : undefined}
+                disabled={isPending}
+                registration={form.register(name)}
+              />
+              <FormFieldMessage id={`${id}-error`} error={error} />
+            </Field>
           );
         })}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -169,7 +137,7 @@ export function ChangePasswordPage() {
           </Button>
           <Button
             type="button"
-            variant="outline"
+            variant="ghost"
             disabled={
               changePasswordMutation.isPending || logoutMutation.isPending
             }

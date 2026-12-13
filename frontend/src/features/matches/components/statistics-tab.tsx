@@ -1,3 +1,5 @@
+import { LoadingState } from "@/components/common/loading-state";
+import type { FocusEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   flexRender,
@@ -6,9 +8,14 @@ import {
   type CellContext,
   type ColumnDef,
 } from "@tanstack/react-table";
-import { Plus, Save, Trash2 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
-import { useFieldArray, useForm, useWatch } from "react-hook-form";
+import { LockKeyhole, Pencil, Plus, Save, Trash2 } from "lucide-react";
+import { useEffect, useId, useMemo, useState } from "react";
+import {
+  useFieldArray,
+  useForm,
+  useFormState,
+  useWatch,
+} from "react-hook-form";
 import { toast } from "sonner";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -29,6 +36,7 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from "@/components/ui/empty";
+import { FieldError } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
   Progress,
@@ -43,7 +51,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
   TableBody,
@@ -66,6 +73,7 @@ import type {
   MatchReportStatisticsResponse,
   StatisticsAppearance,
 } from "@/features/matches/types/match";
+import { reportStatusVariants } from "@/features/matches/utils/reports";
 import {
   createStatisticsFormValues,
   createStatisticsPayload,
@@ -140,7 +148,7 @@ export function StatisticsTab({ match }: { match: MatchResponse }) {
   if (match.status !== "PLAYED") return <Unavailable status={match.status} />;
   if (match.isArchived && !report.data) return <Unavailable archived />;
   if (report.isLoading || statistics.isLoading)
-    return <Skeleton className="h-80 w-full" />;
+    return <LoadingState layout="table" />;
   if (report.isError)
     return (
       <Alert variant="destructive">
@@ -222,6 +230,7 @@ function Editor({
   const form = useForm<StatisticsFormValues>({
     defaultValues: createStatisticsFormValues(data),
   });
+  const { isDirty } = form.formState;
   const players = useWatch({ control: form.control, name: "players" }) ?? [];
   const keepers =
     useWatch({ control: form.control, name: "goalkeepers" }) ?? [];
@@ -356,6 +365,7 @@ function Editor({
           <NumberCell
             editing={editing}
             field={field}
+            value={row.original.values[field] ?? ""}
             path={`players.${row.index}.values.${field}`}
             form={form}
             name={nameOf(data.appearances[row.index])}
@@ -395,16 +405,27 @@ function Editor({
     );
   return (
     <div className="flex flex-col gap-5">
-      <section className="flex flex-col gap-3 rounded-xl border p-4">
+      <section
+        aria-labelledby="match-statistics-heading"
+        className="bg-card flex flex-col gap-4 rounded-xl p-5 lg:p-6"
+      >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-heading text-xl">Statistika</h2>
-              <Badge variant="secondary">
+              <h2
+                id="match-statistics-heading"
+                className="text-lg leading-[1.625rem] font-semibold"
+              >
+                Statistika
+              </h2>
+              <Badge variant={reportStatusVariants[data.reportStatus]}>
                 {statusLabels[data.reportStatus]}
               </Badge>
+              {editing && isDirty ? (
+                <Badge variant="warning">Nesačuvane promjene</Badge>
+              ) : null}
             </div>
-            <p className="text-muted-foreground text-sm">
+            <p className="text-muted-foreground mt-1 text-sm">
               Nivo praćenja:{" "}
               {data.appliedTrackingLevel
                 ? trackingLabels[data.appliedTrackingLevel]
@@ -412,22 +433,28 @@ function Editor({
             </p>
           </div>
           {editable && !editing ? (
-            <Button onClick={() => setEditing(true)}>Uredi statistiku</Button>
+            <Button onClick={() => setEditing(true)}>
+              <Pencil aria-hidden="true" data-icon="inline-start" />
+              Uredi statistiku
+            </Button>
           ) : null}
         </div>
-        <Progress value={percent}>
-          <ProgressLabel>Kompletnost statistike</ProgressLabel>
-          <ProgressValue />
-        </Progress>
-        <p className="text-muted-foreground text-sm">
-          Igrači: {completePlayers}/{players.length} · Golmani:{" "}
-          {completeKeepers}/{keeperRows.length}
-          {keeperRows.length === 0
-            ? " — golmanska statistika nije unesena"
-            : ""}
-        </p>
+        <div className="flex flex-col gap-3 pt-2">
+          <Progress value={percent}>
+            <ProgressLabel>Kompletnost statistike</ProgressLabel>
+            <ProgressValue />
+          </Progress>
+          <p className="text-muted-foreground text-sm tabular-nums">
+            Igrači: {completePlayers}/{players.length} · Golmani:{" "}
+            {completeKeepers}/{keeperRows.length}
+            {keeperRows.length === 0
+              ? " — golmanska statistika nije unesena"
+              : ""}
+          </p>
+        </div>
         {!editable && !match.isArchived ? (
           <Alert>
+            <LockKeyhole aria-hidden="true" />
             <AlertTitle>Statistika je zaključana</AlertTitle>
             <AlertDescription>
               Statistika je zaključana zbog trenutnog statusa izvještaja
@@ -444,47 +471,67 @@ function Editor({
       ) : null}
       <form onSubmit={submit} className="flex flex-col gap-4">
         <Tabs defaultValue="players">
-          <TabsList>
+          <TabsList className="max-w-full">
             <TabsTrigger value="players">
               Igrači (uključujući golmane)
             </TabsTrigger>
             <TabsTrigger value="keepers">Golmani (dodatno)</TabsTrigger>
           </TabsList>
           <TabsContent value="players">
-            <div className="overflow-x-auto rounded-xl border">
-              <Table className="min-w-max">
-                <TableHeader>
-                  {table.getHeaderGroups().map((group) => (
-                    <TableRow key={group.id}>
-                      {group.headers.map((header) => (
-                        <TableHead key={header.id}>
-                          {header.isPlaceholder
-                            ? null
-                            : flexRender(
-                                header.column.columnDef.header,
-                                header.getContext(),
-                              )}
+            <Table
+              className="statistics-grid"
+              onFocus={revealGridFocus}
+              regionLabel="Statistika igrača"
+            >
+              <TableHeader>
+                {table.getHeaderGroups().map((group) => (
+                  <TableRow key={group.id}>
+                    {group.headers.map((header) => (
+                      <TableHead
+                        key={header.id}
+                        className={
+                          header.id === "playerMatchAppearanceId"
+                            ? undefined
+                            : "text-right whitespace-normal"
+                        }
+                      >
+                        {header.isPlaceholder
+                          ? null
+                          : flexRender(
+                              header.column.columnDef.header,
+                              header.getContext(),
+                            )}
+                      </TableHead>
+                    ))}
+                  </TableRow>
+                ))}
+              </TableHeader>
+              <TableBody>
+                {table.getRowModel().rows.map((row) => (
+                  <TableRow key={row.id}>
+                    {row.getVisibleCells().map((cell) => {
+                      const content = flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext(),
+                      );
+                      return cell.column.id === "playerMatchAppearanceId" ? (
+                        <TableHead
+                          key={cell.id}
+                          scope="row"
+                          className="wrap-anywhere whitespace-normal"
+                        >
+                          {content}
                         </TableHead>
-                      ))}
-                    </TableRow>
-                  ))}
-                </TableHeader>
-                <TableBody>
-                  {table.getRowModel().rows.map((row) => (
-                    <TableRow key={row.id}>
-                      {row.getVisibleCells().map((cell) => (
-                        <TableCell key={cell.id}>
-                          {flexRender(
-                            cell.column.columnDef.cell,
-                            cell.getContext(),
-                          )}
+                      ) : (
+                        <TableCell key={cell.id} className="text-right">
+                          {content}
                         </TableCell>
-                      ))}
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
+                      );
+                    })}
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
           </TabsContent>
           <TabsContent value="keepers">
             <div className="flex flex-col gap-3">
@@ -549,10 +596,8 @@ function Editor({
           <div className="flex justify-end gap-2">
             <Button
               type="button"
-              variant="outline"
-              onClick={() =>
-                form.formState.isDirty ? setDiscard(true) : setEditing(false)
-              }
+              variant="ghost"
+              onClick={() => (isDirty ? setDiscard(true) : setEditing(false))}
             >
               Odustani
             </Button>
@@ -592,12 +637,33 @@ function Editor({
   );
 }
 
+// Native focus scrolling can leave a cell behind the sticky row header.
+function revealGridFocus(event: FocusEvent<HTMLTableElement>) {
+  const table = event.currentTarget;
+  const scrollport = table.parentElement;
+  const identity = table.querySelector("thead th");
+  if (!scrollport || !identity || !(event.target instanceof HTMLElement))
+    return;
+  const focused = event.target.getBoundingClientRect();
+  const right =
+    scrollport.getBoundingClientRect().left +
+    scrollport.clientLeft +
+    scrollport.clientWidth;
+  const left = identity.getBoundingClientRect().right;
+  if (focused.left < left) scrollport.scrollLeft += focused.left - left;
+  else if (focused.right > right)
+    scrollport.scrollLeft += focused.right - right;
+}
+
 function Header({ field }: { field: keyof typeof statisticFieldRegistry }) {
   const item = statisticFieldRegistry[field];
   return (
     <TooltipProvider>
       <Tooltip>
-        <TooltipTrigger aria-label={item.label}>
+        <TooltipTrigger
+          aria-label={item.label}
+          className="app-control app-compact app-focus-inset rounded-lg px-2"
+        >
           {item.shortLabel}
         </TooltipTrigger>
         <TooltipContent>
@@ -616,14 +682,14 @@ function Identity({
 }) {
   if (!appearance)
     return (
-      <div className="min-w-48">
+      <div className="min-w-0">
         <p className="font-medium">Nastup nije dostupan</p>
         <p className="text-muted-foreground text-xs">Podaci se osvježavaju</p>
       </div>
     );
 
   return (
-    <div className="min-w-48">
+    <div className="min-w-0">
       <p className="font-medium">{nameOf(appearance)}</p>
       <p className="text-muted-foreground text-xs">
         {appearance.minutesPlayed} min ·{" "}
@@ -635,20 +701,23 @@ function Identity({
 function NumberCell({
   editing,
   field,
+  value,
   path,
   form,
   name,
 }: {
   editing: boolean;
   field: keyof typeof statisticFieldRegistry;
+  value: string;
   path:
     | `players.${number}.values.${string}`
     | `goalkeepers.${number}.values.${string}`;
   form: ReturnType<typeof useForm<StatisticsFormValues>>;
   name: string;
 }) {
+  const errorId = useId();
+  const { submitCount } = useFormState({ control: form.control });
   if (!editing) {
-    const value = form.getValues(path);
     const displayValue =
       field === "cleanSheet"
         ? value === "true"
@@ -657,15 +726,29 @@ function NumberCell({
             ? "Ne"
             : "—"
         : value || "—";
-    return <span className="font-mono">{displayValue}</span>;
+    return <span className="tabular-nums">{displayValue}</span>;
   }
+  const invalid = submitCount > 0 && parseNullableInteger(value) === undefined;
   return (
-    <Input
-      aria-label={`${name}, ${statisticFieldRegistry[field].label}`}
-      inputMode="numeric"
-      className="w-20 font-mono"
-      {...form.register(path)}
-    />
+    <>
+      <Input
+        aria-label={`${name}, ${statisticFieldRegistry[field].label}`}
+        aria-invalid={invalid || undefined}
+        aria-describedby={invalid ? errorId : undefined}
+        inputMode="numeric"
+        className="w-20 text-right tabular-nums"
+        data-size="compact"
+        {...form.register(path)}
+      />
+      {invalid ? (
+        <FieldError
+          id={errorId}
+          className="mt-1 ml-auto w-20 whitespace-normal"
+        >
+          Unesite nenegativan cijeli broj.
+        </FieldError>
+      ) : null}
+    </>
   );
 }
 function KeeperGrid({
@@ -684,101 +767,105 @@ function KeeperGrid({
   onRemove: (index: number) => void;
 }) {
   return (
-    <div className="overflow-x-auto rounded-xl border">
-      <Table className="min-w-max">
-        <TableHeader>
-          <TableRow>
-            <TableHead>Golman</TableHead>
+    <Table
+      className="statistics-grid"
+      onFocus={revealGridFocus}
+      regionLabel="Golmanska statistika"
+    >
+      <TableHeader>
+        <TableRow>
+          <TableHead scope="col">Golman</TableHead>
+          {fields.map((field) => (
+            <TableHead key={field} className="text-right whitespace-normal">
+              <Header field={field} />
+            </TableHead>
+          ))}
+          {editing ? (
+            <TableHead>
+              <span className="sr-only">Radnje</span>
+            </TableHead>
+          ) : null}
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {rows.map((row, index) => (
+          <TableRow key={row.playerMatchAppearanceId || `new-${index}`}>
+            <TableHead scope="row" className="wrap-anywhere whitespace-normal">
+              <Identity
+                appearance={appearances.find(
+                  (a) =>
+                    a.playerMatchAppearanceId === row.playerMatchAppearanceId,
+                )}
+                complete={isComplete(row.values, fields)}
+              />
+            </TableHead>
             {fields.map((field) => (
-              <TableHead key={field}>
-                <Header field={field} />
-              </TableHead>
+              <TableCell key={field} className="text-right">
+                {field === "cleanSheet" && editing ? (
+                  <Select
+                    value={row.values.cleanSheet || null}
+                    onValueChange={(value) =>
+                      form.setValue(
+                        `goalkeepers.${index}.values.cleanSheet`,
+                        value ?? "",
+                        { shouldDirty: true },
+                      )
+                    }
+                  >
+                    <SelectTrigger
+                      aria-label={`${nameOf(appearances.find((a) => a.playerMatchAppearanceId === row.playerMatchAppearanceId) ?? appearances[0])}, Sačuvana mreža`}
+                      className="ml-auto w-28 gap-1 px-2"
+                      size="sm"
+                    >
+                      <SelectValue className="min-w-0 wrap-anywhere whitespace-normal">
+                        {row.values.cleanSheet === "true"
+                          ? "Da"
+                          : row.values.cleanSheet === "false"
+                            ? "Ne"
+                            : "Nije uneseno"}
+                      </SelectValue>
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectGroup>
+                        <SelectItem value="true">Da</SelectItem>
+                        <SelectItem value="false">Ne</SelectItem>
+                      </SelectGroup>
+                    </SelectContent>
+                  </Select>
+                ) : (
+                  <NumberCell
+                    editing={editing}
+                    field={field}
+                    value={row.values[field] ?? ""}
+                    path={`goalkeepers.${index}.values.${field}`}
+                    form={form}
+                    name={nameOf(
+                      appearances.find(
+                        (appearance) =>
+                          appearance.playerMatchAppearanceId ===
+                          row.playerMatchAppearanceId,
+                      ),
+                    )}
+                  />
+                )}
+              </TableCell>
             ))}
             {editing ? (
-              <TableHead>
-                <span className="sr-only">Radnje</span>
-              </TableHead>
+              <TableCell>
+                <Button
+                  type="button"
+                  variant="destructive"
+                  size="icon-xs"
+                  aria-label="Ukloni golmansku statistiku"
+                  onClick={() => onRemove(index)}
+                >
+                  <Trash2 />
+                </Button>
+              </TableCell>
             ) : null}
           </TableRow>
-        </TableHeader>
-        <TableBody>
-          {rows.map((row, index) => (
-            <TableRow key={row.playerMatchAppearanceId || `new-${index}`}>
-              <TableCell>
-                <Identity
-                  appearance={appearances.find(
-                    (a) =>
-                      a.playerMatchAppearanceId === row.playerMatchAppearanceId,
-                  )}
-                  complete={isComplete(row.values, fields)}
-                />
-              </TableCell>
-              {fields.map((field) => (
-                <TableCell key={field}>
-                  {field === "cleanSheet" && editing ? (
-                    <Select
-                      value={row.values.cleanSheet || null}
-                      onValueChange={(value) =>
-                        form.setValue(
-                          `goalkeepers.${index}.values.cleanSheet`,
-                          value ?? "",
-                          { shouldDirty: true },
-                        )
-                      }
-                    >
-                      <SelectTrigger
-                        aria-label={`${nameOf(appearances.find((a) => a.playerMatchAppearanceId === row.playerMatchAppearanceId) ?? appearances[0])}, Sačuvana mreža`}
-                        className="w-32"
-                      >
-                        <SelectValue>
-                          {row.values.cleanSheet === "true"
-                            ? "Da"
-                            : row.values.cleanSheet === "false"
-                              ? "Ne"
-                              : "Nije uneseno"}
-                        </SelectValue>
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectGroup>
-                          <SelectItem value="true">Da</SelectItem>
-                          <SelectItem value="false">Ne</SelectItem>
-                        </SelectGroup>
-                      </SelectContent>
-                    </Select>
-                  ) : (
-                    <NumberCell
-                      editing={editing}
-                      field={field}
-                      path={`goalkeepers.${index}.values.${field}`}
-                      form={form}
-                      name={nameOf(
-                        appearances.find(
-                          (appearance) =>
-                            appearance.playerMatchAppearanceId ===
-                            row.playerMatchAppearanceId,
-                        ),
-                      )}
-                    />
-                  )}
-                </TableCell>
-              ))}
-              {editing ? (
-                <TableCell>
-                  <Button
-                    type="button"
-                    variant="destructive"
-                    size="icon-xs"
-                    aria-label="Ukloni golmansku statistiku"
-                    onClick={() => onRemove(index)}
-                  >
-                    <Trash2 />
-                  </Button>
-                </TableCell>
-              ) : null}
-            </TableRow>
-          ))}
-        </TableBody>
-      </Table>
-    </div>
+        ))}
+      </TableBody>
+    </Table>
   );
 }

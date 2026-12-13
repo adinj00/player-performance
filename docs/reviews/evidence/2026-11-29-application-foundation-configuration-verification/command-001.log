@@ -1,0 +1,12 @@
+  PlayerPerformance.Domain -> TEMP_ROOT\scratch-run-22\fresh-source\backend\src\Domain\bin\Debug\net8.0\PlayerPerformance.Domain.dll
+  PlayerPerformance.Application -> TEMP_ROOT\scratch-run-22\fresh-source\backend\src\Application\bin\Debug\net8.0\PlayerPerformance.Application.dll
+  PlayerPerformance.Infrastructure -> TEMP_ROOT\scratch-run-22\fresh-source\backend\src\Infrastructure\bin\Debug\net8.0\PlayerPerformance.Infrastructure.dll
+  PlayerPerformance.UnitTests -> TEMP_ROOT\scratch-run-22\fresh-source\backend\tests\UnitTests\bin\Debug\net8.0\PlayerPerformance.UnitTests.dll
+  PlayerPerformance.Api -> TEMP_ROOT\scratch-run-22\fresh-source\backend\src\Api\bin\Debug\net8.0\PlayerPerformance.Api.dll
+  PlayerPerformance.IntegrationTests -> TEMP_ROOT\scratch-run-22\fresh-source\backend\tests\IntegrationTests\bin\Debug\net8.0\PlayerPerformance.IntegrationTests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:22.85

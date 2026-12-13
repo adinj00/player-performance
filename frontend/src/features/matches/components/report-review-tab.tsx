@@ -1,3 +1,4 @@
+import { LoadingState } from "@/components/common/loading-state";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -9,6 +10,9 @@ import {
 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
+import { FormErrorSummary } from "@/components/common/form-error-summary";
+import { FormFieldMessage } from "@/components/common/form-field-message";
+import { RequiredFieldsNote } from "@/components/common/required-fields-note";
 import { toast } from "sonner";
 import { z } from "zod";
 import { parseAsInteger, parseAsString, useQueryStates } from "nuqs";
@@ -33,13 +37,7 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from "@/components/ui/empty";
-import {
-  Field,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/textarea";
 import { matchesApi } from "@/features/matches/api/matches-api";
 import { useSession } from "@/features/auth/hooks/use-session";
@@ -55,6 +53,7 @@ import { asAuditRecord } from "@/features/audit/types";
 import {
   hasReportAction,
   reportStatusLabels,
+  reportStatusVariants,
 } from "@/features/matches/utils/reports";
 import { isApiError } from "@/lib/api/api-client";
 import { formatUtcDateTime } from "@/lib/date-format";
@@ -143,7 +142,9 @@ function ReportAudit({
   return (
     <section className="flex flex-col gap-4 rounded-xl border p-5">
       <div>
-        <h2 className="font-heading text-lg">Historija promjena</h2>
+        <h2 className="text-lg leading-[1.625rem] font-semibold">
+          Historija promjena
+        </h2>
         <p className="text-muted-foreground text-sm">
           Audit zapisi su prikazani najnoviji prvo.
         </p>
@@ -181,10 +182,7 @@ function ReportAudit({
                 : undefined
             }
           />
-          <AuditPagination
-            data={audit.data!}
-            onPage={(page) => void setFilters({ auditPage: page })}
-          />
+          <AuditPagination data={audit.data!} queryKey="auditPage" />
         </>
       )}
     </section>
@@ -286,12 +284,11 @@ export function ReportReviewTab({
       await refresh();
       toast.success("Korekcija je zatražena.");
     },
-    onError: async (error) => {
+    onError: async () => {
       await refresh();
-      toast.error(errorMessage(error));
     },
   });
-  if (report.isLoading) return <Skeleton className="h-96 w-full" />;
+  if (report.isLoading) return <LoadingState layout="table" />;
   if (report.isError)
     return (
       <Alert variant="destructive">
@@ -363,7 +360,7 @@ export function ReportReviewTab({
       <section className="border-border bg-card grid gap-4 rounded-xl border p-5 md:grid-cols-2">
         <div className="flex flex-col gap-2">
           <p className="text-muted-foreground text-sm">Status izvještaja</p>
-          <Badge variant="secondary" className="w-fit">
+          <Badge variant={reportStatusVariants[data.status]} className="w-fit">
             {reportStatusLabels[data.status]}
           </Badge>
           <p className="text-muted-foreground text-sm">
@@ -414,7 +411,10 @@ export function ReportReviewTab({
             <Button
               disabled={pending}
               variant="outline"
-              onClick={() => setCorrectionOpen(true)}
+              onClick={() => {
+                correction.reset();
+                setCorrectionOpen(true);
+              }}
             >
               <ClipboardCheck data-icon="inline-start" />
               Zatraži korekciju
@@ -433,7 +433,9 @@ export function ReportReviewTab({
         </div>
       </section>
       <section className="border-border bg-card rounded-xl border p-5">
-        <h2 className="font-heading text-lg">Provjera spremnosti</h2>
+        <h2 className="text-lg leading-[1.625rem] font-semibold">
+          Provjera spremnosti
+        </h2>
         {readinessFailed ? (
           <Alert variant="destructive" className="mt-4">
             <AlertTitle>Dio podataka nije dostupan</AlertTitle>
@@ -523,7 +525,9 @@ export function ReportReviewTab({
         </Alert>
       ) : null}
       <section className="border-border bg-card rounded-xl border p-5">
-        <h2 className="font-heading text-lg">Podaci o toku izvještaja</h2>
+        <h2 className="text-lg leading-[1.625rem] font-semibold">
+          Podaci o toku izvještaja
+        </h2>
         <dl className="mt-4 grid gap-3 sm:grid-cols-2">
           <div>
             <dt className="text-muted-foreground text-sm">Kreirano</dt>
@@ -622,22 +626,34 @@ export function ReportReviewTab({
             </DialogDescription>
           </DialogHeader>
           <form
+            noValidate
             onSubmit={form.handleSubmit((values) => correction.mutate(values))}
           >
             <FieldGroup>
+              <FormErrorSummary
+                errors={correction.error && errorMessage(correction.error)}
+              />
+              <RequiredFieldsNote />
               <Field data-invalid={!!form.formState.errors.reason}>
-                <FieldLabel htmlFor="correction-reason">
+                <FieldLabel htmlFor="correction-reason" required>
                   Razlog korekcije
                 </FieldLabel>
                 <Textarea
                   id="correction-reason"
+                  required
                   aria-invalid={!!form.formState.errors.reason}
+                  aria-describedby={
+                    form.formState.errors.reason?.message
+                      ? "correction-reason-error"
+                      : undefined
+                  }
                   disabled={correction.isPending}
                   {...form.register("reason")}
                 />
-                <FieldDescription>
-                  {form.formState.errors.reason?.message}
-                </FieldDescription>
+                <FormFieldMessage
+                  error={form.formState.errors.reason}
+                  id="correction-reason-error"
+                />
               </Field>
             </FieldGroup>
             <DialogFooter>

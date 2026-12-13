@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { AlertCircle } from "lucide-react";
 
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+
 interface ErrorStateProps {
   title?: string;
   description?: string;
@@ -13,26 +15,15 @@ export function ErrorState({
   action,
 }: ErrorStateProps) {
   return (
-    <section className="border-border bg-card rounded-xl border p-6 shadow-sm">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-        <div className="bg-destructive/10 text-destructive flex h-10 w-10 shrink-0 items-center justify-center rounded-lg">
-          <AlertCircle className="h-5 w-5" aria-hidden="true" />
-        </div>
-
-        <div className="min-w-0 flex-1 space-y-2">
-          <h2 className="font-heading text-foreground text-xl">{title}</h2>
-
-          {description ? (
-            <p className="text-muted-foreground text-sm leading-6">
-              {description}
-            </p>
-          ) : null}
-        </div>
-
-        {action ? (
-          <div className="flex shrink-0 items-center">{action}</div>
-        ) : null}
-      </div>
-    </section>
+    <Alert variant="destructive">
+      <AlertCircle aria-hidden="true" />
+      <AlertTitle>
+        <h2 className="text-lg font-semibold">{title}</h2>
+      </AlertTitle>
+      {description ? <AlertDescription>{description}</AlertDescription> : null}
+      {action ? (
+        <div className="col-start-2 mt-2 flex flex-wrap gap-2">{action}</div>
+      ) : null}
+    </Alert>
   );
 }

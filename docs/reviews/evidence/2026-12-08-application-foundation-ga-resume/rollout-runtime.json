@@ -1,0 +1,824 @@
+[
+  {
+    "name": "remaining Player form rollout light",
+    "status": "PASS",
+    "data": {
+      "before": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 71.25,
+          "width": 326
+        },
+        {
+          "tag": "INPUT",
+          "id": "firstName",
+          "role": null,
+          "type": "text",
+          "name": "Ime",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 326,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 71.25,
+          "width": 326
+        },
+        {
+          "tag": "INPUT",
+          "id": "lastName",
+          "role": null,
+          "type": "text",
+          "name": "Prezime",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 326,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 71.25,
+          "width": 326
+        },
+        {
+          "tag": "INPUT",
+          "id": "preferredName",
+          "role": null,
+          "type": "text",
+          "name": "Preferirano ime",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 326,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 71.25,
+          "width": 326
+        }
+      ],
+      "text": "Novi igrač\n\nPripadnosti selekcijama vode se zasebno.\n\nIme\nPrezime\nPreferirano ime\nDatum rođenja\nOdaberite datum\nSačuvaj\nOdustani\nZatvori",
+      "invalid": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 99.25,
+          "width": 326
+        },
+        {
+          "tag": "INPUT",
+          "id": "firstName",
+          "role": null,
+          "type": "text",
+          "name": "Ime",
+          "required": null,
+          "invalid": "true",
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 326,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 99.25,
+          "width": 326
+        },
+        {
+          "tag": "INPUT",
+          "id": "lastName",
+          "role": null,
+          "type": "text",
+          "name": "Prezime",
+          "required": null,
+          "invalid": "true",
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 326,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 71.25,
+          "width": 326
+        },
+        {
+          "tag": "INPUT",
+          "id": "preferredName",
+          "role": null,
+          "type": "text",
+          "name": "Preferirano ime",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 326,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 71.25,
+          "width": 326
+        }
+      ],
+      "snapshot": "- dialog \"Novi igrač\":\n  - heading \"Novi igrač\" [level=2]\n  - paragraph: Pripadnosti selekcijama vode se zasebno.\n  - group:\n    - text: Ime\n    - textbox \"Ime\" [invalid]\n    - alert: Unesite ime.\n  - group:\n    - text: Prezime\n    - textbox \"Prezime\" [invalid]\n    - alert: Unesite prezime.\n  - group:\n    - text: Preferirano ime\n    - textbox \"Preferirano ime\"\n  - group:\n    - text: Datum rođenja\n    - button \"Datum rođenja\": Odaberite datum\n  - button \"Sačuvaj\"\n  - button \"Odustani\"\n  - button \"Zatvori\"",
+      "corrected": "false",
+      "remainingDefect": true
+    }
+  },
+  {
+    "name": "remaining Player form rollout dark",
+    "status": "PASS",
+    "data": {
+      "before": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 71.25,
+          "width": 326
+        },
+        {
+          "tag": "INPUT",
+          "id": "firstName",
+          "role": null,
+          "type": "text",
+          "name": "Ime",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 326,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 71.25,
+          "width": 326
+        },
+        {
+          "tag": "INPUT",
+          "id": "lastName",
+          "role": null,
+          "type": "text",
+          "name": "Prezime",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 326,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 71.25,
+          "width": 326
+        },
+        {
+          "tag": "INPUT",
+          "id": "preferredName",
+          "role": null,
+          "type": "text",
+          "name": "Preferirano ime",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 326,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 71.25,
+          "width": 326
+        }
+      ],
+      "text": "Novi igrač\n\nPripadnosti selekcijama vode se zasebno.\n\nIme\nPrezime\nPreferirano ime\nDatum rođenja\nOdaberite datum\nSačuvaj\nOdustani\nZatvori",
+      "invalid": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 99.25,
+          "width": 326
+        },
+        {
+          "tag": "INPUT",
+          "id": "firstName",
+          "role": null,
+          "type": "text",
+          "name": "Ime",
+          "required": null,
+          "invalid": "true",
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 326,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 99.25,
+          "width": 326
+        },
+        {
+          "tag": "INPUT",
+          "id": "lastName",
+          "role": null,
+          "type": "text",
+          "name": "Prezime",
+          "required": null,
+          "invalid": "true",
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 326,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 71.25,
+          "width": 326
+        },
+        {
+          "tag": "INPUT",
+          "id": "preferredName",
+          "role": null,
+          "type": "text",
+          "name": "Preferirano ime",
+          "required": null,
+          "invalid": "false",
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 326,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 71.25,
+          "width": 326
+        }
+      ],
+      "snapshot": "- dialog \"Novi igrač\":\n  - heading \"Novi igrač\" [level=2]\n  - paragraph: Pripadnosti selekcijama vode se zasebno.\n  - group:\n    - text: Ime\n    - textbox \"Ime\" [invalid]\n    - alert: Unesite ime.\n  - group:\n    - text: Prezime\n    - textbox \"Prezime\" [invalid]\n    - alert: Unesite prezime.\n  - group:\n    - text: Preferirano ime\n    - textbox \"Preferirano ime\"\n  - group:\n    - text: Datum rođenja\n    - button \"Datum rođenja\": Odaberite datum\n  - button \"Sačuvaj\"\n  - button \"Odustani\"\n  - button \"Zatvori\"",
+      "corrected": "false",
+      "remainingDefect": true
+    }
+  },
+  {
+    "name": "remaining Import form rollout light",
+    "status": "PASS",
+    "data": {
+      "controls": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 358
+        },
+        {
+          "tag": "INPUT",
+          "id": "import-file",
+          "role": null,
+          "type": "file",
+          "name": "Odaberite fajl",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 358,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 71.25,
+          "width": 358
+        },
+        {
+          "tag": "BUTTON",
+          "id": "base-ui-_r_1c_",
+          "role": "combobox",
+          "type": "button",
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 358
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_1c_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 71.25,
+          "width": 358
+        },
+        {
+          "tag": "BUTTON",
+          "id": "base-ui-_r_1f_",
+          "role": "combobox",
+          "type": "button",
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 358
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_1f_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 71.25,
+          "width": 358
+        },
+        {
+          "tag": "BUTTON",
+          "id": "base-ui-_r_1i_",
+          "role": "combobox",
+          "type": "button",
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 358
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_1i_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 71.25,
+          "width": 358
+        },
+        {
+          "tag": "INPUT",
+          "id": "import-description",
+          "role": null,
+          "type": null,
+          "name": "Opis",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 358,
+          "autocomplete": ""
+        }
+      ],
+      "visibleLabels": [
+        {
+          "text": "Odaberite fajl",
+          "htmlFor": "import-file"
+        },
+        {
+          "text": "Vrsta importa",
+          "htmlFor": ""
+        },
+        {
+          "text": "Izvor",
+          "htmlFor": ""
+        },
+        {
+          "text": "Selekcija",
+          "htmlFor": ""
+        },
+        {
+          "text": "Opis",
+          "htmlFor": "import-description"
+        }
+      ],
+      "snapshot": "- dialog \"Novi import\":\n  - heading \"Novi import\" [level=2]\n  - paragraph: Prvo odaberite izvorni fajl, zatim njegov nepromjenjivi kontekst.\n  - group:\n    - text: Odaberite fajl\n    - button \"Odaberite fajl\"\n    - paragraph: \"Podržano: .csv,.xlsx. Maksimalno 512 MB.\"\n  - group:\n    - text: Vrsta importa\n    - combobox: Sve\n  - group:\n    - text: Izvor\n    - combobox: Sve\n  - group:\n    - text: Selekcija\n    - combobox: Sve\n  - group:\n    - text: Opis\n    - textbox \"Opis\"\n  - button \"Odustani\"\n  - button \"Pokreni import\" [disabled]\n  - button \"Zatvori\""
+    }
+  },
+  {
+    "name": "remaining Import form rollout dark",
+    "status": "PASS",
+    "data": {
+      "controls": [
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 95.25,
+          "width": 358
+        },
+        {
+          "tag": "INPUT",
+          "id": "import-file",
+          "role": null,
+          "type": "file",
+          "name": "Odaberite fajl",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 358,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 71.25,
+          "width": 358
+        },
+        {
+          "tag": "BUTTON",
+          "id": "base-ui-_r_1c_",
+          "role": "combobox",
+          "type": "button",
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 358
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_1c_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 71.25,
+          "width": 358
+        },
+        {
+          "tag": "BUTTON",
+          "id": "base-ui-_r_1f_",
+          "role": "combobox",
+          "type": "button",
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 358
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_1f_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 71.25,
+          "width": 358
+        },
+        {
+          "tag": "BUTTON",
+          "id": "base-ui-_r_1i_",
+          "role": "combobox",
+          "type": "button",
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 358
+        },
+        {
+          "tag": "INPUT",
+          "id": "base-ui-_r_1i_-hidden-input",
+          "role": null,
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 1,
+          "width": 1,
+          "autocomplete": ""
+        },
+        {
+          "tag": "DIV",
+          "id": "",
+          "role": "group",
+          "type": null,
+          "name": "",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 71.25,
+          "width": 358
+        },
+        {
+          "tag": "INPUT",
+          "id": "import-description",
+          "role": null,
+          "type": null,
+          "name": "Opis",
+          "required": null,
+          "invalid": null,
+          "described": null,
+          "descriptions": [],
+          "height": 44,
+          "width": 358,
+          "autocomplete": ""
+        }
+      ],
+      "visibleLabels": [
+        {
+          "text": "Odaberite fajl",
+          "htmlFor": "import-file"
+        },
+        {
+          "text": "Vrsta importa",
+          "htmlFor": ""
+        },
+        {
+          "text": "Izvor",
+          "htmlFor": ""
+        },
+        {
+          "text": "Selekcija",
+          "htmlFor": ""
+        },
+        {
+          "text": "Opis",
+          "htmlFor": "import-description"
+        }
+      ],
+      "snapshot": "- dialog \"Novi import\":\n  - heading \"Novi import\" [level=2]\n  - paragraph: Prvo odaberite izvorni fajl, zatim njegov nepromjenjivi kontekst.\n  - group:\n    - text: Odaberite fajl\n    - button \"Odaberite fajl\"\n    - paragraph: \"Podržano: .csv,.xlsx. Maksimalno 512 MB.\"\n  - group:\n    - text: Vrsta importa\n    - combobox: Sve\n  - group:\n    - text: Izvor\n    - combobox: Sve\n  - group:\n    - text: Selekcija\n    - combobox: Sve\n  - group:\n    - text: Opis\n    - textbox \"Opis\"\n  - button \"Odustani\"\n  - button \"Pokreni import\" [disabled]\n  - button \"Zatvori\""
+    }
+  },
+  {
+    "name": "reports link to match breadcrumb",
+    "status": "PASS",
+    "data": {
+      "target": "/matches/9fb227e4-f531-4d7c-afff-daa0640a0ecf?tab=audit",
+      "breadcrumb": "Utakmice\nGA provjera selekcije – GA protivnik"
+    }
+  }
+]

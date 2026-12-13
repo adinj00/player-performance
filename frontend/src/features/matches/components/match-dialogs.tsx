@@ -1,3 +1,5 @@
+import { RequiredFieldsNote } from "@/components/common/required-fields-note";
+import { FormErrorSummary } from "@/components/common/form-error-summary";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
@@ -5,6 +7,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 
 import { DatePicker } from "@/components/common/date-picker";
+import { TimeInput } from "@/components/common/time-input";
 import { Button } from "@/components/ui/button";
 import { invalidateDashboardOverview } from "@/features/dashboard";
 import {
@@ -46,6 +49,10 @@ import {
 import { settingsApi } from "@/features/settings/api";
 import { isApiError } from "@/lib/api/api-client";
 
+const kickoffTime = z
+  .string()
+  .regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/, "Unesite vrijeme od 00:00 do 23:59.");
+
 const editSchema = z
   .object({
     seasonId: z.string().min(1, "Odaberite sezonu."),
@@ -53,7 +60,7 @@ const editSchema = z
     opponentId: z.string().min(1, "Odaberite protivnika."),
     venueId: z.string(),
     date: z.string().min(1, "Odaberite datum."),
-    time: z.string().regex(/^\d{2}:\d{2}$/, "Unesite vrijeme."),
+    time: kickoffTime,
     round: z.string().trim().max(80, "Kolo može imati najviše 80 znakova."),
     locationType: z.enum(["HOME", "AWAY", "NEUTRAL"]),
     status: z.enum(["SCHEDULED", "PLAYED", "POSTPONED", "CANCELLED"]),
@@ -83,7 +90,7 @@ const createSchema = z.object({
   opponentId: z.string().min(1, "Odaberite protivnika."),
   venueId: z.string(),
   date: z.string().min(1, "Odaberite datum."),
-  time: z.string().regex(/^\d{2}:\d{2}$/, "Unesite vrijeme."),
+  time: kickoffTime,
   round: z.string().trim().max(80, "Kolo može imati najviše 80 znakova."),
   locationType: z.enum(["HOME", "AWAY", "NEUTRAL"]),
 });
@@ -126,6 +133,8 @@ function SelectField({
   options,
   placeholder,
   error,
+  required,
+  controlRef,
 }: {
   id: string;
   label: string;
@@ -134,18 +143,29 @@ function SelectField({
   options: Array<{ id: string; name: string }>;
   placeholder: string;
   error?: string;
+  required?: boolean;
+  controlRef: React.Ref<HTMLButtonElement>;
 }) {
   const selectedLabel = value
     ? options.find((option) => option.id === value)?.name
     : undefined;
   return (
     <Field data-invalid={Boolean(error)}>
-      <FieldLabel htmlFor={id}>{label}</FieldLabel>
+      <FieldLabel htmlFor={id} required={required}>
+        {label}
+      </FieldLabel>
       <Select
         value={value || null}
         onValueChange={(next) => onChange(next ?? "")}
       >
-        <SelectTrigger id={id} aria-invalid={Boolean(error)} className="w-full">
+        <SelectTrigger
+          id={id}
+          ref={controlRef}
+          aria-required={required || undefined}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? `${id}-error` : undefined}
+          className="w-full"
+        >
           <SelectValue placeholder={placeholder}>
             {selectedLabel ?? placeholder}
           </SelectValue>
@@ -160,7 +180,7 @@ function SelectField({
           </SelectGroup>
         </SelectContent>
       </Select>
-      {error ? <FieldError>{error}</FieldError> : null}
+      {error ? <FieldError id={`${id}-error`}>{error}</FieldError> : null}
     </Field>
   );
 }
@@ -253,16 +273,22 @@ export function MatchCreateDialog({
             Nova utakmica bit će spremljena sa statusom Zakazana.
           </DialogDescription>
         </DialogHeader>
-        <div className="no-scrollbar -mx-4 min-h-0 overflow-y-auto px-4">
+        <div className="no-scrollbar -mx-(--dialog-gutter) min-h-0 overflow-y-auto px-(--dialog-gutter)">
           <form
             id="create-match-form"
+            noValidate
             className="py-1"
             onSubmit={form.handleSubmit((values) => mutation.mutate(values))}
           >
+            <RequiredFieldsNote />
             <FieldGroup>
               <div className="grid gap-4 sm:grid-cols-2">
                 <SelectField
                   id="seasonId"
+                  required
+                  controlRef={(element) =>
+                    form.register("seasonId").ref(element)
+                  }
                   label="Sezona"
                   value={values.seasonId}
                   onChange={(value) =>
@@ -274,6 +300,10 @@ export function MatchCreateDialog({
                 />
                 <SelectField
                   id="competitionId"
+                  required
+                  controlRef={(element) =>
+                    form.register("competitionId").ref(element)
+                  }
                   label="Takmičenje"
                   value={values.competitionId}
                   onChange={(value) =>
@@ -287,6 +317,8 @@ export function MatchCreateDialog({
                 />
                 <SelectField
                   id="teamId"
+                  required
+                  controlRef={(element) => form.register("teamId").ref(element)}
                   label="Selekcija"
                   value={values.teamId}
                   onChange={(value) =>
@@ -298,6 +330,10 @@ export function MatchCreateDialog({
                 />
                 <SelectField
                   id="opponentId"
+                  required
+                  controlRef={(element) =>
+                    form.register("opponentId").ref(element)
+                  }
                   label="Protivnik"
                   value={values.opponentId}
                   onChange={(value) =>
@@ -309,9 +345,16 @@ export function MatchCreateDialog({
                 />
                 <SelectField
                   id="venueId"
+                  controlRef={(element) =>
+                    form.register("venueId").ref(element)
+                  }
                   label="Mjesto"
                   value={values.venueId}
-                  onChange={(value) => form.setValue("venueId", value)}
+                  onChange={(value) =>
+                    form.setValue("venueId", value, {
+                      shouldValidate: Boolean(form.formState.errors.venueId),
+                    })
+                  }
                   options={[
                     { id: "", name: "Nije određeno" },
                     ...(options.data?.venues ?? []),
@@ -321,6 +364,10 @@ export function MatchCreateDialog({
                 />
                 <SelectField
                   id="locationType"
+                  required
+                  controlRef={(element) =>
+                    form.register("locationType").ref(element)
+                  }
                   label="Lokacija"
                   value={values.locationType}
                   onChange={(value) =>
@@ -338,9 +385,18 @@ export function MatchCreateDialog({
                   error={form.formState.errors.locationType?.message}
                 />
                 <Field data-invalid={Boolean(form.formState.errors.date)}>
-                  <FieldLabel>Datum početka</FieldLabel>
+                  <FieldLabel htmlFor="create-match-date" required>
+                    Datum početka
+                  </FieldLabel>
                   <DatePicker
                     id="create-match-date"
+                    required
+                    ref={(element) => form.register("date").ref(element)}
+                    aria-describedby={
+                      form.formState.errors.date?.message
+                        ? "create-match-date-error"
+                        : undefined
+                    }
                     value={values.date}
                     onChange={(value) =>
                       form.setValue("date", value, { shouldValidate: true })
@@ -348,49 +404,69 @@ export function MatchCreateDialog({
                     aria-invalid={Boolean(form.formState.errors.date)}
                   />
                   {form.formState.errors.date?.message ? (
-                    <FieldError>
+                    <FieldError id="create-match-date-error">
                       {form.formState.errors.date.message}
                     </FieldError>
                   ) : null}
                 </Field>
                 <Field data-invalid={Boolean(form.formState.errors.time)}>
-                  <FieldLabel htmlFor="create-match-time">
+                  <FieldLabel htmlFor="create-match-time" required>
                     Vrijeme početka
                   </FieldLabel>
-                  <Input
+                  <TimeInput
                     id="create-match-time"
-                    step={60}
-                    type="time"
+                    required
+                    value={values.time}
+                    onValueChange={(value) =>
+                      form.setValue("time", value, {
+                        shouldDirty: true,
+                        shouldValidate: Boolean(form.formState.errors.time),
+                      })
+                    }
                     aria-invalid={Boolean(form.formState.errors.time)}
+                    aria-describedby={
+                      form.formState.errors.time
+                        ? "create-match-time-error"
+                        : undefined
+                    }
                     {...form.register("time")}
                   />
                   {form.formState.errors.time?.message ? (
-                    <FieldError>
+                    <FieldError id="create-match-time-error">
                       {form.formState.errors.time.message}
                     </FieldError>
                   ) : null}
                 </Field>
-                <Field>
+                <Field data-invalid={Boolean(form.formState.errors.round)}>
                   <FieldLabel htmlFor="create-match-round">
                     Kolo / faza
                   </FieldLabel>
-                  <Input id="create-match-round" {...form.register("round")} />
+                  <Input
+                    id="create-match-round"
+                    aria-describedby={
+                      form.formState.errors.round?.message
+                        ? "create-match-round-error"
+                        : undefined
+                    }
+                    aria-invalid={Boolean(form.formState.errors.round)}
+                    {...form.register("round")}
+                  />
                   {form.formState.errors.round?.message ? (
-                    <FieldError>
+                    <FieldError id="create-match-round-error">
                       {form.formState.errors.round.message}
                     </FieldError>
                   ) : null}
                 </Field>
               </div>
-              {mutation.error ? (
-                <FieldError>{errorMessage(mutation.error)}</FieldError>
-              ) : null}
+              <FormErrorSummary
+                errors={mutation.error ? errorMessage(mutation.error) : null}
+              />
             </FieldGroup>
           </form>
         </div>
         <DialogFooter>
           <DialogClose
-            render={<Button variant="outline" disabled={mutation.isPending} />}
+            render={<Button variant="ghost" disabled={mutation.isPending} />}
           >
             Odustani
           </DialogClose>
@@ -490,16 +566,22 @@ export function MatchEditDialog({
             Selekcija je nepromjenjiva: {match.team.name}.
           </DialogDescription>
         </DialogHeader>
-        <div className="no-scrollbar -mx-4 min-h-0 overflow-y-auto px-4">
+        <div className="no-scrollbar -mx-(--dialog-gutter) min-h-0 overflow-y-auto px-(--dialog-gutter)">
           <form
             id="edit-match-form"
+            noValidate
             className="py-1"
             onSubmit={form.handleSubmit((values) => mutation.mutate(values))}
           >
+            <RequiredFieldsNote />
             <FieldGroup>
               <div className="grid gap-4 sm:grid-cols-2">
                 <SelectField
                   id="seasonId"
+                  required
+                  controlRef={(element) =>
+                    form.register("seasonId").ref(element)
+                  }
                   label="Sezona"
                   value={values.seasonId}
                   onChange={(value) =>
@@ -511,6 +593,10 @@ export function MatchEditDialog({
                 />
                 <SelectField
                   id="competitionId"
+                  required
+                  controlRef={(element) =>
+                    form.register("competitionId").ref(element)
+                  }
                   label="Takmičenje"
                   value={values.competitionId}
                   onChange={(value) =>
@@ -524,6 +610,10 @@ export function MatchEditDialog({
                 />
                 <SelectField
                   id="opponentId"
+                  required
+                  controlRef={(element) =>
+                    form.register("opponentId").ref(element)
+                  }
                   label="Protivnik"
                   value={values.opponentId}
                   onChange={(value) =>
@@ -535,9 +625,16 @@ export function MatchEditDialog({
                 />
                 <SelectField
                   id="venueId"
+                  controlRef={(element) =>
+                    form.register("venueId").ref(element)
+                  }
                   label="Mjesto"
                   value={values.venueId}
-                  onChange={(value) => form.setValue("venueId", value)}
+                  onChange={(value) =>
+                    form.setValue("venueId", value, {
+                      shouldValidate: Boolean(form.formState.errors.venueId),
+                    })
+                  }
                   options={[
                     { id: "", name: "Nije određeno" },
                     ...(options.data?.venues ?? []),
@@ -546,9 +643,18 @@ export function MatchEditDialog({
                   error={form.formState.errors.venueId?.message}
                 />
                 <Field data-invalid={Boolean(form.formState.errors.date)}>
-                  <FieldLabel>Datum početka</FieldLabel>
+                  <FieldLabel htmlFor="match-date" required>
+                    Datum početka
+                  </FieldLabel>
                   <DatePicker
                     id="match-date"
+                    required
+                    ref={(element) => form.register("date").ref(element)}
+                    aria-describedby={
+                      form.formState.errors.date?.message
+                        ? "match-date-error"
+                        : undefined
+                    }
                     value={values.date}
                     onChange={(value) =>
                       form.setValue("date", value, { shouldValidate: true })
@@ -556,37 +662,63 @@ export function MatchEditDialog({
                     aria-invalid={Boolean(form.formState.errors.date)}
                   />
                   {form.formState.errors.date?.message ? (
-                    <FieldError>
+                    <FieldError id="match-date-error">
                       {form.formState.errors.date.message}
                     </FieldError>
                   ) : null}
                 </Field>
                 <Field data-invalid={Boolean(form.formState.errors.time)}>
-                  <FieldLabel htmlFor="time">Vrijeme početka</FieldLabel>
-                  <Input
+                  <FieldLabel htmlFor="time" required>
+                    Vrijeme početka
+                  </FieldLabel>
+                  <TimeInput
                     id="time"
-                    step={60}
-                    type="time"
+                    required
+                    value={values.time}
+                    onValueChange={(value) =>
+                      form.setValue("time", value, {
+                        shouldDirty: true,
+                        shouldValidate: Boolean(form.formState.errors.time),
+                      })
+                    }
                     aria-invalid={Boolean(form.formState.errors.time)}
+                    aria-describedby={
+                      form.formState.errors.time
+                        ? "match-time-error"
+                        : undefined
+                    }
                     {...form.register("time")}
                   />
                   {form.formState.errors.time?.message ? (
-                    <FieldError>
+                    <FieldError id="match-time-error">
                       {form.formState.errors.time.message}
                     </FieldError>
                   ) : null}
                 </Field>
-                <Field>
+                <Field data-invalid={Boolean(form.formState.errors.round)}>
                   <FieldLabel htmlFor="round">Kolo / faza</FieldLabel>
-                  <Input id="round" {...form.register("round")} />
+                  <Input
+                    id="round"
+                    aria-describedby={
+                      form.formState.errors.round?.message
+                        ? "round-error"
+                        : undefined
+                    }
+                    aria-invalid={Boolean(form.formState.errors.round)}
+                    {...form.register("round")}
+                  />
                   {form.formState.errors.round?.message ? (
-                    <FieldError>
+                    <FieldError id="round-error">
                       {form.formState.errors.round.message}
                     </FieldError>
                   ) : null}
                 </Field>
                 <SelectField
                   id="locationType"
+                  required
+                  controlRef={(element) =>
+                    form.register("locationType").ref(element)
+                  }
                   label="Lokacija"
                   value={values.locationType}
                   onChange={(value) =>
@@ -605,6 +737,8 @@ export function MatchEditDialog({
                 />
                 <SelectField
                   id="status"
+                  required
+                  controlRef={(element) => form.register("status").ref(element)}
                   label="Status"
                   value={selectedStatus}
                   onChange={(value) =>
@@ -625,11 +759,17 @@ export function MatchEditDialog({
                   <Field
                     data-invalid={Boolean(form.formState.errors.teamScore)}
                   >
-                    <FieldLabel htmlFor="teamScore">
+                    <FieldLabel htmlFor="teamScore" required>
                       FK Velež rezultat
                     </FieldLabel>
                     <Input
                       id="teamScore"
+                      required
+                      aria-describedby={
+                        form.formState.errors.teamScore?.message
+                          ? "teamScore-error"
+                          : undefined
+                      }
                       inputMode="numeric"
                       min="0"
                       type="number"
@@ -637,7 +777,7 @@ export function MatchEditDialog({
                       {...form.register("teamScore")}
                     />
                     {form.formState.errors.teamScore?.message ? (
-                      <FieldError>
+                      <FieldError id="teamScore-error">
                         {form.formState.errors.teamScore.message}
                       </FieldError>
                     ) : null}
@@ -645,11 +785,17 @@ export function MatchEditDialog({
                   <Field
                     data-invalid={Boolean(form.formState.errors.opponentScore)}
                   >
-                    <FieldLabel htmlFor="opponentScore">
+                    <FieldLabel htmlFor="opponentScore" required>
                       Rezultat protivnika
                     </FieldLabel>
                     <Input
                       id="opponentScore"
+                      required
+                      aria-describedby={
+                        form.formState.errors.opponentScore?.message
+                          ? "opponentScore-error"
+                          : undefined
+                      }
                       inputMode="numeric"
                       min="0"
                       type="number"
@@ -659,22 +805,22 @@ export function MatchEditDialog({
                       {...form.register("opponentScore")}
                     />
                     {form.formState.errors.opponentScore?.message ? (
-                      <FieldError>
+                      <FieldError id="opponentScore-error">
                         {form.formState.errors.opponentScore.message}
                       </FieldError>
                     ) : null}
                   </Field>
                 </div>
               ) : null}
-              {mutation.error ? (
-                <FieldError>{errorMessage(mutation.error)}</FieldError>
-              ) : null}
+              <FormErrorSummary
+                errors={mutation.error ? errorMessage(mutation.error) : null}
+              />
             </FieldGroup>
           </form>
         </div>
         <DialogFooter>
           <DialogClose
-            render={<Button variant="outline" disabled={mutation.isPending} />}
+            render={<Button variant="ghost" disabled={mutation.isPending} />}
           >
             Odustani
           </DialogClose>
@@ -727,12 +873,12 @@ export function MatchArchiveDialog({
               : "Utakmica će biti skrivena s podrazumijevane liste. Neće biti obrisana niti otkazana."}
           </DialogDescription>
         </DialogHeader>
-        {mutation.error ? (
-          <FieldError>{errorMessage(mutation.error)}</FieldError>
-        ) : null}
+        <FormErrorSummary
+          errors={mutation.error ? errorMessage(mutation.error) : null}
+        />
         <DialogFooter>
           <DialogClose
-            render={<Button variant="outline" disabled={mutation.isPending} />}
+            render={<Button variant="ghost" disabled={mutation.isPending} />}
           >
             Odustani
           </DialogClose>

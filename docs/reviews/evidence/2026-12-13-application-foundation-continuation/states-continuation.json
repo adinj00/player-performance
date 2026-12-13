@@ -1,0 +1,949 @@
+[
+  {
+    "name": "tooltip keyboard pointer and progress light",
+    "status": "UNRESOLVED",
+    "error": "locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('tooltip') to be visible\u001b[22m\n\n    at REPO_ROOT\\docs\\reviews\\evidence\\2026-12-13-application-foundation-continuation\\states.cjs:3:326\n    at async Object.check (REPO_ROOT\\docs\\reviews\\evidence\\2026-12-13-application-foundation-continuation\\browser-helpers.cjs:9:91)\n    at async REPO_ROOT\\docs\\reviews\\evidence\\2026-12-13-application-foundation-continuation\\states.cjs:3:1"
+  },
+  {
+    "name": "success toast actual save light",
+    "status": "PASS",
+    "data": {
+      "data": {
+        "text": "Dostupnost igrača je ažurirana.",
+        "role": null,
+        "color": "rgb(25, 87, 70)",
+        "bg": "rgb(220, 239, 233)",
+        "border": "rgb(220, 227, 238)",
+        "borderWidth": "1px",
+        "outline": "rgb(25, 87, 70)",
+        "outlineWidth": "0px",
+        "offset": "0px",
+        "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 12px 0px",
+        "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "fontSize": "13px",
+        "lineHeight": "19.5px",
+        "radius": "8px",
+        "rect": {
+          "x": 1060,
+          "y": 825.4393310546875,
+          "width": 356,
+          "height": 53.5,
+          "top": 825.4393310546875,
+          "right": 1416,
+          "bottom": 878.9393310546875,
+          "left": 1060
+        },
+        "backgrounds": [
+          {
+            "tag": "OL",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "SECTION",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "BODY",
+            "bg": "rgb(238, 241, 245)"
+          },
+          {
+            "tag": "HTML",
+            "bg": "rgb(238, 241, 245)"
+          }
+        ]
+      },
+      "region": "- region \"Notifications alt+T\":\n  - list:\n    - listitem: Dostupnost igrača je ažurirana.",
+      "url": "http://localhost:5173/availability?teamId=09a6c4b3-f569-4259-994c-bb1e1f4c6a7f"
+    }
+  },
+  {
+    "name": "buttons selected tabs menus and invalid overlays light",
+    "status": "PASS",
+    "data": {
+      "resting": {
+        "text": "Uredi statistiku",
+        "role": null,
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgb(211, 19, 44)",
+        "border": "rgba(0, 0, 0, 0)",
+        "borderWidth": "1px",
+        "outline": "rgb(255, 255, 255)",
+        "outlineWidth": "3px",
+        "offset": "0px",
+        "shadow": "none",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "8px",
+        "rect": {
+          "x": 1227.953125,
+          "y": 452.5,
+          "width": 156.046875,
+          "height": 40,
+          "top": 452.5,
+          "right": 1384,
+          "bottom": 492.5,
+          "left": 1227.953125
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "SECTION",
+            "bg": "rgb(255, 255, 255)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      },
+      "hover": {
+        "text": "Uredi statistiku",
+        "role": null,
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgb(176, 13, 34)",
+        "border": "rgba(0, 0, 0, 0)",
+        "borderWidth": "1px",
+        "outline": "rgb(255, 255, 255)",
+        "outlineWidth": "3px",
+        "offset": "0px",
+        "shadow": "none",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "8px",
+        "rect": {
+          "x": 1227.953125,
+          "y": 452.5,
+          "width": 156.046875,
+          "height": 40,
+          "top": 452.5,
+          "right": 1384,
+          "bottom": 492.5,
+          "left": 1227.953125
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "SECTION",
+            "bg": "rgb(255, 255, 255)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      },
+      "pressed": {
+        "text": "Uredi statistiku",
+        "role": null,
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgb(171, 11, 32)",
+        "border": "rgba(0, 0, 0, 0)",
+        "borderWidth": "1px",
+        "outline": "rgb(255, 255, 255)",
+        "outlineWidth": "3px",
+        "offset": "0px",
+        "shadow": "none",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "8px",
+        "rect": {
+          "x": 1227.953125,
+          "y": 452.5,
+          "width": 156.046875,
+          "height": 40,
+          "top": 452.5,
+          "right": 1384,
+          "bottom": 492.5,
+          "left": 1227.953125
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "SECTION",
+            "bg": "rgb(255, 255, 255)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      },
+      "tab": {
+        "text": "Igrači (uključujući golmane)",
+        "role": "tab",
+        "color": "rgb(15, 23, 42)",
+        "bg": "rgb(120, 134, 155)",
+        "border": "rgba(0, 0, 0, 0)",
+        "borderWidth": "1px",
+        "outline": "rgb(15, 23, 42)",
+        "outlineWidth": "2px",
+        "offset": "-2px",
+        "shadow": "none",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "8px",
+        "rect": {
+          "x": 323,
+          "y": 621.5,
+          "width": 201.09375,
+          "height": 40,
+          "top": 621.5,
+          "right": 524.09375,
+          "bottom": 661.5,
+          "left": 323
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgb(242, 245, 249)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "FORM",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      },
+      "invalid": {
+        "text": "",
+        "role": null,
+        "color": "rgb(15, 23, 42)",
+        "bg": "rgb(246, 248, 251)",
+        "border": "rgb(150, 36, 37)",
+        "borderWidth": "1px",
+        "outline": "rgb(51, 65, 85)",
+        "outlineWidth": "2px",
+        "offset": "2px",
+        "shadow": "none",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "8px",
+        "rect": {
+          "x": 548,
+          "y": 308.125,
+          "width": 344,
+          "height": 40,
+          "top": 308.125,
+          "right": 892,
+          "bottom": 348.125,
+          "left": 548
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "FORM",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgb(255, 255, 255)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "BODY",
+            "bg": "rgb(238, 241, 245)"
+          }
+        ]
+      },
+      "invalidFocused": {
+        "text": "",
+        "role": null,
+        "color": "rgb(15, 23, 42)",
+        "bg": "rgb(246, 248, 251)",
+        "border": "rgb(153, 27, 27)",
+        "borderWidth": "1px",
+        "outline": "rgb(51, 65, 85)",
+        "outlineWidth": "2px",
+        "offset": "2px",
+        "shadow": "none",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "8px",
+        "rect": {
+          "x": 548,
+          "y": 308.125,
+          "width": 344,
+          "height": 40,
+          "top": 308.125,
+          "right": 892,
+          "bottom": 348.125,
+          "left": 548
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "FORM",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgb(255, 255, 255)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "BODY",
+            "bg": "rgb(238, 241, 245)"
+          }
+        ]
+      },
+      "fieldError": {
+        "text": "Unesite ime.",
+        "role": "alert",
+        "color": "rgb(153, 27, 27)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgb(220, 227, 238)",
+        "borderWidth": "0px",
+        "outline": "rgb(153, 27, 27)",
+        "outlineWidth": "3px",
+        "offset": "0px",
+        "shadow": "none",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "0px",
+        "rect": {
+          "x": 548,
+          "y": 356.125,
+          "width": 344,
+          "height": 20,
+          "top": 356.125,
+          "right": 892,
+          "bottom": 376.125,
+          "left": 548
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "FORM",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgb(255, 255, 255)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "BODY",
+            "bg": "rgb(238, 241, 245)"
+          }
+        ]
+      },
+      "dialog": {
+        "text": "Novi igračPripadnosti selekcijama vode se zasebno.* Obavezna poljaIme*Unesite ime.Prezime*Unesite prezime.Preferirano imeDatum rođenjaOdaberite datumSačuvajOdustaniZatvori",
+        "role": "dialog",
+        "color": "rgb(15, 23, 42)",
+        "bg": "rgb(255, 255, 255)",
+        "border": "rgb(220, 227, 238)",
+        "borderWidth": "0px",
+        "outline": "rgb(15, 23, 42)",
+        "outlineWidth": "3px",
+        "offset": "0px",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.36) 0px 16px 40px -12px",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "12px",
+        "rect": {
+          "x": 528,
+          "y": 154.125,
+          "width": 384,
+          "height": 591.75,
+          "top": 154.125,
+          "right": 912,
+          "bottom": 745.875,
+          "left": 528
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "BODY",
+            "bg": "rgb(238, 241, 245)"
+          },
+          {
+            "tag": "HTML",
+            "bg": "rgb(238, 241, 245)"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "tooltip keyboard pointer and progress dark",
+    "status": "UNRESOLVED",
+    "error": "locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('tooltip') to be visible\u001b[22m\n\n    at REPO_ROOT\\docs\\reviews\\evidence\\2026-12-13-application-foundation-continuation\\states.cjs:3:326\n    at async Object.check (REPO_ROOT\\docs\\reviews\\evidence\\2026-12-13-application-foundation-continuation\\browser-helpers.cjs:9:91)\n    at async REPO_ROOT\\docs\\reviews\\evidence\\2026-12-13-application-foundation-continuation\\states.cjs:3:1"
+  },
+  {
+    "name": "success toast actual save dark",
+    "status": "PASS",
+    "data": {
+      "data": {
+        "text": "Dostupnost igrača je ažurirana.",
+        "role": null,
+        "color": "rgb(142, 222, 195)",
+        "bg": "rgb(32, 59, 53)",
+        "border": "rgb(50, 60, 82)",
+        "borderWidth": "1px",
+        "outline": "rgb(142, 222, 195)",
+        "outlineWidth": "0px",
+        "offset": "0px",
+        "shadow": "rgba(0, 0, 0, 0.1) 0px 4px 12px 0px",
+        "font": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "fontSize": "13px",
+        "lineHeight": "19.5px",
+        "radius": "8px",
+        "rect": {
+          "x": 1060,
+          "y": 822.5,
+          "width": 356,
+          "height": 53.5,
+          "top": 822.5,
+          "right": 1416,
+          "bottom": 876,
+          "left": 1060
+        },
+        "backgrounds": [
+          {
+            "tag": "OL",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "SECTION",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "BODY",
+            "bg": "rgb(11, 19, 38)"
+          },
+          {
+            "tag": "HTML",
+            "bg": "rgb(11, 19, 38)"
+          }
+        ]
+      },
+      "region": "- region \"Notifications alt+T\":\n  - list:\n    - listitem: Dostupnost igrača je ažurirana.",
+      "url": "http://localhost:5173/availability?teamId=09a6c4b3-f569-4259-994c-bb1e1f4c6a7f"
+    }
+  },
+  {
+    "name": "buttons selected tabs menus and invalid overlays dark",
+    "status": "PASS",
+    "data": {
+      "resting": {
+        "text": "Uredi statistiku",
+        "role": null,
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgb(211, 19, 44)",
+        "border": "rgba(0, 0, 0, 0)",
+        "borderWidth": "1px",
+        "outline": "rgb(255, 255, 255)",
+        "outlineWidth": "3px",
+        "offset": "0px",
+        "shadow": "none",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "8px",
+        "rect": {
+          "x": 1227.953125,
+          "y": 452.5,
+          "width": 156.046875,
+          "height": 40,
+          "top": 452.5,
+          "right": 1384,
+          "bottom": 492.5,
+          "left": 1227.953125
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "SECTION",
+            "bg": "rgb(29, 40, 64)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      },
+      "hover": {
+        "text": "Uredi statistiku",
+        "role": null,
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgb(176, 13, 34)",
+        "border": "rgba(0, 0, 0, 0)",
+        "borderWidth": "1px",
+        "outline": "rgb(255, 255, 255)",
+        "outlineWidth": "3px",
+        "offset": "0px",
+        "shadow": "none",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "8px",
+        "rect": {
+          "x": 1227.953125,
+          "y": 452.5,
+          "width": 156.046875,
+          "height": 40,
+          "top": 452.5,
+          "right": 1384,
+          "bottom": 492.5,
+          "left": 1227.953125
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "SECTION",
+            "bg": "rgb(29, 40, 64)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      },
+      "pressed": {
+        "text": "Uredi statistiku",
+        "role": null,
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgb(175, 13, 34)",
+        "border": "rgba(0, 0, 0, 0)",
+        "borderWidth": "1px",
+        "outline": "rgb(255, 255, 255)",
+        "outlineWidth": "3px",
+        "offset": "0px",
+        "shadow": "none",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "8px",
+        "rect": {
+          "x": 1227.953125,
+          "y": 452.5,
+          "width": 156.046875,
+          "height": 40,
+          "top": 452.5,
+          "right": 1384,
+          "bottom": 492.5,
+          "left": 1227.953125
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "SECTION",
+            "bg": "rgb(29, 40, 64)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      },
+      "tab": {
+        "text": "Igrači (uključujući golmane)",
+        "role": "tab",
+        "color": "rgb(11, 19, 38)",
+        "bg": "rgb(111, 127, 151)",
+        "border": "rgba(0, 0, 0, 0)",
+        "borderWidth": "1px",
+        "outline": "rgb(116, 122, 134)",
+        "outlineWidth": "2px",
+        "offset": "-2px",
+        "shadow": "none",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "8px",
+        "rect": {
+          "x": 323,
+          "y": 621.5,
+          "width": 201.09375,
+          "height": 40,
+          "top": 621.5,
+          "right": 524.09375,
+          "bottom": 661.5,
+          "left": 323
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgb(20, 31, 50)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "FORM",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          }
+        ]
+      },
+      "invalid": {
+        "text": "",
+        "role": null,
+        "color": "rgb(241, 245, 249)",
+        "bg": "rgb(11, 19, 38)",
+        "border": "rgb(242, 161, 173)",
+        "borderWidth": "1px",
+        "outline": "rgb(241, 245, 249)",
+        "outlineWidth": "2px",
+        "offset": "2px",
+        "shadow": "none",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "8px",
+        "rect": {
+          "x": 548,
+          "y": 308.125,
+          "width": 344,
+          "height": 40,
+          "top": 308.125,
+          "right": 892,
+          "bottom": 348.125,
+          "left": 548
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "FORM",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgb(39, 53, 77)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "BODY",
+            "bg": "rgb(11, 19, 38)"
+          }
+        ]
+      },
+      "invalidFocused": {
+        "text": "",
+        "role": null,
+        "color": "rgb(241, 245, 249)",
+        "bg": "rgb(11, 19, 38)",
+        "border": "rgb(253, 164, 175)",
+        "borderWidth": "1px",
+        "outline": "rgb(241, 245, 249)",
+        "outlineWidth": "2px",
+        "offset": "2px",
+        "shadow": "none",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "8px",
+        "rect": {
+          "x": 548,
+          "y": 308.125,
+          "width": 344,
+          "height": 40,
+          "top": 308.125,
+          "right": 892,
+          "bottom": 348.125,
+          "left": 548
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "FORM",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgb(39, 53, 77)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "BODY",
+            "bg": "rgb(11, 19, 38)"
+          }
+        ]
+      },
+      "fieldError": {
+        "text": "Unesite ime.",
+        "role": "alert",
+        "color": "rgb(253, 164, 175)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "border": "rgb(50, 60, 82)",
+        "borderWidth": "0px",
+        "outline": "rgb(253, 164, 175)",
+        "outlineWidth": "3px",
+        "offset": "0px",
+        "shadow": "none",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "0px",
+        "rect": {
+          "x": 548,
+          "y": 356.125,
+          "width": 344,
+          "height": 20,
+          "top": 356.125,
+          "right": 892,
+          "bottom": 376.125,
+          "left": 548
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "FORM",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgb(39, 53, 77)"
+          },
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "BODY",
+            "bg": "rgb(11, 19, 38)"
+          }
+        ]
+      },
+      "dialog": {
+        "text": "Novi igračPripadnosti selekcijama vode se zasebno.* Obavezna poljaIme*Unesite ime.Prezime*Unesite prezime.Preferirano imeDatum rođenjaOdaberite datumSačuvajOdustaniZatvori",
+        "role": "dialog",
+        "color": "rgb(241, 245, 249)",
+        "bg": "rgb(39, 53, 77)",
+        "border": "rgb(50, 60, 82)",
+        "borderWidth": "0px",
+        "outline": "rgb(241, 245, 249)",
+        "outlineWidth": "3px",
+        "offset": "0px",
+        "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.36) 0px 16px 40px -12px",
+        "font": "\"Fira Sans\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "14px",
+        "lineHeight": "20px",
+        "radius": "12px",
+        "rect": {
+          "x": 528,
+          "y": 154.125,
+          "width": 384,
+          "height": 591.75,
+          "top": 154.125,
+          "right": 912,
+          "bottom": 745.875,
+          "left": 528
+        },
+        "backgrounds": [
+          {
+            "tag": "DIV",
+            "bg": "rgba(0, 0, 0, 0)"
+          },
+          {
+            "tag": "BODY",
+            "bg": "rgb(11, 19, 38)"
+          },
+          {
+            "tag": "HTML",
+            "bg": "rgb(11, 19, 38)"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "zero page exceptions",
+    "status": "PASS",
+    "data": []
+  }
+]

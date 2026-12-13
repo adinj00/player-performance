@@ -1,0 +1,18 @@
+{
+  "initial_masked_input_observation": {
+    "console_buffer_observation_available": true,
+    "console": {
+      "real_terminal": true,
+      "native_windows_getwch_used": true,
+      "successful_password_absent_from_console": true
+    }
+  },
+  "continuation_preserves_development_account": true,
+  "cancellation_at_real_masked_prompt": true,
+  "PASS": false,
+  "error_type": "KeyboardInterrupt",
+  "error_location": {
+    "function": "_wait_for_tstate_lock",
+    "line": 1169
+  }
+}

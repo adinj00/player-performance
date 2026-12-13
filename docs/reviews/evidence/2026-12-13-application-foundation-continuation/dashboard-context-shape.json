@@ -1,0 +1,73 @@
+{
+  "teams": [
+    {
+      "id": "ae7b3d53-c5b3-4c96-aa06-e1878aec9f60",
+      "name": "First Team",
+      "status": "ACTIVE",
+      "displayOrder": 0
+    },
+    {
+      "id": "8b96fb39-022d-4594-a5bf-0f46934ea8f5",
+      "name": "U19",
+      "status": "ACTIVE",
+      "displayOrder": 1
+    },
+    {
+      "id": "2ff38c0c-01a7-4a5f-8feb-4e73c2707fac",
+      "name": "U17",
+      "status": "ACTIVE",
+      "displayOrder": 2
+    },
+    {
+      "id": "089bac32-8491-4460-a927-97de747db8fd",
+      "name": "U15",
+      "status": "ACTIVE",
+      "displayOrder": 3
+    },
+    {
+      "id": "fb244043-9c25-4273-abe3-ef2c86c59823",
+      "name": "U13",
+      "status": "ACTIVE",
+      "displayOrder": 4
+    },
+    {
+      "id": "a397f92e-a95a-419e-bbf4-bc4db040e42f",
+      "name": "U11",
+      "status": "ACTIVE",
+      "displayOrder": 5
+    },
+    {
+      "id": "09a6c4b3-f569-4259-994c-bb1e1f4c6a7f",
+      "name": "GA provjera selekcije",
+      "status": "ACTIVE",
+      "displayOrder": 6
+    },
+    {
+      "id": "2f2de84f-4d59-48a4-a7c1-c0d9e5bc179b",
+      "name": "1",
+      "status": "ACTIVE",
+      "displayOrder": 7
+    },
+    {
+      "id": "14ae1aa4-c3ea-4439-915f-6107e6522950",
+      "name": "GA final toast light 1796742297119",
+      "status": "ACTIVE",
+      "displayOrder": 8
+    },
+    {
+      "id": "1bb3f014-b5ff-4657-9abc-70e3e35cf313",
+      "name": "GA final toast dark 1796742299222",
+      "status": "ACTIVE",
+      "displayOrder": 9
+    }
+  ],
+  "seasons": [
+    {
+      "id": "b50ac989-a94a-4c6c-bc73-fef892d08f11",
+      "name": "GA 2026",
+      "startDate": "2026-01-01",
+      "endDate": "2026-12-31",
+      "isArchived": false
+    }
+  ]
+}

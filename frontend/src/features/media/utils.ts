@@ -1,4 +1,3 @@
-import { getRequiredApiBaseUrl } from "@/lib/env";
 import type {
   MediaCapabilities,
   MediaCategory,
@@ -25,7 +24,7 @@ export function formatBytes(bytes: number | null) {
   return `${new Intl.NumberFormat("bs-BA", { maximumFractionDigits: 1 }).format(bytes / 1024 ** index)} ${units[index]}`;
 }
 export function contentUrl(mediaId: string, download = false) {
-  return `${getRequiredApiBaseUrl()}/api/media/${mediaId}/content${download ? "?download=true" : ""}`;
+  return `/api/media/${mediaId}/content${download ? "?download=true" : ""}`;
 }
 export function safeHost(value: string | null) {
   try {

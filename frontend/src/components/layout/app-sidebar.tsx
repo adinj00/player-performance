@@ -34,32 +34,26 @@ export function AppSidebar({
   return (
     <aside
       className={cn(
-        "border-sidebar-border bg-sidebar text-sidebar-foreground flex h-full w-full max-w-72 flex-col border-r",
+        "bg-sidebar text-sidebar-foreground flex h-full min-h-0 w-full max-w-72 flex-col",
         className,
       )}
     >
-      <div
-        className={cn(
-          "border-sidebar-border border-b px-4 py-4",
-          reserveCloseButtonSpace && "pr-12",
-        )}
-      >
+      <div className={cn("px-4 py-4", reserveCloseButtonSpace && "pr-16")}>
         <div className="flex items-center gap-3">
           <img
             aria-hidden="true"
             alt=""
+            width={48}
+            height={48}
             className="size-12 shrink-0"
             src="/fk-velez-mostar-logo.svg"
           />
           <div className="min-w-0">
-            <p className="text-club-red truncate font-mono text-xs tracking-[0.18em] uppercase">
+            <p className="text-foreground font-heading truncate text-lg leading-tight">
               FK Velež Mostar
             </p>
-            <p className="font-heading text-foreground mt-1 truncate text-sm font-semibold">
-              Performance Data System
-            </p>
             <p className="text-muted-foreground mt-0.5 truncate text-xs">
-              Operativni pregled kluba
+              Analitika učinka
             </p>
           </div>
         </div>
@@ -67,37 +61,41 @@ export function AppSidebar({
 
       <nav
         aria-label="Glavna navigacija"
-        className="flex-1 overflow-y-auto px-3 py-4"
+        className="flex-1 overflow-y-auto overscroll-contain px-3 py-5"
       >
         {groups.map((group) => (
-          <div key={group.label} className="mb-6 last:mb-0">
-            <p className="text-muted-foreground px-2 text-xs font-semibold tracking-[0.18em] uppercase">
+          <div key={group.label} className="mb-5 last:mb-0">
+            <p className="text-muted-foreground px-3 text-xs font-semibold">
               {group.label}
             </p>
-            <div className="mt-2 flex flex-col gap-1">
+            <ul className="mt-2 flex flex-col gap-1">
               {group.items.map((item) => {
                 const Icon = item.icon;
 
                 return (
-                  <NavLink
-                    key={item.label}
-                    to={item.path}
-                    onClick={onNavigate}
-                    className={({ isActive }) =>
-                      cn(
-                        "focus-visible:ring-sidebar-ring/50 flex w-full items-center gap-3 rounded-lg border border-transparent px-3 py-2.5 text-left text-sm transition-colors outline-none focus-visible:ring-3",
-                        isActive
-                          ? "bg-sidebar-primary text-sidebar-primary-foreground font-semibold shadow-xs"
-                          : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-                      )
-                    }
-                  >
-                    <Icon className="size-5 shrink-0" />
-                    <span>{item.label}</span>
-                  </NavLink>
+                  <li key={item.label}>
+                    <NavLink
+                      to={item.path}
+                      onClick={onNavigate}
+                      className={({ isActive }) =>
+                        cn(
+                          "app-control app-focus-inset relative flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors",
+                          isActive
+                            ? "button-primary text-primary-foreground font-semibold forced-colors:border forced-colors:border-[Highlight]"
+                            : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-secondary-hover",
+                        )
+                      }
+                    >
+                      <Icon
+                        aria-hidden="true"
+                        className="size-[18px] shrink-0"
+                      />
+                      <span>{item.label}</span>
+                    </NavLink>
+                  </li>
                 );
               })}
-            </div>
+            </ul>
           </div>
         ))}
       </nav>

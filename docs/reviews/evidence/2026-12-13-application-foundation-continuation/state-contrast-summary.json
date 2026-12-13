@@ -1,0 +1,28 @@
+[
+  {
+    "case": "tooltip keyboard pointer and progress light",
+    "textRatio": 15.757890054610957
+  },
+  {
+    "case": "success toast actual save light",
+    "textRatio": 7.046130025368616
+  },
+  {
+    "case": "tooltip keyboard pointer and progress dark",
+    "textRatio": 16.883559105747352
+  },
+  {
+    "case": "success toast actual save dark",
+    "textRatio": 7.700541258449779
+  },
+  {
+    "case": "settled selected tab focus light",
+    "textRatio": 4.830355618503756,
+    "focusRatio": 4.830355618503756
+  },
+  {
+    "case": "settled selected tab focus dark",
+    "textRatio": 4.543487182628518,
+    "focusRatio": 3.715991357981514
+  }
+]

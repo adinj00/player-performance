@@ -1,0 +1,202 @@
+import sys,os,json,pathlib,hashlib,subprocess,importlib.util,socket,time,shutil
+from unittest.mock import patch
+ROOT=pathlib.Path(r'REPO_ROOT'); OUT=pathlib.Path(__file__).parent; FRESH=OUT/'fresh-source'
+sys.path.insert(0,str(ROOT/'scripts'))
+import postgres as pg
+from postgres_legacy import rows
+PROOF=OUT/'campaign.json'; E=json.loads(PROOF.read_text()) if PROOF.exists() else {}; ledger=E.setdefault('commands',[])
+def save(): pg.private_write(PROOF,json.dumps(E,indent=2))
+def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+def command(args,cwd=ROOT,expected=0,env=None):
+ r=subprocess.run([str(a) for a in args],cwd=cwd,env=env,capture_output=True,text=True)
+ name='command-%03d.log'%len(ledger); (OUT/name).write_text(r.stdout+r.stderr,encoding='utf-8')
+ ledger.append(dict(command=[str(a) for a in args],cwd=str(cwd),exit=r.returncode,log=name));save();assert r.returncode==expected,name;return r.stdout+r.stderr
+
+def footprint():
+ excluded={'container':'player-performance-db-1','network':'player-performance_default','volume':'player-performance_postgres-data'}; result={}
+ for kind,name in excluded.items():
+  fmt='{{.ID}} {{.Names}}' if kind=='container' else '{{.ID}} {{.Name}}' if kind=='network' else '{{.Name}} {{.Driver}}'
+  opts=['ls','-a','--no-trunc'] if kind=='container' else ['ls','--no-trunc'] if kind=='network' else ['ls']
+  output=pg.run(['docker','--context','desktop-linux',kind,*opts,'--format',fmt])
+  result[kind]=sorted(line for line in output.splitlines() if name not in line.split())
+ return result
+
+def native(): return pg.run(['powershell.exe','-NoProfile','-Command',"(Get-Service postgresql-x64-18).Status.ToString()"])
+def profile_path():return pathlib.Path(os.environ['APPDATA'])/'Microsoft/UserSecrets/PlayerPerformance.Api.Local/secrets.json'
+def profile():return json.loads(profile_path().read_text(encoding='utf-8-sig'))
+def set_profile(values):pg.run(['dotnet','user-secrets','set','--project',str(pg.API/'PlayerPerformance.Api.csproj')],env=pg.local_environment(),input=json.dumps(values))
+def remove_key(key):pg.run(['dotnet','user-secrets','remove',key,'--project',str(pg.API/'PlayerPerformance.Api.csproj')],env=pg.local_environment())
+def clear_connection():
+ remove_key('ConnectionStrings:DefaultConnection'); assert not pg.owner_password_from_profile()
+ assert profile()==json.loads((OUT/'preserved-profile.json').read_text())
+def retire(owned):
+ objects=owned.verify(record=False); assert set(objects)=={'container','network','volume'}
+ assert owned.data['project']=='player-performance' and objects['volume']['Name']=='player-performance_postgres-data'
+ cid=objects['container']['Id'];nid=objects['network']['Id'];vol=objects['volume']['Name']
+ owned.docker('container','stop',cid); assert owned.verify(record=False)['container']['Id']==cid
+ owned.docker('container','rm',cid); assert set(owned.verify(record=False))=={'network','volume'}
+ owned.docker('network','rm',nid); assert set(owned.verify(record=False))=={'volume'}
+ assert owned.verify(record=False)['volume']['CreatedAt']==objects['volume']['CreatedAt']
+ owned.docker('volume','rm',vol);assert not owned.verify(record=False)
+ for p in (owned.path, pathlib.Path(owned.data['target']),owned.admin_path):
+  assert p.parent==pathlib.Path(owned.data['repo']) and p.name in ('.env.postgres-receipt','.env.postgres-target','.env.postgres-admin');p.unlink()
+ clear_connection();assert footprint()==E['unrelated_before'];assert native()==E['native_before']
+
+def load_fresh():
+ spec=importlib.util.spec_from_file_location('fresh_pg',FRESH/'scripts/postgres.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);return m
+
+def baseline():
+ assert native()=='Running';E['native_before']=native();E['unrelated_before']=footprint()
+ files=set(pg.run(['git','ls-files','-co','--exclude-standard','-z']).split('\0'))-{''}
+ hashes={name:digest(ROOT/name) for name in sorted(files) if (ROOT/name).is_file()};pg.private_write(OUT/'source-before.json',json.dumps(hashes,indent=2))
+ settings=profile();assert 'ConnectionStrings:DefaultConnection' in settings
+ settings.pop('ConnectionStrings:DefaultConnection');assert not any(k.lower().startswith('bootstrap') for k in settings)
+ pg.private_write(OUT/'preserved-profile.json',json.dumps(settings,indent=2))
+ private={}
+ for base in (ROOT,ROOT/'backend',ROOT/'frontend'):
+  for p in base.glob('.env*'):
+   if p.is_file() and p.name not in ('.env.postgres-receipt','.env.postgres-target','.env.postgres-admin','.env.postgres-lock'): private[str(p)]=digest(p)
+ dirs=[pg.API/'.local-storage',pg.API/'.import-working',pathlib.Path(os.environ['LOCALAPPDATA'])/'ASP.NET/DataProtection-Keys']
+ for key in ('FileStorage:LocalRootPath','Imports:TemporaryWorkingDirectory','DataProtection:KeysPath'):
+  if settings.get(key):
+   path=pathlib.Path(settings[key]);dirs.append(path if path.is_absolute() else (pg.API/path).resolve())
+ for base in dirs:
+  if base.is_dir():
+   for p in base.rglob('*'):
+    if p.is_file(): private[str(p)]=digest(p)
+ arch=pathlib.Path(os.environ['LOCALAPPDATA'])/'PlayerPerformance-Rollback-0002'
+ for name,expected in [('pp-0002-compatible-source.zip','fa12490b47fcc7758e2a3daebce423a0c62e496edf9566ab542cef7db9bf3a40'),('source-manifest.json','e7f6098df16052f142fbdd9a3ac384cd616222e8016d1bba3fe56b5e6d162bbf')]:assert digest(arch/name)==expected;private[str(arch/name)]=expected
+ pg.private_write(OUT/'private-before.json',json.dumps(private,indent=2))
+ old=pg.OwnedRun(ROOT/'.env.postgres-receipt');obj=old.verify(record=False);old.model();assert set(obj)=={'container','network','volume'}
+ old.authenticate(obj,'pp_admin','postgres',old.admin_path.read_text());old.authenticate(obj,'app_user','player_performance',pg.owner_password_from_profile())
+ E['old_target']=old.target();E['old_staff_counts']=rows(old,'SELECT count(*) FROM staff_users; SELECT count(*) FROM staff_access_profiles;')
+ E['preservation_baseline']=dict(source_files=len(hashes),private_files=len(private),rollback_hashes_verified=True,unrelated_profile_keys=sorted(settings))
+ FRESH.mkdir()
+ for name in hashes:
+  src=ROOT/name; dst=FRESH/name;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(src,dst)
+ assert not (FRESH/'.git').exists() and not (FRESH/'backend/src/Api/bin').exists() and not (FRESH/'frontend/node_modules').exists()
+ assert not list(FRESH.rglob('secrets.json')) and not (FRESH/'.env.postgres-admin').exists()
+ E['fresh_source_export']=dict(files=len(hashes),all_bytes_match=all(digest(FRESH/n)==h for n,h in hashes.items()),ignored_inputs_copied=False,build_outputs_copied=False)
+ save();print('Preservation baseline and clean current source export captured.',flush=True)
+ command(['dotnet','restore','backend/PlayerPerformance.sln'],cwd=FRESH)
+ command(['dotnet','build','backend/PlayerPerformance.sln','--no-restore'],cwd=FRESH)
+ command(['dotnet','build','backend/tools/PostgresCheck/PostgresCheck.csproj'],cwd=FRESH)
+ command(['npm.cmd','--prefix','frontend','ci'],cwd=FRESH)
+ E['fresh_restore_and_build']=True;save();print('Clean source restored and built using the guide.',flush=True)
+ with pg.operation_lock(ROOT/'.env.postgres-lock'):retire(old)
+ E['authorized_original_reset_complete']=True;save();print('Only inspected Player Performance resources and obsolete database credentials reset.',flush=True)
+
+def fresh_campaign():
+ m=load_fresh();owned=m.create('desktop-linux',False);assert not owned.verify(record=False)
+ def no_credentials():assert not owned.admin_path.exists() and not m.owner_password_from_profile()
+ no_credentials()
+ with socket.socket() as s:
+  s.setsockopt(socket.SOL_SOCKET,socket.SO_EXCLUSIVEADDRUSE,1);s.bind(('127.0.0.1',5433));s.listen()
+  try:owned.start()
+  except OSError as ex: assert ex.winerror in (10013,10048)
+  else:raise AssertionError('Occupied port accepted')
+  no_credentials();assert not owned.verify(record=False)
+ E['occupied_port_refused_before_credentials_and_resources']=True;save()
+ cid=m.run(['docker','--context','desktop-linux','container','create','--name','player-performance-db-1','--network','none','--mount','type=tmpfs,dst=/var/lib/postgresql','postgres:18.7-trixie','sleep','300'])
+ try:
+  try:owned.start()
+  except RuntimeError as ex:assert 'Foreign container' in str(ex)
+  else:raise AssertionError('Foreign name accepted')
+  no_credentials();assert footprint()==E['unrelated_before']
+  assert m.run(['docker','--context','desktop-linux','container','inspect',cid,'--format','{{.Id}}'])==cid
+ finally:m.run(['docker','--context','desktop-linux','container','rm',cid])
+ E['foreign_name_refused_before_credentials_and_resources']=True;save();print('Occupied port and foreign expected name refused before credentials or resource creation.',flush=True)
+ log=OUT/'interrupted-start.log'
+ with log.open('wb') as f:process=subprocess.Popen([sys.executable,str(FRESH/'scripts/postgres.py'),'start'],cwd=FRESH,stdout=f,stderr=subprocess.STDOUT)
+ deadline=time.monotonic()+60
+ while not owned.admin_path.exists():
+  assert process.poll() is None and time.monotonic()<deadline;time.sleep(.01)
+ subprocess.run(['taskkill','/PID',str(process.pid),'/T','/F'],capture_output=True,check=True);process.wait(timeout=10)
+ # The administrator file is atomically written only after its ACL was restricted.
+ admin_saved=owned.admin_path.read_bytes();assert admin_saved and not m.owner_password_from_profile()
+ owned=m.OwnedRun(owned.path);assert owned.data['preparing_credentials'] and not owned.verify(record=False)
+ original=m.run;checkpoint=[]
+ def observed(args,**kwargs):
+  if not checkpoint and args[0]=='docker' and 'compose' in args and 'up' in args:
+   checkpoint.append(True)
+   assert owned.admin_path.read_bytes()==admin_saved
+   app=m.owner_password_from_profile();assert len(app)==64 and app.encode()!=admin_saved
+   assert not owned.verify(record=False)
+   E['resume_checkpoint']=dict(saved_administrator_reused=True,independent_credentials_saved_before_docker_creation=True);save()
+  return original(args,**kwargs)
+ m.run=observed
+ try:target=owned.start()
+ finally:m.run=original
+ assert checkpoint and target['Port']==5433 and target['Host']=='127.0.0.1'
+ assert owned.admin_path.read_bytes()==admin_saved
+ E['fresh_target']=target;E['real_cli_interruption_recovered']=True
+ assert 'PostgreSQL 18.7 ' in owned.admin('SELECT version();')
+ assert owned.admin("SELECT rolname,rolsuper,rolcreaterole,rolcreatedb,rolreplication,rolbypassrls,rolcanlogin FROM pg_roles WHERE rolname='app_user'; SELECT datname,pg_get_userbyid(datdba) FROM pg_database WHERE datname='player_performance';")=='app_user|f|f|f|f|f|t\nplayer_performance|app_user'
+ assert owned.check('SELECT current_database(),session_user;')=='["player_performance","app_user"]'
+ E['restricted_owner_authenticated']=True
+ before=[owned.data['container'],owned.admin('SELECT datname,oid FROM pg_database ORDER BY datname;'),owned.admin('SELECT rolname,rolpassword FROM pg_authid ORDER BY rolname;')]
+ app=m.owner_password_from_profile();administrator=owned.admin_path.read_text()
+ def snapshot():return [owned.verify(record=False)['container']['Id'],owned.admin('SELECT datname,oid FROM pg_database ORDER BY datname;'),owned.admin('SELECT rolname,rolpassword FROM pg_authid ORDER BY rolname;')]
+ E['existing_volume_credential_refusals']=[]
+ for case in ('missing administrator','invalid administrator','missing application','invalid application'):
+  try:
+   if case=='missing administrator':owned.admin_path.unlink()
+   elif case=='invalid administrator':m.private_write(owned.admin_path,'deliberately-invalid-synthetic-credential')
+   elif case=='missing application':remove_key('ConnectionStrings:DefaultConnection')
+   else:set_profile({'ConnectionStrings:DefaultConnection':m.connection_text(5433,'deliberately-invalid-synthetic-credential')})
+   try:owned.start()
+   except RuntimeError:pass
+   else:raise AssertionError('Invalid credentials accepted')
+   assert snapshot()==before;E['existing_volume_credential_refusals'].append(case);save()
+  finally:
+   m.private_write(owned.admin_path,administrator)
+   set_profile({'ConnectionStrings:DefaultConnection':m.connection_text(5433,app)})
+ assert owned.start()==target
+ E['fresh_persistent_startup_pass']=True;save();print('Fresh PostgreSQL 18.7 on 5433 authenticated the restricted owner. Four saved credential failures preserved resources and roles.',flush=True)
+ with m.operation_lock(FRESH/'.env.postgres-lock'):retire(owned)
+ E['fresh_test_database_retired']=True;save()
+ command(['python','scripts/postgres.py','start','--context','desktop-linux'])
+ root_owned=pg.OwnedRun(ROOT/'.env.postgres-receipt');E['final_target']=root_owned.target()
+ command(['python','scripts/postgres.py','migrate'])
+ assert rows(root_owned,'SELECT count(*) FROM "__EFMigrationsHistory"; SELECT count(*) FROM staff_users; SELECT count(*) FROM staff_access_profiles;')==[[22],[0],[0]]
+ E['final_persistent_empty_store_ready']=True;save();print('Final development database is migrated and empty, ready for bootstrap rejection and console checks.',flush=True)
+
+def provider_campaign():
+ owned=pg.OwnedRun(ROOT/'.env.postgres-receipt');env=owned.child_environment();dll=pg.API/'bin/Debug/net8.0/PlayerPerformance.Api.dll';marker='SyntheticBootstrapMarker'+os.urandom(20).hex()
+ config=OUT/'rejected-json';pg.private_write(config/'appsettings.Development.json',json.dumps({'Bootstrap':{'FirstAdmin':{'Enabled':False,'TemporaryPassword':marker}}}))
+ normal_profile=profile();results=[]
+ cases=[('JSON',[str(dll),'--contentRoot',str(config)],env,None),('environment',[str(dll)],dict(env,Bootstrap__FirstAdmin__TemporaryPassword=marker),None),('arguments',[str(dll),'--Bootstrap:FirstAdmin:Enabled=false','--Bootstrap:FirstAdmin:TemporaryPassword='+marker],env,None),('missing pipe',[str(dll),'--local-bootstrap-stdin'],env,None),('missing target',[str(dll),'--local-bootstrap-stdin'],{k:v for k,v in env.items() if k!='PLAYER_PERFORMANCE_POSTGRES_TARGET_FILE'},json.dumps(dict(Enabled=True,Name='Synthetic',Email='synthetic@example.test',TemporaryPassword=marker))),('ordinary empty launch',[str(dll)],env,None)]
+ try:
+  for name,args,current,data in cases:
+   r=subprocess.run(['dotnet',*args],cwd=pg.API,env=current,input=data,text=True,capture_output=True,timeout=45)
+   output=r.stdout+r.stderr;assert r.returncode!=0 and marker not in output
+   if name in ('JSON','environment','arguments'):assert 'reserved for the local bootstrap pipe' in output
+   assert owned.admin('SELECT count(*) FROM staff_users; SELECT count(*) FROM staff_access_profiles;','player_performance')=='0\n0'
+   results.append(dict(source=name,exit=r.returncode,staff_rows=0,profile_rows=0,supplied_marker_disclosed=False))
+  set_profile({'Bootstrap:FirstAdmin:Enabled':'false','Bootstrap:FirstAdmin:TemporaryPassword':marker})
+  r=subprocess.run(['dotnet',str(dll)],cwd=pg.API,env=env,text=True,capture_output=True,timeout=45)
+  assert r.returncode!=0 and marker not in r.stdout+r.stderr and 'reserved for the local bootstrap pipe' in r.stdout+r.stderr
+  assert owned.admin('SELECT count(*) FROM staff_users; SELECT count(*) FROM staff_access_profiles;','player_performance')=='0\n0'
+  results.append(dict(source='User Secrets',exit=r.returncode,staff_rows=0,profile_rows=0,supplied_marker_disclosed=False))
+ finally:
+  for k in ('Bootstrap:FirstAdmin:Enabled','Bootstrap:FirstAdmin:TemporaryPassword'):
+   if k in profile():remove_key(k)
+  assert profile()==normal_profile
+  (config/'appsettings.Development.json').unlink(missing_ok=True)
+ E['bootstrap_provider_rejections']=results;save();print('All bootstrap providers, missing pipe, missing target and ordinary empty launch rejected before Identity writes. Synthetic input was absent from diagnostics.',flush=True)
+
+def preservation():
+ original=json.loads((OUT/'source-before.json').read_text());private=json.loads((OUT/'private-before.json').read_text())
+ assert all((ROOT/n).is_file() and digest(ROOT/n)==h for n,h in original.items())
+ assert all(pathlib.Path(n).is_file() and digest(pathlib.Path(n))==h for n,h in private.items())
+ assert {k:v for k,v in profile().items() if k!='ConnectionStrings:DefaultConnection'}==json.loads((OUT/'preserved-profile.json').read_text())
+ assert footprint()==E['unrelated_before'] and native()==E['native_before']
+ E['preservation_verified']=dict(existing_repository_files=len(original),existing_private_files=len(private),unrelated_docker_resources=True,native_postgresql=True,unrelated_profile_keys=True);save();print('Repository changes, private files, rollback artifacts, native PostgreSQL and unrelated Docker resources preserved.',flush=True)
+
+if __name__=='__main__':
+ try:
+  if sys.argv[1]=='prepare':baseline();fresh_campaign();provider_campaign();preservation()
+  elif sys.argv[1]=='preserve':preservation()
+  elif sys.argv[1]=='providers':provider_campaign();preservation()
+ except BaseException as ex:
+  E['interrupted_stage']=dict(type=type(ex).__name__);save();print('Campaign stopped. Inspect the stage log and retained ownership receipt.',flush=True);raise

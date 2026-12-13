@@ -32,8 +32,9 @@ For EF Core model changes, use the CLI and keep generated files in the documente
 
 ```powershell
 dotnet ef migrations add <Name> --project src/Infrastructure/PlayerPerformance.Infrastructure.csproj --startup-project src/Api/PlayerPerformance.Api.csproj --context PlayerPerformance.Infrastructure.Persistence.AppDbContext --output-dir Persistence/Migrations
-dotnet ef database update --project src/Infrastructure/PlayerPerformance.Infrastructure.csproj --startup-project src/Api/PlayerPerformance.Api.csproj
 ```
+
+For local database updates, run `python scripts/postgres.py migrate` from the repository root. Use `--receipt <path>` for a disposable run. The launcher validates the owned target before invoking EF. See the [Windows PostgreSQL guide](../docs/development/postgresql.md).
 
 ## Conventions
 
@@ -46,9 +47,9 @@ dotnet ef database update --project src/Infrastructure/PlayerPerformance.Infrast
 
 ## Gotchas
 
-- Local settings come from the ignored `backend/.env`. Only `.env.example` is committed, and production must use real environment variables or an approved secret store.
+- Public defaults come from `src/Api/appsettings.json` and `src/Api/appsettings.Development.json`. API User Secrets holds the persistent local `ConnectionStrings:DefaultConnection` and any private path overrides. Compose reads the PostgreSQL administrator password from a separate private secret file. For disposable runs, the launcher supplies the connection, private paths and target record through the child process environment using the receipt. The `backend/.env.example` file is for the compatible legacy rollback source. Production uses native host configuration with an approved secret source. [Configuration standard](../docs/specs/0003-application-configuration/index.md#configuration-and-operations)
 - `IdentityTestApplicationFactory` replaces PostgreSQL with the EF Core in memory provider. The base `TestApplicationFactory` keeps the production provider and uses an unreachable test connection for startup and configuration checks.
-- Production startup must not apply migrations. Run `dotnet ef database update` as an explicit deployment or local verification step.
+- Apply production migrations as an explicit deployment step with the migration identity. Application startup requires the schema to be ready.
 - `src/Api/Endpoints/Players/MedicalEndpoints.cs` and `src/Api/Endpoints/Training/TrainingSessionEndpoints.cs` currently inject `AppDbContext`, which differs from the boundary documented above. Keep this drift visible and do not expand it without a focused decision or refactor.
 
 _Drafted by /audit from the repo, worth a quick human pass. Edit freely: once a line stops matching this draft, later runs treat it as curated and will flag rather than overwrite it._

@@ -1,5 +1,7 @@
 # Player Performance
 
+You can use the [Windows PostgreSQL Docker setup guide](docs/development/postgresql.md) to start the local database, apply migrations, run the native application, and verify disposable resources.
+
 ## Windows checkout for Claude skills
 
 Claude discovers project skills through directory symlinks in `.claude/skills/`. Windows must allow Git to create symbolic links. Enable [Windows Developer Mode](https://learn.microsoft.com/en-us/windows/advanced-settings/developer-mode) or clone from a PowerShell session with the **Create symbolic links** privilege.
