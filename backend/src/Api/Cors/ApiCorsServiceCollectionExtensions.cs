@@ -20,7 +20,7 @@ internal static class ApiCorsServiceCollectionExtensions
                 return services;
             }
 
-            var origins = deployment.AllowedFrontendOrigins
+            var origins = (deployment.AllowedFrontendOrigins ?? [])
                 .Select(ProductionOptionsValidator.NormalizeOrigin)
                 .Where(static origin => origin is not null)
                 .Cast<string>()

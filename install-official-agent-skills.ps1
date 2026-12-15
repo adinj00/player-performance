@@ -1,6 +1,9 @@
-param([switch]$UiUxOnly)
+param([switch]$UiUxOnly, [switch]$MigrationOnly)
 
 $ErrorActionPreference = "Stop"
+if ($UiUxOnly -and $MigrationOnly) {
+    throw '-MigrationOnly cannot be combined with -UiUxOnly.'
+}
 
 # Project-local skills installer for Windows PowerShell.
 # Run from anywhere inside the repository.
@@ -97,8 +100,101 @@ function Install-UiUxProMax {
     }
 }
 
+function Get-MigrationSkillHash([string]$Directory) {
+    # Match the directory hash used by skills@1.7.0, including relative filenames.
+    $script = @'
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const root = process.argv[1], files = [];
+function collect(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (!['.git', 'node_modules'].includes(entry.name)) collect(full);
+    } else if (entry.isFile()) files.push({ relative: path.relative(root, full).split(path.sep).join('/'), full });
+  }
+}
+collect(root);
+files.sort((a, b) => a.relative.localeCompare(b.relative));
+const hash = crypto.createHash('sha256');
+for (const file of files) { hash.update(file.relative); hash.update(fs.readFileSync(file.full)); }
+console.log(hash.digest('hex'));
+'@
+    $hash = & node -e $script $Directory
+    if ($LASTEXITCODE -ne 0) { throw "Cannot hash migration skill: $Directory" }
+    return $hash.Trim()
+}
+
+function Install-MigrationSkills {
+    $revision = '11b7f5ffa8d773555ec100c3a615a33aed62af3c'
+    $names = @('migrate-dotnet8-to-dotnet9', 'migrate-dotnet9-to-dotnet10')
+    $lock = Get-Content -LiteralPath 'skills-lock.json' -Raw | ConvertFrom-Json
+    foreach ($name in $names) {
+        $entry = $lock.skills.PSObject.Properties[$name].Value
+        if (-not $entry -or $entry.source -ne 'dotnet/skills' -or $entry.sourceType -ne 'github' -or
+            $entry.ref -ne $revision -or $entry.skillPath -ne "plugins/dotnet-upgrade/skills/$name/SKILL.md" -or
+            $entry.computedHash -notmatch '^[0-9a-f]{64}$') {
+            throw "Missing or mismatched pinned migration skill entry: $name"
+        }
+        $link = ".claude/skills/$name"
+        $target = "../../.agents/skills/$name"
+        $existing = Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue
+        if ($existing -and ($existing.LinkType -ne 'SymbolicLink' -or ($existing.Target -replace '\\', '/') -ne $target)) {
+            throw "Expected $link to be a relative symbolic link to $target."
+        }
+        if (Test-Path -LiteralPath ".agents/skills/$name") {
+            if ((Get-MigrationSkillHash ".agents/skills/$name") -ne $entry.computedHash) {
+                throw "Migration skill directory hash mismatch: $name"
+            }
+        }
+    }
+    $previousGitParameters = $env:GIT_CONFIG_PARAMETERS
+    try {
+        $env:GIT_CONFIG_PARAMETERS = "$previousGitParameters 'core.autocrlf'='false'".Trim()
+        foreach ($name in $names) {
+            Install-ProjectSkill -Source "https://github.com/dotnet/skills/tree/$revision/plugins/dotnet-upgrade/skills/$name" -SkillNames @($name)
+            $expected = $lock.skills.PSObject.Properties[$name].Value
+            $installedLock = Get-Content -LiteralPath 'skills-lock.json' -Raw | ConvertFrom-Json
+            $actual = $installedLock.skills.PSObject.Properties[$name].Value
+            if (($actual | ConvertTo-Json -Compress) -ne ($expected | ConvertTo-Json -Compress) -or
+                (Get-MigrationSkillHash ".agents/skills/$name") -ne $expected.computedHash) {
+                throw "Pinned migration skill revision or hash mismatch: $name"
+            }
+            if (-not (Test-Path -LiteralPath ".agents/skills/$name/references" -PathType Container)) {
+                throw "Migration references missing: $name"
+            }
+            $skillText = Get-Content -LiteralPath ".agents/skills/$name/SKILL.md" -Raw
+            foreach ($reference in [regex]::Matches($skillText, 'references/[a-z0-9-]+\.md')) {
+                if (-not (Test-Path -LiteralPath ".agents/skills/$name/$($reference.Value)" -PathType Leaf)) {
+                    throw "Migration reference missing: $name/$($reference.Value)"
+                }
+            }
+            $link = ".claude/skills/$name"
+            $target = "../../.agents/skills/$name"
+            if (-not (Get-Item -LiteralPath $link -Force -ErrorAction SilentlyContinue)) {
+                New-Item -ItemType Directory -Force -Path '.claude/skills' | Out-Null
+                & python -c "import os,sys; os.symlink(os.path.normpath(sys.argv[1]),sys.argv[2],target_is_directory=True)" $target $link
+                if ($LASTEXITCODE -ne 0) { throw "Cannot create migration skill link: $link" }
+            }
+            if (-not (Test-Path -LiteralPath "$link/SKILL.md" -PathType Leaf)) { throw "Migration skill link does not resolve: $link" }
+        }
+        $after = Get-Content -LiteralPath 'skills-lock.json' -Raw | ConvertFrom-Json
+        foreach ($property in $lock.skills.PSObject.Properties) {
+            if ($property.Name -notin $names -and
+                ($property.Value | ConvertTo-Json -Compress) -ne ($after.skills.PSObject.Properties[$property.Name].Value | ConvertTo-Json -Compress)) {
+                throw "Unrelated skill lock entry changed: $($property.Name)"
+            }
+        }
+    }
+    finally { $env:GIT_CONFIG_PARAMETERS = $previousGitParameters }
+}
+
 if ($UiUxOnly) {
     Install-UiUxProMax
+    return
+}
+
+if ($MigrationOnly) {
+    Install-MigrationSkills
     return
 }
 
@@ -135,6 +231,8 @@ $dotnetSkillSources = @(
 foreach ($source in $dotnetSkillSources) {
     Install-ProjectSkill -Source $source
 }
+
+Install-MigrationSkills
 
 Install-ProjectSkill `
     -Source "https://github.com/shadcn/ui" `

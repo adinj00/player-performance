@@ -1,0 +1,46 @@
+{
+  "privatePublishDirectory": "REPO_ROOT\\.env.audit-snapshot-fix\\publish",
+  "sdk": "10.0.405",
+  "frameworks": {
+    "Microsoft.NETCore.App": "10.0.16",
+    "Microsoft.AspNetCore.App": "10.0.16"
+  },
+  "files": {
+    "appsettings.Development.json": "7a166e8933a7323701cd4f7e47486af2e6c7bff04c7d06c7d00828a92545bd2a",
+    "appsettings.json": "164a52d723734e2078e463b2c1c815d9cd7d2d77112d5fd1c5e8e6003e3f585f",
+    "CsvHelper.dll": "189a0d69f35a7e3827bfc35111d5d6e29d08bae60780cc48b215a06b18b6a852",
+    "ExcelDataReader.dll": "6a9ad35cc806ed39ac7cd5c83ba470d980f2d665cbf6e7ec413189f04898e84d",
+    "FluentValidation.DependencyInjectionExtensions.dll": "878941c036da66d207d590f7b4fed17223361079922e54fa8906f2425673017b",
+    "FluentValidation.dll": "c138e2e6941c7a63dbbab3af9720ea7d40118968a3033abff501f4b25f892fc8",
+    "Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll": "051316ff6a5a6f76cf621fca8c16d4428b5197e704f60cfc6ed0820f2d3bf6fc",
+    "Microsoft.EntityFrameworkCore.Abstractions.dll": "19b51cd97be3a817b1d0ed9115c2dfc7595d296075ca8b7a6e5cb0aa97a0ce04",
+    "Microsoft.EntityFrameworkCore.dll": "5825c8582e795bf306a06130f17cb4f6ee116f04b6e529ba28decabfd1a8b6b7",
+    "Microsoft.EntityFrameworkCore.Relational.dll": "ce98ad7a8c81681e2c0e7ac65d715bc7bba6c38345b5130abc5156e8cd3f062f",
+    "Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore.dll": "c065754d7f06f6feebf875f8d07ead35042cebe2a9244dc3598479b163d296f4",
+    "Npgsql.dll": "8e8e3ab73fbb8a424be58647427f82172d7894a75b7ea12e374cde5c38d71beb",
+    "Npgsql.EntityFrameworkCore.PostgreSQL.dll": "12a417f7a810b98012f4467503bf0a7f5c594f2f21c31318408be7cc4bca5d40",
+    "PlayerPerformance.Api.deps.json": "906dabe03c6c4e81b820a41c7b94d2b5cb2c859bd563ecdf24186f9e48fa0794",
+    "PlayerPerformance.Api.dll": "66c5f7b0b6b72ee19c81a7c97b195c015ea1181516fcef1749dd83363c9b9343",
+    "PlayerPerformance.Api.exe": "ad43f2331b57db084b41a7cfd5883c7fc937dc425604b6afad9136841e711da8",
+    "PlayerPerformance.Api.pdb": "223373633f3ce3d5641dcb0441b6f6d32684be81dde5881ff96dda5d152102d4",
+    "PlayerPerformance.Api.runtimeconfig.json": "94b92d437d5be753ff0ba94af9064dbd50f8bf1a7459debbedf6cb5699910d50",
+    "PlayerPerformance.Api.staticwebassets.endpoints.json": "c1686417e8d5c31bba969f12b6f3d2b35e6609adb5ca42f212261a3a02771aac",
+    "PlayerPerformance.Application.dll": "ccd6fa161106d630245bf16b87dd5db604d55a357f5407313380123693cc122f",
+    "PlayerPerformance.Application.pdb": "27f1b673686c53cccda17163226a08226a175ad652b1e0ab43824945f41b3607",
+    "PlayerPerformance.Domain.dll": "0552bef5885d48a99f4f8fef09d92535c088046261134ed3cbc92ca27a35a341",
+    "PlayerPerformance.Domain.pdb": "4a0f05fb29036f79a3ff7660f422cd0d5be36610e9f637aed96e1028dceb2b26",
+    "PlayerPerformance.Infrastructure.dll": "64c63d59ddabed2c2e3b3443cac752cf9ae86b3a401dcbd589d710f27996ca0b",
+    "PlayerPerformance.Infrastructure.pdb": "911e7d3fb833da2cddcfe23ea6b5f158ccd4d59086f8e77a48b9be00854b3c10",
+    "web.config": "01f865d892d0feeff376f1d07d8d796ead4bbadb23f65acc420b9f196dd2a80f"
+  },
+  "changedFromOriginalPublish": {
+    "PlayerPerformance.Application.pdb": {
+      "before": "d0197d9b27397639422bd91c79abd24f4e9342103718cfa7016b4ae80cf3c3dc",
+      "after": "27f1b673686c53cccda17163226a08226a175ad652b1e0ab43824945f41b3607"
+    },
+    "PlayerPerformance.Application.dll": {
+      "before": "683f18bf2bb26534a5bc806d927b4d45b5fcd49c9c04f7a2ce2084a55dc9ea64",
+      "after": "ccd6fa161106d630245bf16b87dd5db604d55a357f5407313380123693cc122f"
+    }
+  }
+}

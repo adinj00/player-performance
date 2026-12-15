@@ -1,0 +1,29 @@
+{
+  "source": "Historical captures only, no checks rerun on 2026-12-15",
+  "solutionBuild": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0,
+    "elapsed": "00:00:31.84"
+  },
+  "helperBuild": {
+    "passed": true,
+    "warnings": 0,
+    "errors": 0,
+    "elapsed": "00:00:21.19"
+  },
+  "pythonChildResolution": {
+    "sdkFromRootBackendApi": [
+      "10.0.405",
+      "10.0.405",
+      "10.0.405"
+    ],
+    "ef": "10.0.16",
+    "architectureBits": 64
+  },
+  "sourceSha256": {
+    "clean-build.log": "02ca7f2c170fbab5e072d58a40c71336f095cbabcbc5ea1ad69ca654cbc09fe2",
+    "clean-helper.log": "f10d66ae41432319c37429dcf6e67006c9a5610f327e850014d84dfe9d72c344",
+    "clean-python-resolution.log": "222dbe3baaa632b462108e8f3dbc883a67cf021ec16d5423459dc0dd43d00ffc"
+  }
+}

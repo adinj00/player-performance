@@ -65,7 +65,7 @@ internal sealed class MatchStatisticsService(IMatchStatisticsRepository reposito
                 x.Offsides,
                 x.BallRecoveries,
                 x.PossessionLosses
-            }),
+            }).ToArray(),
             goalkeeperStatistics = aggregate.GoalkeeperStatistics.Select(x => new
             {
                 x.PlayerMatchAppearanceId,
@@ -73,7 +73,7 @@ internal sealed class MatchStatisticsService(IMatchStatisticsRepository reposito
                 x.GoalsConceded,
                 x.CleanSheet,
                 x.PenaltySaves
-            }),
+            }).ToArray(),
             appliedTrackingLevel = previousTrackingLevel?.ToString()
         };
         var requested = new { playerStatistics = request.PlayerStatistics, goalkeeperStatistics = request.GoalkeeperStatistics, appliedTrackingLevel = level.ToString() };

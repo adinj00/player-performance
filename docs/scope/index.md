@@ -14,6 +14,7 @@ The [as-built feature inventory](../reviews/2026-11-23-as-built-feature-inventor
 | # | Feature | Phase | Status |
 |---|---------|-------|--------|
 | 1 | Application foundation | Foundation | done |
+| 23 | .NET 10 LTS upgrade | Foundation | done |
 | 2 | Staff authentication and sessions | Foundation | existing |
 | 3 | Staff access and account administration | Foundation | in-progress |
 | 4 | Responsive shell and accessibility | Foundation | existing |
@@ -38,7 +39,7 @@ The [as-built feature inventory](../reviews/2026-11-23-as-built-feature-inventor
 
 ## Areas
 
-[Foundations and access](foundations-and-access.md) has one completed feature, two existing features and one in progress. Application foundation follows accepted [spec 0003](../specs/0003-application-configuration/index.md) for configuration and accepted [spec 0004](../specs/0004-application-design-system-refinement.md) for the design refinement. Its area retains the superseded spec 0002 evidence.
+[Foundations and access](foundations-and-access.md) has two completed features, two existing features and one in progress. Application foundation follows accepted [spec 0003](../specs/0003-application-configuration/index.md) for configuration and accepted [spec 0004](../specs/0004-application-design-system-refinement.md) for the design refinement. Its area retains the superseded spec 0002 evidence.
 
 [Core player and match loop](core-player-match-loop.md) has four existing features and three in progress. Baseline manual statistics before its remaining build work and collect audit evidence while checking mutations.
 
@@ -50,9 +51,7 @@ The [as-built feature inventory](../reviews/2026-11-23-as-built-feature-inventor
 
 ## Verification order
 
-**Next:** Scope the separate .NET 10 LTS upgrade. Use the completed Feature 1 evidence as the baseline for the next verification campaign.
-
-**Before wider feature verification:** Scope, design and verify a separate GA upgrade to .NET 10 LTS. Spec 0003 retains the current dependency versions.
+**Next:** Resume the wider feature verification order below. [Feature 23, the .NET 10 LTS upgrade](foundations-and-access.md#23-net-10-lts-upgrade--done--ga), has completed its GA workflow with [approved review](../reviews/2026-12-15-chore-dotnet-10-upgrade.md) and [documentation](../development/dotnet-upgrade.md#ga-completion-and-evidence). Its original migration evidence and focused Feature 11 AC-4 proof are preserved. The remaining Feature 9 and Feature 11 work is unchanged.
 
 1. **2 → 4 (shell smoke).** After the separate .NET 10 LTS upgrade, prove staff sign in, CSRF, first password change, protected reload and logout. Use that session to smoke check shell navigation and focus.
 2. **3 → 5 → 6 → 7 → 8.** Start staff lifecycle checks, then use club reference workflows to establish two team contexts and finish testing selected team access. Create a player, dated assignment, played match, lineup and appearances. Reuse the fixtures for allowed and denied cases.

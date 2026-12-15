@@ -1,0 +1,8 @@
+test_raw_helper_tuple_is_compared_without_normalization (test_upgrade_tools.GuardedJsonTests.test_raw_helper_tuple_is_compared_without_normalization) ... ok
+test_existing_skill_copies_survive_windows_checkout_and_pass_exact_hash_gate (test_upgrade_tools.MigrationSkillCheckoutTests.test_existing_skill_copies_survive_windows_checkout_and_pass_exact_hash_gate) ... ok
+test_sdk_listing_cardinality_and_command_failure (test_upgrade_tools.SdkReuseTests.test_sdk_listing_cardinality_and_command_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 6.233s
+
+OK

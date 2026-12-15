@@ -141,6 +141,20 @@
       "skillPath": "plugins/dotnet-test/skills/grade-tests/SKILL.md",
       "computedHash": "59112a3ad5a026e1b0c72ac3449485e281527867570b1f02fba1ddcf7c1d979c"
     },
+    "migrate-dotnet8-to-dotnet9": {
+      "source": "dotnet/skills",
+      "ref": "11b7f5ffa8d773555ec100c3a615a33aed62af3c",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-upgrade/skills/migrate-dotnet8-to-dotnet9/SKILL.md",
+      "computedHash": "37628ac363d274539adb8ed7318c796cd9bcab9ead9a6b74776c5aa0b907215e"
+    },
+    "migrate-dotnet9-to-dotnet10": {
+      "source": "dotnet/skills",
+      "ref": "11b7f5ffa8d773555ec100c3a615a33aed62af3c",
+      "sourceType": "github",
+      "skillPath": "plugins/dotnet-upgrade/skills/migrate-dotnet9-to-dotnet10/SKILL.md",
+      "computedHash": "74bfbd47dbc5a89dc2bc9c86c04429bd687e401fde96a00691e5765f998fcacc"
+    },
     "migrate-static-to-wrapper": {
       "source": "dotnet/skills",
       "ref": "main",

@@ -1,0 +1,24 @@
+{
+  "query": "SELECT DATE '2026-07-01', TIME '07:08:09', TIMESTAMPTZ '2026-08-15 17:30:00+00', NULL::integer;",
+  "net8RawParsedTuple": [
+    [
+      "2026-07-01T00:00:00",
+      "07:08:09",
+      "2026-08-15T17:30:00Z",
+      null
+    ]
+  ],
+  "net10RawParsedTuple": [
+    [
+      "2026-07-01T00:00:00",
+      "07:08:09",
+      "2026-08-15T17:30:00Z",
+      null
+    ]
+  ],
+  "equalWithoutNormalization": true,
+  "baselineHelperSha256": "8fac1712a56769c49931abf7fc10d57ff480206897adec95c5ad89dd75b44e9d",
+  "currentHelperSha256": "8e07ca44699112c2d6b4b41a67cd6b1d84b4eb3a67d0a49cceb4b15b3c560cc7",
+  "database": "fresh disposable scratch target, SELECT literals only",
+  "cleanup": "owned scratch resources removed"
+}

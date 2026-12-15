@@ -1,0 +1,55 @@
+{
+  "fixture": "Git index materialized into an empty Windows worktree, no commit created",
+  "tree": "fc4297be91e3aa6f1bd09d4e55d59e8af15db247",
+  "core.autocrlf": true,
+  "core.symlinks": true,
+  "skillCopiesAndLinksPresentBeforeFirstInvocation": true,
+  "steps": [
+    {
+      "attempt": 1,
+      "exitCode": 0,
+      "completeSkillContentsUnchanged": true,
+      "relativeLinksUnchanged": true,
+      "lockEntriesUnchanged": true
+    },
+    {
+      "attempt": 2,
+      "exitCode": 0,
+      "completeSkillContentsUnchanged": true,
+      "relativeLinksUnchanged": true,
+      "lockEntriesUnchanged": true
+    }
+  ],
+  "unrelatedSkill": "setup-local-sdk",
+  "unchangedManifest": {
+    ".agents\\skills\\migrate-dotnet8-to-dotnet9\\SKILL.md": "95d6de4776ccd6b8a71bf1ce776eb3cd8ddb67b590ce1ca66db4785a2d91d9a8",
+    ".agents\\skills\\migrate-dotnet9-to-dotnet10\\SKILL.md": "f3f6993993ff7b33df6ae8950b61ed4ab72bc2c053e099a1eb1d5a1452655ff9",
+    ".agents\\skills\\setup-local-sdk\\SKILL.md": "6fd5c91d74d3138d08b9867b7e35d6a0ab6a455ee0ce619932e4fb98f6db6055",
+    ".agents\\skills\\migrate-dotnet8-to-dotnet9\\references\\aspnet-core-dotnet8to9.md": "6d8695375489c6431a8c3acbdc4f1de7c4efebc84615fb04e397e4d834e8fc54",
+    ".agents\\skills\\migrate-dotnet8-to-dotnet9\\references\\containers-interop-dotnet8to9.md": "e10129fbca91f5eff00a9eba0a1687f78861de18d512e3a52d73eb1867650a5d",
+    ".agents\\skills\\migrate-dotnet8-to-dotnet9\\references\\core-libraries-dotnet8to9.md": "ea5d40eb5bd01213a01969d9e8be1838367e7627cf1ba5be567b3efc26267d91",
+    ".agents\\skills\\migrate-dotnet8-to-dotnet9\\references\\cryptography-dotnet8to9.md": "acdfb7016c4b050f8ea1907593f613c4632604499ac5f1bafb447b79045052f4",
+    ".agents\\skills\\migrate-dotnet8-to-dotnet9\\references\\csharp-compiler-dotnet8to9.md": "0a59413db5f0aedd1ee6b073e4ffce5a6ed6ef61dca254d87dfe33d360f300e0",
+    ".agents\\skills\\migrate-dotnet8-to-dotnet9\\references\\deployment-runtime-dotnet8to9.md": "c4fa49cb4feceafbea4e6256cbd1b9b56207a26e56b5d8f47c38480d392f146d",
+    ".agents\\skills\\migrate-dotnet8-to-dotnet9\\references\\efcore-dotnet8to9.md": "4b16813cb4a6de2db4e8123212565583144206da28812f0d1855edb515032bba",
+    ".agents\\skills\\migrate-dotnet8-to-dotnet9\\references\\sdk-msbuild-dotnet8to9.md": "f413c1da8a1c249f44a62c63b195149eccd7c5a1be6971ec89498bc4d73d67e4",
+    ".agents\\skills\\migrate-dotnet8-to-dotnet9\\references\\serialization-networking-dotnet8to9.md": "ac1bc17ece41c8645e71dc51d6a26264475770004b42438410af0570b2b4108f",
+    ".agents\\skills\\migrate-dotnet8-to-dotnet9\\references\\winforms-wpf-dotnet8to9.md": "0c8736b3e7360e9ee3042a2e6f5b50cb3688cace295c77c3bb048dc66f9c96e2",
+    ".agents\\skills\\migrate-dotnet9-to-dotnet10\\references\\aspnet-core-dotnet9to10.md": "5d21ef7d5bf416628b4af58e6e06fb46954c5f37307ea8cfc013c0cf15cddb89",
+    ".agents\\skills\\migrate-dotnet9-to-dotnet10\\references\\containers-interop-dotnet9to10.md": "4f64e899e98fc4e9cc45b6fff6cffdb6fc732a684d0b40e0858e43f1f536c49b",
+    ".agents\\skills\\migrate-dotnet9-to-dotnet10\\references\\core-libraries-dotnet9to10.md": "76744765e0886d8ffa68b7852dbbd25c492eb37cd7c6820f2501bf567a79b517",
+    ".agents\\skills\\migrate-dotnet9-to-dotnet10\\references\\cryptography-dotnet9to10.md": "718e4accfcb5bb7f7ed38ad52b92a12e616c2bc2416b605ae1ced0468cbec022",
+    ".agents\\skills\\migrate-dotnet9-to-dotnet10\\references\\csharp-compiler-dotnet9to10.md": "a6a158726c4b98d89323fe3139368bcc0833404a636282732b0717a5b45ee8fa",
+    ".agents\\skills\\migrate-dotnet9-to-dotnet10\\references\\efcore-dotnet9to10.md": "8864ae3710386eae2d1ef7201ad067904b9f7f022fa2649c4541e8b561438488",
+    ".agents\\skills\\migrate-dotnet9-to-dotnet10\\references\\extensions-hosting-dotnet9to10.md": "6a762de960712fcd83f6bee173ee85db5e098d60d4e2a553c7fcf41322f28a7d",
+    ".agents\\skills\\migrate-dotnet9-to-dotnet10\\references\\sdk-msbuild-dotnet9to10.md": "ffcab567221a4a6439944be69f3e9d131e37b5f4afcfe4af377c7ef679155312",
+    ".agents\\skills\\migrate-dotnet9-to-dotnet10\\references\\serialization-networking-dotnet9to10.md": "8f935a471ea2da9c132763851bff73f9b011facd26255579bc0bf8448975bee5",
+    ".agents\\skills\\migrate-dotnet9-to-dotnet10\\references\\winforms-wpf-dotnet9to10.md": "d82418368d9f0967a9d72606ec6270b040b74721f5255a644a43e31b42526658",
+    ".claude\\skills\\migrate-dotnet8-to-dotnet9": {
+      "link": "..\\..\\.agents\\skills\\migrate-dotnet8-to-dotnet9"
+    },
+    ".claude\\skills\\migrate-dotnet9-to-dotnet10": {
+      "link": "..\\..\\.agents\\skills\\migrate-dotnet9-to-dotnet10"
+    }
+  }
+}

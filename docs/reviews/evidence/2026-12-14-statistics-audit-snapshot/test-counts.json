@@ -1,0 +1,16 @@
+{
+  "red": {
+    "selected": 2,
+    "executed": 2,
+    "passed": 0,
+    "failed": 2,
+    "skipped": 0
+  },
+  "green": {
+    "selected": 7,
+    "executed": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+  }
+}

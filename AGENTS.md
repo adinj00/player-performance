@@ -1,8 +1,8 @@
 ## Stack
 
-- **Language and runtime**: C# on .NET 8, TypeScript targeting browser ES2023
-- **Frameworks**: ASP.NET Core 8, React 19 with Vite 8
-- **Key dependencies**: EF Core 8 with Npgsql for PostgreSQL, Tailwind CSS 4 with shadcn/ui, TanStack Query and Table, React Router 7 with Nuqs, xUnit, and Vitest
+- **Language and runtime**: C# on .NET 10, TypeScript targeting browser ES2023
+- **Frameworks**: ASP.NET Core 10, React 19 with Vite 8
+- **Key dependencies**: EF Core 10 with Npgsql for PostgreSQL, Tailwind CSS 4 with shadcn/ui, TanStack Query and Table, React Router 7 with Nuqs, xUnit, and Vitest
 - **Package managers**: NuGet and npm with `package-lock.json`
 
 ## Build approach

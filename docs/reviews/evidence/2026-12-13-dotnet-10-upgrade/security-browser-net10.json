@@ -1,0 +1,76 @@
+[
+  {
+    "check": "no cookie",
+    "status": 401,
+    "type": "application/problem+json",
+    "location": null,
+    "redirected": false,
+    "body": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.2",
+      "title": "Unauthorized",
+      "status": 401,
+      "detail": "Authentication is required to access this resource.",
+      "traceId": "0HNQPCHT9B6T5:00000001"
+    }
+  },
+  {
+    "check": "safe malformed JSON",
+    "status": 400
+  },
+  {
+    "check": "old credential",
+    "status": 401
+  },
+  {
+    "check": "changed credential",
+    "status": 200,
+    "userId": "59679923-39ff-497f-acda-8dff9241ee67"
+  },
+  {
+    "check": "missing CSRF",
+    "status": 400,
+    "tupleUnchanged": true
+  },
+  {
+    "check": "scoped forbidden",
+    "status": 403,
+    "type": "application/problem+json",
+    "location": null,
+    "redirected": false,
+    "body": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+      "title": "Forbidden",
+      "status": 403,
+      "detail": "You do not have permission to access this resource.",
+      "traceId": "0HNQPCHT9B6TL:00000001"
+    }
+  },
+  {
+    "check": "scope",
+    "userId": "82e10704-fd84-4f6a-943b-9dbf7589fb59",
+    "role": "DATA_OPERATOR",
+    "teams": [
+      "64792c1d-aadc-46eb-89d2-75e12c853c77"
+    ]
+  },
+  {
+    "check": "browser logout 204, cookie removed, protected read",
+    "status": 401,
+    "type": "application/problem+json",
+    "location": null,
+    "redirected": false,
+    "body": {
+      "type": "https://tools.ietf.org/html/rfc9110#section-15.5.2",
+      "title": "Unauthorized",
+      "status": 401,
+      "detail": "Authentication is required to access this resource.",
+      "traceId": "0HNQPCHT9B6TQ:00000001"
+    }
+  },
+  {
+    "check": "frontend build same origin",
+    "scripts": [
+      "/assets/index-BHdbljmI.js"
+    ]
+  }
+]

@@ -2,7 +2,7 @@
 
 ## Overview
 
-This area contains the ASP.NET Core 8 API and the server side source of truth for authorization, workflows, persistence, imports, and audit history. Its four source projects keep domain rules, application use cases, infrastructure adapters, and HTTP concerns separate.
+This area contains the ASP.NET Core 10 API and the server side source of truth for authorization, workflows, persistence, imports, and audit history. Its four source projects keep domain rules, application use cases, infrastructure adapters, and HTTP concerns separate.
 
 ## Key files
 
@@ -18,7 +18,7 @@ This area contains the ASP.NET Core 8 API and the server side source of truth fo
 
 ## Commands
 
-Run these from `backend/`.
+Run these from `backend/` after selecting the project local SDK as described in the [Windows .NET 10 guide](../docs/development/dotnet-upgrade.md). The root `global.json` pins SDK `10.0.405` with stable patch roll forward in the same feature band.
 
 ```powershell
 dotnet restore PlayerPerformance.sln
@@ -28,10 +28,10 @@ dotnet format PlayerPerformance.sln whitespace --no-restore
 dotnet format PlayerPerformance.sln whitespace --no-restore --verify-no-changes
 ```
 
-For EF Core model changes, use the CLI and keep generated files in the documented migrations folder.
+For EF Core model changes, restore the root tool manifest with `dotnet tool restore`, use the local EF CLI and keep generated files in the documented migrations folder.
 
 ```powershell
-dotnet ef migrations add <Name> --project src/Infrastructure/PlayerPerformance.Infrastructure.csproj --startup-project src/Api/PlayerPerformance.Api.csproj --context PlayerPerformance.Infrastructure.Persistence.AppDbContext --output-dir Persistence/Migrations
+dotnet tool run dotnet-ef -- migrations add <Name> --project src/Infrastructure/PlayerPerformance.Infrastructure.csproj --startup-project src/Api/PlayerPerformance.Api.csproj --context PlayerPerformance.Infrastructure.Persistence.AppDbContext --output-dir Persistence/Migrations
 ```
 
 For local database updates, run `python scripts/postgres.py migrate` from the repository root. Use `--receipt <path>` for a disposable run. The launcher validates the owned target before invoking EF. See the [Windows PostgreSQL guide](../docs/development/postgresql.md).

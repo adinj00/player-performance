@@ -1,0 +1,235 @@
+{
+  "season": {
+    "id": "a56ab45f-3edf-4cce-8e2d-62c9d3ee92cb",
+    "name": "Čelik Željezničar",
+    "startDate": "2026-07-01",
+    "endDate": "2027-06-30",
+    "isArchived": false,
+    "createdAtUtc": "2026-12-13T21:38:00.91467Z",
+    "updatedAtUtc": "2026-12-13T21:38:00.91467Z"
+  },
+  "competition": {
+    "id": "05e582d5-d46b-4464-9f6f-325be62b8c8f",
+    "name": "Upgrade fixture",
+    "isArchived": false,
+    "createdAtUtc": "2026-12-13T21:38:01.0352859Z",
+    "updatedAtUtc": "2026-12-13T21:38:01.0352859Z"
+  },
+  "opponent": {
+    "id": "f770cea4-d080-4b71-9fe7-feb3ce11b6b0",
+    "name": "Upgrade Opponent",
+    "isArchived": false,
+    "createdAtUtc": "2026-12-13T21:38:01.1296802Z",
+    "updatedAtUtc": "2026-12-13T21:38:01.1296802Z"
+  },
+  "venue": {
+    "id": "b711113f-65b7-48b9-ae59-d890ecb01c49",
+    "name": "Čelik",
+    "isArchived": false,
+    "createdAtUtc": "2026-12-13T21:38:01.220144Z",
+    "updatedAtUtc": "2026-12-13T21:38:01.220144Z"
+  },
+  "teamA": {
+    "id": "ee248b87-8cf8-4da5-bc0b-cfebff9ccb88",
+    "name": "Upgrade teamA",
+    "trackingLevel": "FULL",
+    "status": "ACTIVE",
+    "displayOrder": 6,
+    "createdAtUtc": "2026-12-13T21:38:01.3526855Z",
+    "updatedAtUtc": "2026-12-13T21:38:01.3526855Z"
+  },
+  "teamB": {
+    "id": "23b81f73-5a7f-47ea-bcdd-4a006f2bc9d1",
+    "name": "Upgrade teamB",
+    "trackingLevel": "FULL",
+    "status": "ACTIVE",
+    "displayOrder": 7,
+    "createdAtUtc": "2026-12-13T21:38:01.456777Z",
+    "updatedAtUtc": "2026-12-13T21:38:01.456777Z"
+  },
+  "matchA": {
+    "id": "f4d5446f-72e0-4548-88a5-1c1385073c2d",
+    "season": {
+      "id": "a56ab45f-3edf-4cce-8e2d-62c9d3ee92cb",
+      "name": "Čelik Željezničar"
+    },
+    "competition": {
+      "id": "05e582d5-d46b-4464-9f6f-325be62b8c8f",
+      "name": "Upgrade fixture"
+    },
+    "team": {
+      "id": "ee248b87-8cf8-4da5-bc0b-cfebff9ccb88",
+      "name": "Upgrade teamA"
+    },
+    "opponent": {
+      "id": "f770cea4-d080-4b71-9fe7-feb3ce11b6b0",
+      "name": "Upgrade Opponent"
+    },
+    "venue": null,
+    "kickoffAtUtc": "2026-08-15T17:30:00Z",
+    "round": "1",
+    "locationType": "HOME",
+    "status": "SCHEDULED",
+    "teamScore": null,
+    "opponentScore": null,
+    "isArchived": false,
+    "createdAtUtc": "2026-12-13T21:38:01.772437Z",
+    "updatedAtUtc": "2026-12-13T21:38:01.772437Z"
+  },
+  "matchB": {
+    "id": "59ef9c48-8fba-4cd9-9285-8d45ae098656",
+    "season": {
+      "id": "a56ab45f-3edf-4cce-8e2d-62c9d3ee92cb",
+      "name": "Čelik Željezničar"
+    },
+    "competition": {
+      "id": "05e582d5-d46b-4464-9f6f-325be62b8c8f",
+      "name": "Upgrade fixture"
+    },
+    "team": {
+      "id": "23b81f73-5a7f-47ea-bcdd-4a006f2bc9d1",
+      "name": "Upgrade teamB"
+    },
+    "opponent": {
+      "id": "f770cea4-d080-4b71-9fe7-feb3ce11b6b0",
+      "name": "Upgrade Opponent"
+    },
+    "venue": null,
+    "kickoffAtUtc": "2026-08-15T17:30:00Z",
+    "round": "1",
+    "locationType": "HOME",
+    "status": "SCHEDULED",
+    "teamScore": null,
+    "opponentScore": null,
+    "isArchived": false,
+    "createdAtUtc": "2026-12-13T21:38:01.969093Z",
+    "updatedAtUtc": "2026-12-13T21:38:01.969093Z"
+  },
+  "player": {
+    "id": "515d05de-1550-479b-b06c-c99c835bd456",
+    "firstName": "Upgrade",
+    "lastName": "Player",
+    "preferredName": null,
+    "displayName": "Upgrade Player",
+    "dateOfBirth": "2000-01-01",
+    "status": "ACTIVE",
+    "currentAssignments": [],
+    "createdAtUtc": "2026-12-13T21:38:02.1333428Z",
+    "updatedAtUtc": "2026-12-13T21:38:02.1333428Z"
+  },
+  "lineup": {
+    "matchId": "f4d5446f-72e0-4548-88a5-1c1385073c2d",
+    "teamId": "ee248b87-8cf8-4da5-bc0b-cfebff9ccb88",
+    "matchStatus": "PLAYED",
+    "isArchived": false,
+    "formation": "4-4-2",
+    "captain": {
+      "id": "515d05de-1550-479b-b06c-c99c835bd456",
+      "firstName": "Upgrade",
+      "lastName": "Player",
+      "preferredName": null
+    },
+    "entries": [
+      {
+        "id": "1537170a-25ff-46ec-b69d-b24d771c3ce4",
+        "player": {
+          "id": "515d05de-1550-479b-b06c-c99c835bd456",
+          "firstName": "Upgrade",
+          "lastName": "Player",
+          "preferredName": null
+        },
+        "role": "STARTER"
+      }
+    ],
+    "appearances": [
+      {
+        "id": "83efc314-d5fa-49be-af3c-e58e15d8bedf",
+        "playerId": "515d05de-1550-479b-b06c-c99c835bd456",
+        "minutesPlayed": 90
+      }
+    ],
+    "substitutions": []
+  },
+  "report": {
+    "id": "ba10ab1c-4e62-44c0-a264-4569ead7136d",
+    "matchId": "f4d5446f-72e0-4548-88a5-1c1385073c2d",
+    "status": "DRAFT",
+    "allowedActions": [
+      "VIEW",
+      "EDIT",
+      "SUBMIT_FOR_REVIEW"
+    ],
+    "createdByUserId": "6bb44fee-c2ea-4b8a-8b5e-0d13b3128c8c",
+    "createdByDisplayName": "Upgrade Admin",
+    "createdAtUtc": "2026-12-13T21:38:02.961862Z",
+    "submitted": null,
+    "verified": null,
+    "lastCorrection": null,
+    "archived": null
+  },
+  "statistics": {
+    "reportId": "ba10ab1c-4e62-44c0-a264-4569ead7136d",
+    "matchId": "f4d5446f-72e0-4548-88a5-1c1385073c2d",
+    "reportStatus": "DRAFT",
+    "appliedTrackingLevel": "FULL",
+    "enabledPlayerFields": [
+      "assists",
+      "ballRecoveries",
+      "duelsAttempted",
+      "duelsWon",
+      "foulsCommitted",
+      "foulsWon",
+      "goals",
+      "keyPasses",
+      "offsides",
+      "passesAttempted",
+      "passesCompleted",
+      "possessionLosses",
+      "redCards",
+      "shots",
+      "shotsOnTarget",
+      "yellowCards"
+    ],
+    "enabledGoalkeeperFields": [
+      "cleanSheet",
+      "goalsConceded",
+      "penaltySaves",
+      "saves"
+    ],
+    "appearances": [
+      {
+        "playerMatchAppearanceId": "83efc314-d5fa-49be-af3c-e58e15d8bedf",
+        "playerId": "515d05de-1550-479b-b06c-c99c835bd456",
+        "firstName": "Upgrade",
+        "lastName": "Player",
+        "preferredName": null,
+        "minutesPlayed": 90
+      }
+    ],
+    "playerStatistics": [
+      {
+        "playerMatchAppearanceId": "83efc314-d5fa-49be-af3c-e58e15d8bedf",
+        "goals": 1,
+        "assists": null,
+        "yellowCards": null,
+        "redCards": null,
+        "shots": null,
+        "shotsOnTarget": null,
+        "passesAttempted": null,
+        "passesCompleted": null,
+        "keyPasses": null,
+        "duelsAttempted": null,
+        "duelsWon": null,
+        "foulsCommitted": null,
+        "foulsWon": null,
+        "offsides": null,
+        "ballRecoveries": null,
+        "possessionLosses": null,
+        "isComplete": false
+      }
+    ],
+    "goalkeeperStatistics": [],
+    "isComplete": false,
+    "canEditStatistics": true
+  }
+}

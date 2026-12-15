@@ -20,7 +20,7 @@ OWNER = "com.player-performance.owner"
 PROJECT = "com.docker.compose.project"
 SCRATCH = re.compile(r"player-performance-pgtest-[0-9a-f]{32}\Z")
 API = ROOT / "backend/src/Api"
-CHECK = ROOT / "backend/tools/PostgresCheck/bin/Debug/net8.0/PostgresCheck.dll"
+CHECK = ROOT / "backend/tools/PostgresCheck/bin/Debug/net10.0/PostgresCheck.dll"
 CLIENT_FALLBACK = {
     "PGHOST", "PGHOSTADDR", "PGPORT", "PGDATABASE", "PGUSER", "PGPASSWORD", "PGPASSFILE",
     "PGSERVICE", "PGSERVICEFILE", "PGSYSCONFDIR", "PGOPTIONS", "PGSSLMODE", "PGSSLCERT", "PGSSLKEY",
@@ -507,7 +507,8 @@ class OwnedRun:
     def ef(self, operation, migration=None):
         env = self.child_environment()
         self.check()
-        args = ["dotnet", "ef", *( ["migrations", "list"] if operation == "list" else ["database", "update"])]
+        run(["dotnet", "tool", "restore", "--tool-manifest", str(ROOT / ".config/dotnet-tools.json")], env=env, cwd=ROOT)
+        args = ["dotnet", "tool", "run", "dotnet-ef", "--", *( ["migrations", "list"] if operation == "list" else ["database", "update"])]
         if migration:
             if not re.fullmatch(r"[A-Za-z0-9_]+", migration):
                 fail("Invalid migration identifier.")
@@ -519,7 +520,7 @@ class OwnedRun:
         env = self.child_environment()
         self.check()
         profile = json.loads((API / "Properties/launchSettings.json").read_text(encoding="utf-8"))["profiles"]["http"]
-        command = ["dotnet", str(API / "bin/Debug/net8.0/PlayerPerformance.Api.dll"), "--urls", profile["applicationUrl"]]
+        command = ["dotnet", str(API / "bin/Debug/net10.0/PlayerPerformance.Api.dll"), "--urls", profile["applicationUrl"]]
         if not bootstrap:
             run(command, env=env, cwd=API, capture=False)
             return

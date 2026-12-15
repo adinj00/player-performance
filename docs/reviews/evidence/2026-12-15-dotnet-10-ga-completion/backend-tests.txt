@@ -1,0 +1,14 @@
+Test run for REPO_ROOT\backend\tests\UnitTests\bin\Debug\net10.0\PlayerPerformance.UnitTests.dll (.NETCoreApp,Version=v10.0)
+Test run for REPO_ROOT\backend\tests\IntegrationTests\bin\Debug\net10.0\PlayerPerformance.IntegrationTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:03.30]     PlayerPerformance.IntegrationTests.PostgreSqlTests.OwnedPostgres_PreservesTypedReadsAndAtomicUniqueConstraintFailure [SKIP]
+[xUnit.net 00:00:03.32]     PlayerPerformance.IntegrationTests.PostgreSqlTests.OwnedPostgres_HasMigrationHistoryAndPersistsVenueThroughHost [SKIP]
+  Skipped PlayerPerformance.IntegrationTests.PostgreSqlTests.OwnedPostgres_PreservesTypedReadsAndAtomicUniqueConstraintFailure [1 ms]
+  Skipped PlayerPerformance.IntegrationTests.PostgreSqlTests.OwnedPostgres_HasMigrationHistoryAndPersistsVenueThroughHost [1 ms]
+
+Passed!  - Failed:     0, Passed:   114, Skipped:     0, Total:   114, Duration: 2 s - PlayerPerformance.UnitTests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.
+
+Passed!  - Failed:     0, Passed:   137, Skipped:     2, Total:   139, Duration: 36 s - PlayerPerformance.IntegrationTests.dll (net10.0)
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

@@ -1,0 +1,14 @@
+{
+  "pid": 14552,
+  "executable": "REPO_ROOT\\.env.dotnet-upgrade\\recovery8\\dotnet.exe",
+  "architecture": "x64",
+  "workingDirectory": "REPO_ROOT\\backend\\src\\Api\\",
+  "dll": "REPO_ROOT\\.env.dotnet-upgrade\\net8-publish\\PlayerPerformance.Api.dll",
+  "dllSHA256": "0db1f8bf4bfc6ff07af501abaafd2ae6d2e8f1567c7833d25bc9dc466a5da944",
+  "hostSHA256": "ab1b71fd3dd71062e074c9fab8312081a81b7f2b3e0327c48c4d249c8d1a3135",
+  "frameworks": [
+    "REPO_ROOT\\.env.dotnet-upgrade\\recovery8\\shared\\Microsoft.NETCore.App\\8.0.29",
+    "REPO_ROOT\\.env.dotnet-upgrade\\recovery8\\shared\\Microsoft.AspNetCore.App\\8.0.29"
+  ],
+  "ready": 200
+}

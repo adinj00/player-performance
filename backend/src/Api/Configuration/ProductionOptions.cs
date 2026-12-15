@@ -24,10 +24,10 @@ internal sealed class DeploymentOptions
     public string? Topology { get; init; }
     public string? PublicWebOrigin { get; init; }
     public string? PublicApiOrigin { get; init; }
-    public string[] AllowedFrontendOrigins { get; init; } = [];
+    public string[]? AllowedFrontendOrigins { get; init; } = [];
     public string? TrustedProxyMode { get; init; }
-    public string[] KnownProxies { get; init; } = [];
-    public string[] KnownNetworks { get; init; } = [];
+    public string[]? KnownProxies { get; init; } = [];
+    public string[]? KnownNetworks { get; init; } = [];
     public string? BuildVersion { get; init; }
     public string? CommitSha { get; init; }
 
@@ -53,7 +53,8 @@ internal sealed class RateLimitSettings
 internal sealed class ProductionOptionsValidator(
     IHostEnvironment environment,
     IOptions<FileStorageOptions> storage,
-    IOptions<ImportOptions> imports) : IValidateOptions<DeploymentOptions>
+    IOptions<ImportOptions> imports,
+    IConfiguration? configuration = null) : IValidateOptions<DeploymentOptions>
 {
     public ValidateOptionsResult Validate(string? name, DeploymentOptions options)
     {
@@ -65,10 +66,14 @@ internal sealed class ProductionOptionsValidator(
             return Fail("Deployment public origins must be absolute HTTPS origins.");
         if (!Enum.TryParse<TrustedProxyMode>(options.TrustedProxyMode, true, out var proxyMode))
             return Fail("Deployment:TrustedProxyMode is invalid.");
-        if (proxyMode == TrustedProxyMode.KNOWN_PROXIES && !options.KnownProxies.All(IsIpAddress))
+        if (HasExplicitNull(configuration, "Deployment:KnownProxies") || options.KnownProxies is null || !options.KnownProxies.All(IsIpAddress) ||
+            proxyMode == TrustedProxyMode.KNOWN_PROXIES && options.KnownProxies.Length == 0)
             return Fail("Deployment:KnownProxies contains an invalid IP address.");
-        if (proxyMode == TrustedProxyMode.KNOWN_NETWORKS && !options.KnownNetworks.All(IsNetwork))
+        if (HasExplicitNull(configuration, "Deployment:KnownNetworks") || options.KnownNetworks is null || !options.KnownNetworks.All(IsNetwork) ||
+            proxyMode == TrustedProxyMode.KNOWN_NETWORKS && options.KnownNetworks.Length == 0)
             return Fail("Deployment:KnownNetworks contains an invalid CIDR network.");
+        if (HasExplicitNull(configuration, "Deployment:AllowedFrontendOrigins") || options.AllowedFrontendOrigins is null)
+            return Fail("Deployment:AllowedFrontendOrigins is invalid.");
         var origins = options.AllowedFrontendOrigins.Select(NormalizeOrigin).ToArray();
         if (origins.Any(origin => origin is null))
             return Fail("Deployment:AllowedFrontendOrigins contains an invalid origin.");
@@ -101,11 +106,18 @@ internal sealed class ProductionOptionsValidator(
             return false;
         return !uri.IsLoopback && !uri.Host.EndsWith(".local", StringComparison.OrdinalIgnoreCase) && uri.Host != "localhost" && !uri.Host.Contains('*');
     }
-    private static bool IsIpAddress(string value) => IPAddress.TryParse(value, out _);
-    private static bool IsNetwork(string value)
+    private static bool IsIpAddress(string? value) => IPAddress.TryParse(value, out _);
+    private static bool IsNetwork(string? value) => System.Net.IPNetwork.TryParse(value, out var network) && network.PrefixLength > 0
+        && IPAddress.TryParse(value!.Split('/')[0], out var address) && address.Equals(network.BaseAddress);
+    private static bool HasExplicitNull(IConfiguration? configuration, string key)
     {
-        var pieces = value.Split('/', 2);
-        return pieces.Length == 2 && IPAddress.TryParse(pieces[0], out _) && int.TryParse(pieces[1], out var prefix) && prefix is >= 0 and <= 128;
+        // Binding an array with an initializer can retain that initializer for JSON null.
+        // Check the effective provider value so an explicit null cannot become an omitted list.
+        if (configuration is IConfigurationRoot root)
+            foreach (var provider in root.Providers.Reverse())
+                if (provider.TryGet(key, out var value))
+                    return value is null;
+        return false;
     }
     private static bool IsUnsafeTemporaryDirectory(string? temporaryPath, string? storageRoot)
     {

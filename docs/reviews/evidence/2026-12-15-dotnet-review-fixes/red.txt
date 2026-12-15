@@ -1,0 +1,48 @@
+test_raw_helper_tuple_is_compared_without_normalization (test_upgrade_tools.GuardedJsonTests.test_raw_helper_tuple_is_compared_without_normalization) ... FAIL
+test_existing_skill_copies_survive_windows_checkout_and_pass_exact_hash_gate (test_upgrade_tools.MigrationSkillCheckoutTests.test_existing_skill_copies_survive_windows_checkout_and_pass_exact_hash_gate) ... FAIL
+test_sdk_listing_cardinality_and_command_failure (test_upgrade_tools.SdkReuseTests.test_sdk_listing_cardinality_and_command_failure) ... 
+  test_sdk_listing_cardinality_and_command_failure (test_upgrade_tools.SdkReuseTests.test_sdk_listing_cardinality_and_command_failure) (lines=['10.0.303 [fixture]'], exit_code=0) ... FAIL
+  test_sdk_listing_cardinality_and_command_failure (test_upgrade_tools.SdkReuseTests.test_sdk_listing_cardinality_and_command_failure) (lines=['10.0.405 [fixture]'], exit_code=1) ... FAIL
+
+======================================================================
+FAIL: test_raw_helper_tuple_is_compared_without_normalization (test_upgrade_tools.GuardedJsonTests.test_raw_helper_tuple_is_compared_without_normalization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "REPO_ROOT\scripts\tests\test_upgrade_tools.py", line 113, in test_raw_helper_tuple_is_compared_without_normalization
+    self.assertTrue(callable(check), "The self check must exercise the guarded JSON writer")
+AssertionError: False is not true : The self check must exercise the guarded JSON writer
+
+======================================================================
+FAIL: test_existing_skill_copies_survive_windows_checkout_and_pass_exact_hash_gate (test_upgrade_tools.MigrationSkillCheckoutTests.test_existing_skill_copies_survive_windows_checkout_and_pass_exact_hash_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "REPO_ROOT\scripts\tests\test_upgrade_tools.py", line 57, in test_existing_skill_copies_survive_windows_checkout_and_pass_exact_hash_gate
+    self.assertEqual(source.read_bytes(), (actual / source.relative_to(expected)).read_bytes(),
+AssertionError: b'---\nname: migrate-dotnet8-to-dotnet9\ndescri[16411 chars] |\n' != b'---\r\nname: migrate-dotnet8-to-dotnet9\r\nde[16875 chars]\r\n' : Git changed upstream bytes: migrate-dotnet8-to-dotnet9/SKILL.md
+
+======================================================================
+FAIL: test_sdk_listing_cardinality_and_command_failure (test_upgrade_tools.SdkReuseTests.test_sdk_listing_cardinality_and_command_failure) (lines=['10.0.303 [fixture]'], exit_code=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "REPO_ROOT\scripts\tests\test_upgrade_tools.py", line 107, in test_sdk_listing_cardinality_and_command_failure
+    self.assertEqual(expected, json.loads(result.stdout)["status"])
+AssertionError: 'install' != 'reuse'
+- install
++ reuse
+
+
+======================================================================
+FAIL: test_sdk_listing_cardinality_and_command_failure (test_upgrade_tools.SdkReuseTests.test_sdk_listing_cardinality_and_command_failure) (lines=['10.0.405 [fixture]'], exit_code=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "REPO_ROOT\scripts\tests\test_upgrade_tools.py", line 107, in test_sdk_listing_cardinality_and_command_failure
+    self.assertEqual(expected, json.loads(result.stdout)["status"])
+AssertionError: 'error' != 'reuse'
+- error
++ reuse
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 6.805s
+
+FAILED (failures=4)

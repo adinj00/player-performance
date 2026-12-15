@@ -1,0 +1,13 @@
+{
+  "taskProcessesStopped": true,
+  "api5051Listener": false,
+  "frontend5173Listener": false,
+  "net9OwnedResourcesCleaned": true,
+  "selfCheckCleanupPending": [],
+  "sourceFixture": "retained stopped for audit followup",
+  "restoredFixture": "retained stopped for audit control",
+  "developmentDatabaseTouched": false,
+  "commit": false,
+  "push": false,
+  "hostedCi": false
+}

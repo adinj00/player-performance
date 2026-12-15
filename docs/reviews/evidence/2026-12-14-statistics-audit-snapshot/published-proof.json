@@ -1,0 +1,67 @@
+{
+  "ready": 200,
+  "archiveSHA256": "6e0112cb2baa66f1eb1997d3efd897671fb9a724aeb0008734efa007c16d64ea",
+  "target": {
+    "Project": "player-performance-pgtest-40db093ba40b429294c8f2c26bce7089",
+    "EngineId": "32a65e59-ae8a-451a-95af-c75f8ca9012a",
+    "ContainerId": "d6f0f80f8711b9a51bb367405fd392710cd3258f4aa8d94a7799b6e685a3e12e",
+    "NetworkId": "2e250337474caaa64d811a2f1deef8d64817ceec12763f99f12a1bb445b76a95",
+    "Volume": "player-performance-pgtest-40db093ba40b429294c8f2c26bce7089_postgres-data",
+    "Host": "127.0.0.1",
+    "Port": 61242,
+    "Database": "player_performance",
+    "User": "app_user",
+    "SystemIdentifier": "7718931383188361258",
+    "DatabaseOid": 16385
+  },
+  "actorId": "59679923-39ff-497f-acda-8dff9241ee67",
+  "reportId": "05e4efc8-a085-41a9-90f5-c13e66f1c307",
+  "appearanceId": "2888e1e9-c240-4084-9e93-f173d2248c59",
+  "before": [
+    [
+      1,
+      null,
+      "2026-12-13T23:19:27.731127Z"
+    ],
+    [
+      3,
+      null,
+      null,
+      "2026-12-13T23:19:27.733548Z"
+    ]
+  ],
+  "after": [
+    [
+      2,
+      null,
+      "2026-12-13T23:19:31.123478Z"
+    ],
+    [
+      5,
+      false,
+      0,
+      "2026-12-13T23:19:31.123636Z"
+    ]
+  ],
+  "newAudit": [
+    "d22c9791-8e98-4f82-9a81-d4b639722c31",
+    "MATCH_REPORT_STATISTICS_UPDATED",
+    "05e4efc8-a085-41a9-90f5-c13e66f1c307",
+    "59679923-39ff-497f-acda-8dff9241ee67",
+    "{\"playerStatistics\": [{\"goals\": 1, \"shots\": null, \"assists\": null, \"duelsWon\": null, \"foulsWon\": null, \"offsides\": null, \"redCards\": null, \"keyPasses\": null, \"yellowCards\": null, \"shotsOnTarget\": null, \"ballRecoveries\": null, \"duelsAttempted\": null, \"foulsCommitted\": null, \"passesAttempted\": null, \"passesCompleted\": null, \"possessionLosses\": null, \"playerMatchAppearanceId\": \"2888e1e9-c240-4084-9e93-f173d2248c59\"}], \"appliedTrackingLevel\": \"FULL\", \"goalkeeperStatistics\": [{\"saves\": 3, \"cleanSheet\": null, \"penaltySaves\": null, \"goalsConceded\": null, \"playerMatchAppearanceId\": \"2888e1e9-c240-4084-9e93-f173d2248c59\"}]}",
+    "{\"playerStatistics\": [{\"goals\": 2, \"shots\": null, \"assists\": null, \"duelsWon\": null, \"foulsWon\": null, \"offsides\": null, \"redCards\": null, \"keyPasses\": null, \"yellowCards\": null, \"shotsOnTarget\": null, \"ballRecoveries\": null, \"duelsAttempted\": null, \"foulsCommitted\": null, \"passesAttempted\": null, \"passesCompleted\": null, \"possessionLosses\": null, \"playerMatchAppearanceId\": \"2888e1e9-c240-4084-9e93-f173d2248c59\"}], \"appliedTrackingLevel\": \"FULL\", \"goalkeeperStatistics\": [{\"saves\": 5, \"cleanSheet\": false, \"penaltySaves\": 0, \"goalsConceded\": null, \"playerMatchAppearanceId\": \"2888e1e9-c240-4084-9e93-f173d2248c59\"}]}",
+    "2026-12-13T23:19:31.123638Z",
+    "{\"matchId\": \"6fc6bd22-fc2c-4f82-923f-f055401329b7\", \"appliedTrackingLevel\": \"FULL\", \"affectedPlayerAppearanceIds\": [\"2888e1e9-c240-4084-9e93-f173d2248c59\"], \"affectedGoalkeeperAppearanceIds\": [\"2888e1e9-c240-4084-9e93-f173d2248c59\"]}"
+  ],
+  "historicalAuditRowsUnchanged": true,
+  "oneAuditForChangedSave": true,
+  "repeatSaveNoAuditOrTimestampChange": true,
+  "schemaUnchanged": true,
+  "historyPairsUnchanged": true,
+  "playerPreviousGoals": 1,
+  "playerNewGoals": 2,
+  "keeperPreviousSaves": 3,
+  "keeperNewSaves": 5,
+  "assistsNullPreserved": true,
+  "keeperNullFalseAndZeroPreserved": true
+}

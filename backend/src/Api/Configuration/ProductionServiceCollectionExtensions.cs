@@ -59,16 +59,13 @@ internal static class ProductionServiceCollectionExtensions
         if (!Enum.TryParse<TrustedProxyMode>(options.TrustedProxyMode, true, out var mode) || mode == TrustedProxyMode.DIRECT)
             return result;
         result.KnownProxies.Clear();
-        result.KnownNetworks.Clear();
+        result.KnownIPNetworks.Clear();
         if (mode == TrustedProxyMode.KNOWN_PROXIES)
-            foreach (var proxy in options.KnownProxies)
+            foreach (var proxy in options.KnownProxies!)
                 result.KnownProxies.Add(IPAddress.Parse(proxy));
         if (mode == TrustedProxyMode.KNOWN_NETWORKS)
-            foreach (var network in options.KnownNetworks)
-            {
-                var pieces = network.Split('/', 2);
-                result.KnownNetworks.Add(new Microsoft.AspNetCore.HttpOverrides.IPNetwork(IPAddress.Parse(pieces[0]), int.Parse(pieces[1], System.Globalization.CultureInfo.InvariantCulture)));
-            }
+            foreach (var network in options.KnownNetworks!)
+                result.KnownIPNetworks.Add(System.Net.IPNetwork.Parse(network));
         return result;
     }
 

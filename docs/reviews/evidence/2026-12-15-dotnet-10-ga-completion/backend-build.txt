@@ -1,0 +1,12 @@
+  PlayerPerformance.Domain -> REPO_ROOT\backend\src\Domain\bin\Debug\net10.0\PlayerPerformance.Domain.dll
+  PlayerPerformance.Application -> REPO_ROOT\backend\src\Application\bin\Debug\net10.0\PlayerPerformance.Application.dll
+  PlayerPerformance.Infrastructure -> REPO_ROOT\backend\src\Infrastructure\bin\Debug\net10.0\PlayerPerformance.Infrastructure.dll
+  PlayerPerformance.UnitTests -> REPO_ROOT\backend\tests\UnitTests\bin\Debug\net10.0\PlayerPerformance.UnitTests.dll
+  PlayerPerformance.Api -> REPO_ROOT\backend\src\Api\bin\Debug\net10.0\PlayerPerformance.Api.dll
+  PlayerPerformance.IntegrationTests -> REPO_ROOT\backend\tests\IntegrationTests\bin\Debug\net10.0\PlayerPerformance.IntegrationTests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:34.21

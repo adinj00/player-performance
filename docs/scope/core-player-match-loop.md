@@ -88,7 +88,10 @@ Important staff, report, statistics, media, import, and availability changes use
 
 Check the reported prior status defect and gaps for player, assignment, match and lineup changes. The set of important reference data mutations remains a scope decision.
 
+The focused statistics audit snapshot defect belongs to this feature. Updating an existing player or goalkeeper statistic recorded the new value as its previous value because the writer enumerated the previous snapshot after mutation. The inherited defect remains documented in the preserved .NET 8 [migration evidence](../reviews/2026-12-13-dotnet-10-upgrade-build.md#acceptance-blocker-and-remaining-workflow). The [focused fix and published proof](../reviews/2026-12-14-statistics-audit-snapshot-fix.md) resolve its dependency on Feature 23 [spec 0005 AC-4](../specs/0005-dotnet-10-lts-upgrade/index.md#requirements), specifically the audit data oracle. Only eager previous snapshots, focused regression coverage and the affected published write proof were authorized. Other Feature 9 and Feature 11 work, historical audit rows and the database model are unchanged.
+
 - [x] Build the initial audit foundation from legacy specs Units 38 and 39
+- [x] Fix statistics audit snapshots: `/debug statistics audit before values for player and goalkeeper statistics`, then record the affected checks and publish evidence for Feature 23 AC-4.
 - [ ] Baseline it: `/check verify audit history`
 - [ ] Complete it: `/develop audit history`
 - [ ] Verify it after changes: `/check verify audit history`

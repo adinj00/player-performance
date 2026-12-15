@@ -1,0 +1,1001 @@
+{
+  "version": 1,
+  "parameters": "--include-transitive",
+  "projects": [
+    {
+      "path": "REPO_ROOT/.env.dotnet-upgrade/checkpoint9/backend/src/Api/PlayerPerformance.Api.csproj",
+      "frameworks": [
+        {
+          "framework": "net9.0",
+          "topLevelPackages": [
+            {
+              "id": "Microsoft.EntityFrameworkCore.Design",
+              "requestedVersion": "9.0.23",
+              "resolvedVersion": "9.0.23"
+            }
+          ],
+          "transitivePackages": [
+            {
+              "id": "CsvHelper",
+              "resolvedVersion": "33.1.0"
+            },
+            {
+              "id": "ExcelDataReader",
+              "resolvedVersion": "3.9.0"
+            },
+            {
+              "id": "FluentValidation",
+              "resolvedVersion": "11.11.0"
+            },
+            {
+              "id": "FluentValidation.DependencyInjectionExtensions",
+              "resolvedVersion": "11.11.0"
+            },
+            {
+              "id": "Humanizer.Core",
+              "resolvedVersion": "2.14.1"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Cryptography.Internal",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Cryptography.KeyDerivation",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Bcl.AsyncInterfaces",
+              "resolvedVersion": "7.0.0"
+            },
+            {
+              "id": "Microsoft.Build.Framework",
+              "resolvedVersion": "17.8.43"
+            },
+            {
+              "id": "Microsoft.Build.Locator",
+              "resolvedVersion": "1.7.8"
+            },
+            {
+              "id": "Microsoft.CodeAnalysis.Analyzers",
+              "resolvedVersion": "3.3.4"
+            },
+            {
+              "id": "Microsoft.CodeAnalysis.Common",
+              "resolvedVersion": "4.8.0"
+            },
+            {
+              "id": "Microsoft.CodeAnalysis.CSharp",
+              "resolvedVersion": "4.8.0"
+            },
+            {
+              "id": "Microsoft.CodeAnalysis.CSharp.Workspaces",
+              "resolvedVersion": "4.8.0"
+            },
+            {
+              "id": "Microsoft.CodeAnalysis.Workspaces.Common",
+              "resolvedVersion": "4.8.0"
+            },
+            {
+              "id": "Microsoft.CodeAnalysis.Workspaces.MSBuild",
+              "resolvedVersion": "4.8.0"
+            },
+            {
+              "id": "Microsoft.EntityFrameworkCore",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.EntityFrameworkCore.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.EntityFrameworkCore.Analyzers",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.EntityFrameworkCore.Relational",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Caching.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Caching.Memory",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Configuration.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyModel",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Diagnostics.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Diagnostics.HealthChecks",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.FileProviders.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Hosting.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Identity.Core",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Identity.Stores",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Logging",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Logging.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Options",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Primitives",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Mono.TextTemplating",
+              "resolvedVersion": "3.0.0"
+            },
+            {
+              "id": "Npgsql",
+              "resolvedVersion": "9.0.3"
+            },
+            {
+              "id": "Npgsql.EntityFrameworkCore.PostgreSQL",
+              "resolvedVersion": "9.0.4"
+            },
+            {
+              "id": "System.CodeDom",
+              "resolvedVersion": "6.0.0"
+            },
+            {
+              "id": "System.Collections.Immutable",
+              "resolvedVersion": "7.0.0"
+            },
+            {
+              "id": "System.Composition",
+              "resolvedVersion": "7.0.0"
+            },
+            {
+              "id": "System.Composition.AttributedModel",
+              "resolvedVersion": "7.0.0"
+            },
+            {
+              "id": "System.Composition.Convention",
+              "resolvedVersion": "7.0.0"
+            },
+            {
+              "id": "System.Composition.Hosting",
+              "resolvedVersion": "7.0.0"
+            },
+            {
+              "id": "System.Composition.Runtime",
+              "resolvedVersion": "7.0.0"
+            },
+            {
+              "id": "System.Composition.TypedParts",
+              "resolvedVersion": "7.0.0"
+            },
+            {
+              "id": "System.IO.Pipelines",
+              "resolvedVersion": "7.0.0"
+            },
+            {
+              "id": "System.Reflection.Metadata",
+              "resolvedVersion": "7.0.0"
+            },
+            {
+              "id": "System.Runtime.CompilerServices.Unsafe",
+              "resolvedVersion": "6.0.0"
+            },
+            {
+              "id": "System.Text.Json",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "System.Threading.Channels",
+              "resolvedVersion": "7.0.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "REPO_ROOT/.env.dotnet-upgrade/checkpoint9/backend/src/Application/PlayerPerformance.Application.csproj",
+      "frameworks": [
+        {
+          "framework": "net9.0",
+          "topLevelPackages": [
+            {
+              "id": "FluentValidation.DependencyInjectionExtensions",
+              "requestedVersion": "11.11.0",
+              "resolvedVersion": "11.11.0"
+            }
+          ],
+          "transitivePackages": [
+            {
+              "id": "FluentValidation",
+              "resolvedVersion": "11.11.0"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection.Abstractions",
+              "resolvedVersion": "2.1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "REPO_ROOT/.env.dotnet-upgrade/checkpoint9/backend/src/Domain/PlayerPerformance.Domain.csproj",
+      "frameworks": [
+        {
+          "framework": "net9.0"
+        }
+      ]
+    },
+    {
+      "path": "REPO_ROOT/.env.dotnet-upgrade/checkpoint9/backend/src/Infrastructure/PlayerPerformance.Infrastructure.csproj",
+      "frameworks": [
+        {
+          "framework": "net9.0",
+          "topLevelPackages": [
+            {
+              "id": "CsvHelper",
+              "requestedVersion": "33.1.0",
+              "resolvedVersion": "33.1.0"
+            },
+            {
+              "id": "ExcelDataReader",
+              "requestedVersion": "3.9.0",
+              "resolvedVersion": "3.9.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "requestedVersion": "9.0.23",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.EntityFrameworkCore",
+              "requestedVersion": "9.0.23",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.EntityFrameworkCore.Design",
+              "requestedVersion": "9.0.23",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore",
+              "requestedVersion": "9.0.23",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Npgsql.EntityFrameworkCore.PostgreSQL",
+              "requestedVersion": "9.0.4",
+              "resolvedVersion": "9.0.4"
+            }
+          ],
+          "transitivePackages": [
+            {
+              "id": "FluentValidation",
+              "resolvedVersion": "11.11.0"
+            },
+            {
+              "id": "FluentValidation.DependencyInjectionExtensions",
+              "resolvedVersion": "11.11.0"
+            },
+            {
+              "id": "Humanizer.Core",
+              "resolvedVersion": "2.14.1"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Cryptography.Internal",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Cryptography.KeyDerivation",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Bcl.AsyncInterfaces",
+              "resolvedVersion": "7.0.0"
+            },
+            {
+              "id": "Microsoft.Build.Framework",
+              "resolvedVersion": "17.8.43"
+            },
+            {
+              "id": "Microsoft.Build.Locator",
+              "resolvedVersion": "1.7.8"
+            },
+            {
+              "id": "Microsoft.CodeAnalysis.Analyzers",
+              "resolvedVersion": "3.3.4"
+            },
+            {
+              "id": "Microsoft.CodeAnalysis.Common",
+              "resolvedVersion": "4.8.0"
+            },
+            {
+              "id": "Microsoft.CodeAnalysis.CSharp",
+              "resolvedVersion": "4.8.0"
+            },
+            {
+              "id": "Microsoft.CodeAnalysis.CSharp.Workspaces",
+              "resolvedVersion": "4.8.0"
+            },
+            {
+              "id": "Microsoft.CodeAnalysis.Workspaces.Common",
+              "resolvedVersion": "4.8.0"
+            },
+            {
+              "id": "Microsoft.CodeAnalysis.Workspaces.MSBuild",
+              "resolvedVersion": "4.8.0"
+            },
+            {
+              "id": "Microsoft.EntityFrameworkCore.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.EntityFrameworkCore.Analyzers",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.EntityFrameworkCore.Relational",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Caching.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Caching.Memory",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Configuration.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyModel",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Diagnostics.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Diagnostics.HealthChecks",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.FileProviders.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Hosting.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Identity.Core",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Identity.Stores",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Logging",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Logging.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Options",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Primitives",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Mono.TextTemplating",
+              "resolvedVersion": "3.0.0"
+            },
+            {
+              "id": "Npgsql",
+              "resolvedVersion": "9.0.3"
+            },
+            {
+              "id": "System.CodeDom",
+              "resolvedVersion": "6.0.0"
+            },
+            {
+              "id": "System.Collections.Immutable",
+              "resolvedVersion": "7.0.0"
+            },
+            {
+              "id": "System.Composition",
+              "resolvedVersion": "7.0.0"
+            },
+            {
+              "id": "System.Composition.AttributedModel",
+              "resolvedVersion": "7.0.0"
+            },
+            {
+              "id": "System.Composition.Convention",
+              "resolvedVersion": "7.0.0"
+            },
+            {
+              "id": "System.Composition.Hosting",
+              "resolvedVersion": "7.0.0"
+            },
+            {
+              "id": "System.Composition.Runtime",
+              "resolvedVersion": "7.0.0"
+            },
+            {
+              "id": "System.Composition.TypedParts",
+              "resolvedVersion": "7.0.0"
+            },
+            {
+              "id": "System.IO.Pipelines",
+              "resolvedVersion": "7.0.0"
+            },
+            {
+              "id": "System.Reflection.Metadata",
+              "resolvedVersion": "7.0.0"
+            },
+            {
+              "id": "System.Runtime.CompilerServices.Unsafe",
+              "resolvedVersion": "6.0.0"
+            },
+            {
+              "id": "System.Text.Json",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "System.Threading.Channels",
+              "resolvedVersion": "7.0.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "REPO_ROOT/.env.dotnet-upgrade/checkpoint9/backend/tests/UnitTests/PlayerPerformance.UnitTests.csproj",
+      "frameworks": [
+        {
+          "framework": "net9.0",
+          "topLevelPackages": [
+            {
+              "id": "coverlet.collector",
+              "requestedVersion": "6.0.2",
+              "resolvedVersion": "6.0.2"
+            },
+            {
+              "id": "Microsoft.NET.Test.Sdk",
+              "requestedVersion": "17.11.1",
+              "resolvedVersion": "17.11.1"
+            },
+            {
+              "id": "xunit",
+              "requestedVersion": "2.9.2",
+              "resolvedVersion": "2.9.2"
+            },
+            {
+              "id": "xunit.runner.visualstudio",
+              "requestedVersion": "2.8.2",
+              "resolvedVersion": "2.8.2"
+            }
+          ],
+          "transitivePackages": [
+            {
+              "id": "CsvHelper",
+              "resolvedVersion": "33.1.0"
+            },
+            {
+              "id": "ExcelDataReader",
+              "resolvedVersion": "3.9.0"
+            },
+            {
+              "id": "FluentValidation",
+              "resolvedVersion": "11.11.0"
+            },
+            {
+              "id": "FluentValidation.DependencyInjectionExtensions",
+              "resolvedVersion": "11.11.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Cryptography.Internal",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Cryptography.KeyDerivation",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.CodeCoverage",
+              "resolvedVersion": "17.11.1"
+            },
+            {
+              "id": "Microsoft.EntityFrameworkCore",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.EntityFrameworkCore.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.EntityFrameworkCore.Analyzers",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.EntityFrameworkCore.Relational",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Caching.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Caching.Memory",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Configuration.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Diagnostics.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Diagnostics.HealthChecks",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.FileProviders.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Hosting.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Identity.Core",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Identity.Stores",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Logging",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Logging.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Options",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Primitives",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.TestPlatform.ObjectModel",
+              "resolvedVersion": "17.11.1"
+            },
+            {
+              "id": "Microsoft.TestPlatform.TestHost",
+              "resolvedVersion": "17.11.1"
+            },
+            {
+              "id": "Newtonsoft.Json",
+              "resolvedVersion": "13.0.1"
+            },
+            {
+              "id": "Npgsql",
+              "resolvedVersion": "9.0.3"
+            },
+            {
+              "id": "Npgsql.EntityFrameworkCore.PostgreSQL",
+              "resolvedVersion": "9.0.4"
+            },
+            {
+              "id": "System.Reflection.Metadata",
+              "resolvedVersion": "1.6.0"
+            },
+            {
+              "id": "xunit.abstractions",
+              "resolvedVersion": "2.0.3"
+            },
+            {
+              "id": "xunit.analyzers",
+              "resolvedVersion": "1.16.0"
+            },
+            {
+              "id": "xunit.assert",
+              "resolvedVersion": "2.9.2"
+            },
+            {
+              "id": "xunit.core",
+              "resolvedVersion": "2.9.2"
+            },
+            {
+              "id": "xunit.extensibility.core",
+              "resolvedVersion": "2.9.2"
+            },
+            {
+              "id": "xunit.extensibility.execution",
+              "resolvedVersion": "2.9.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "REPO_ROOT/.env.dotnet-upgrade/checkpoint9/backend/tests/IntegrationTests/PlayerPerformance.IntegrationTests.csproj",
+      "frameworks": [
+        {
+          "framework": "net9.0",
+          "topLevelPackages": [
+            {
+              "id": "coverlet.collector",
+              "requestedVersion": "6.0.2",
+              "resolvedVersion": "6.0.2"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Mvc.Testing",
+              "requestedVersion": "9.0.23",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.EntityFrameworkCore.InMemory",
+              "requestedVersion": "9.0.23",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.NET.Test.Sdk",
+              "requestedVersion": "17.11.1",
+              "resolvedVersion": "17.11.1"
+            },
+            {
+              "id": "xunit",
+              "requestedVersion": "2.9.2",
+              "resolvedVersion": "2.9.2"
+            },
+            {
+              "id": "xunit.runner.visualstudio",
+              "requestedVersion": "2.8.2",
+              "resolvedVersion": "2.8.2"
+            }
+          ],
+          "transitivePackages": [
+            {
+              "id": "CsvHelper",
+              "resolvedVersion": "33.1.0"
+            },
+            {
+              "id": "ExcelDataReader",
+              "resolvedVersion": "3.9.0"
+            },
+            {
+              "id": "FluentValidation",
+              "resolvedVersion": "11.11.0"
+            },
+            {
+              "id": "FluentValidation.DependencyInjectionExtensions",
+              "resolvedVersion": "11.11.0"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Cryptography.Internal",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Cryptography.KeyDerivation",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.AspNetCore.Identity.EntityFrameworkCore",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.AspNetCore.TestHost",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.CodeCoverage",
+              "resolvedVersion": "17.11.1"
+            },
+            {
+              "id": "Microsoft.EntityFrameworkCore",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.EntityFrameworkCore.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.EntityFrameworkCore.Analyzers",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.EntityFrameworkCore.Relational",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Caching.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Caching.Memory",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Configuration",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Configuration.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Configuration.Binder",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Configuration.CommandLine",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Configuration.EnvironmentVariables",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Configuration.FileExtensions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Configuration.Json",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Configuration.UserSecrets",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyInjection.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.DependencyModel",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Diagnostics",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Diagnostics.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Diagnostics.HealthChecks",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.FileProviders.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.FileProviders.Physical",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.FileSystemGlobbing",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Hosting",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Hosting.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Identity.Core",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Identity.Stores",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Logging",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Logging.Abstractions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Logging.Configuration",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Logging.Console",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Logging.Debug",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Logging.EventLog",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Logging.EventSource",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Options",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Options.ConfigurationExtensions",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.Extensions.Primitives",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "Microsoft.TestPlatform.ObjectModel",
+              "resolvedVersion": "17.11.1"
+            },
+            {
+              "id": "Microsoft.TestPlatform.TestHost",
+              "resolvedVersion": "17.11.1"
+            },
+            {
+              "id": "Newtonsoft.Json",
+              "resolvedVersion": "13.0.1"
+            },
+            {
+              "id": "Npgsql",
+              "resolvedVersion": "9.0.3"
+            },
+            {
+              "id": "Npgsql.EntityFrameworkCore.PostgreSQL",
+              "resolvedVersion": "9.0.4"
+            },
+            {
+              "id": "System.Diagnostics.EventLog",
+              "resolvedVersion": "9.0.23"
+            },
+            {
+              "id": "System.Reflection.Metadata",
+              "resolvedVersion": "1.6.0"
+            },
+            {
+              "id": "xunit.abstractions",
+              "resolvedVersion": "2.0.3"
+            },
+            {
+              "id": "xunit.analyzers",
+              "resolvedVersion": "1.16.0"
+            },
+            {
+              "id": "xunit.assert",
+              "resolvedVersion": "2.9.2"
+            },
+            {
+              "id": "xunit.core",
+              "resolvedVersion": "2.9.2"
+            },
+            {
+              "id": "xunit.extensibility.core",
+              "resolvedVersion": "2.9.2"
+            },
+            {
+              "id": "xunit.extensibility.execution",
+              "resolvedVersion": "2.9.2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
