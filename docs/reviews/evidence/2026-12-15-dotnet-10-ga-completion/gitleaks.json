@@ -1,0 +1,158 @@
+{
+  "version": "8.30.1",
+  "archiveSha256": "d29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e",
+  "initialExitCode": 23,
+  "initialFindings": 18,
+  "reviewedFindings": [
+    {
+      "file": "docs/reviews/evidence/2026-12-13-dotnet-10-upgrade/artifact-digests.json",
+      "line": 5,
+      "fingerprint": "docs/reviews/evidence/2026-12-13-dotnet-10-upgrade/artifact-digests.json:generic-api-key:5",
+      "field": "ApiSHA256",
+      "classification": "SHA256 artifact digest, not a credential",
+      "actualArtifactDigestVerified": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-13-dotnet-10-upgrade/artifact-digests.json",
+      "line": 10,
+      "fingerprint": "docs/reviews/evidence/2026-12-13-dotnet-10-upgrade/artifact-digests.json:generic-api-key:10",
+      "field": "ApiSHA256",
+      "classification": "SHA256 artifact digest, not a credential",
+      "actualArtifactDigestVerified": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/publish-manifest.json",
+      "line": 22,
+      "fingerprint": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/publish-manifest.json:generic-api-key:22",
+      "field": "PlayerPerformance.Api.deps.json",
+      "classification": "SHA256 artifact digest, not a credential",
+      "actualArtifactDigestVerified": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/publish-manifest.json",
+      "line": 23,
+      "fingerprint": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/publish-manifest.json:generic-api-key:23",
+      "field": "PlayerPerformance.Api.dll",
+      "classification": "SHA256 artifact digest, not a credential",
+      "actualArtifactDigestVerified": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/publish-manifest.json",
+      "line": 24,
+      "fingerprint": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/publish-manifest.json:generic-api-key:24",
+      "field": "PlayerPerformance.Api.exe",
+      "classification": "SHA256 artifact digest, not a credential",
+      "actualArtifactDigestVerified": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/publish-manifest.json",
+      "line": 25,
+      "fingerprint": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/publish-manifest.json:generic-api-key:25",
+      "field": "PlayerPerformance.Api.pdb",
+      "classification": "SHA256 artifact digest, not a credential",
+      "actualArtifactDigestVerified": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/publish-manifest.json",
+      "line": 26,
+      "fingerprint": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/publish-manifest.json:generic-api-key:26",
+      "field": "PlayerPerformance.Api.runtimeconfig.json",
+      "classification": "SHA256 artifact digest, not a credential",
+      "actualArtifactDigestVerified": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/original-evidence-preservation.json",
+      "line": 64,
+      "fingerprint": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/original-evidence-preservation.json:generic-api-key:64",
+      "field": ".env.dotnet-upgrade\\\\net8-publish\\\\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll",
+      "classification": "SHA256 artifact digest, not a credential",
+      "actualArtifactDigestVerified": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/original-evidence-preservation.json",
+      "line": 84,
+      "fingerprint": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/original-evidence-preservation.json:generic-api-key:84",
+      "field": ".env.dotnet-upgrade\\\\net8-publish\\\\PlayerPerformance.Api.deps.json",
+      "classification": "SHA256 artifact digest, not a credential",
+      "actualArtifactDigestVerified": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/original-evidence-preservation.json",
+      "line": 85,
+      "fingerprint": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/original-evidence-preservation.json:generic-api-key:85",
+      "field": ".env.dotnet-upgrade\\\\net8-publish\\\\PlayerPerformance.Api.dll",
+      "classification": "SHA256 artifact digest, not a credential",
+      "actualArtifactDigestVerified": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/original-evidence-preservation.json",
+      "line": 86,
+      "fingerprint": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/original-evidence-preservation.json:generic-api-key:86",
+      "field": ".env.dotnet-upgrade\\\\net8-publish\\\\PlayerPerformance.Api.exe",
+      "classification": "SHA256 artifact digest, not a credential",
+      "actualArtifactDigestVerified": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/original-evidence-preservation.json",
+      "line": 87,
+      "fingerprint": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/original-evidence-preservation.json:generic-api-key:87",
+      "field": ".env.dotnet-upgrade\\\\net8-publish\\\\PlayerPerformance.Api.pdb",
+      "classification": "SHA256 artifact digest, not a credential",
+      "actualArtifactDigestVerified": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/original-evidence-preservation.json",
+      "line": 88,
+      "fingerprint": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/original-evidence-preservation.json:generic-api-key:88",
+      "field": ".env.dotnet-upgrade\\\\net8-publish\\\\PlayerPerformance.Api.runtimeconfig.json",
+      "classification": "SHA256 artifact digest, not a credential",
+      "actualArtifactDigestVerified": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/original-evidence-preservation.json",
+      "line": 110,
+      "fingerprint": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/original-evidence-preservation.json:generic-api-key:110",
+      "field": ".env.dotnet-upgrade\\\\net10-publish\\\\PlayerPerformance.Api.deps.json",
+      "classification": "SHA256 artifact digest, not a credential",
+      "actualArtifactDigestVerified": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/original-evidence-preservation.json",
+      "line": 111,
+      "fingerprint": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/original-evidence-preservation.json:generic-api-key:111",
+      "field": ".env.dotnet-upgrade\\\\net10-publish\\\\PlayerPerformance.Api.dll",
+      "classification": "SHA256 artifact digest, not a credential",
+      "actualArtifactDigestVerified": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/original-evidence-preservation.json",
+      "line": 112,
+      "fingerprint": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/original-evidence-preservation.json:generic-api-key:112",
+      "field": ".env.dotnet-upgrade\\\\net10-publish\\\\PlayerPerformance.Api.exe",
+      "classification": "SHA256 artifact digest, not a credential",
+      "actualArtifactDigestVerified": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/original-evidence-preservation.json",
+      "line": 113,
+      "fingerprint": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/original-evidence-preservation.json:generic-api-key:113",
+      "field": ".env.dotnet-upgrade\\\\net10-publish\\\\PlayerPerformance.Api.pdb",
+      "classification": "SHA256 artifact digest, not a credential",
+      "actualArtifactDigestVerified": true
+    },
+    {
+      "file": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/original-evidence-preservation.json",
+      "line": 114,
+      "fingerprint": "docs/reviews/evidence/2026-12-14-statistics-audit-snapshot/original-evidence-preservation.json:generic-api-key:114",
+      "field": ".env.dotnet-upgrade\\\\net10-publish\\\\PlayerPerformance.Api.runtimeconfig.json",
+      "classification": "SHA256 artifact digest, not a credential",
+      "actualArtifactDigestVerified": true
+    }
+  ],
+  "finalExitCode": 0,
+  "exclusions": "Only these 18 exact fingerprints in a temporary ignore file, no repository scanner config change",
+  "scan": "Exact proposed commit paths through temporary GIT_INDEX_FILE, real index unchanged",
+  "retainedHistoryAndControl": "Earlier 133 commit history exit 0 and synthetic staged detecting 23 / clean 0 fixture retained, not rerun",
+  "finalReport": "No unreviewed finding, after the exact fingerprint exclusions listed here",
+  "command": "gitleaks.exe git --staged --redact=100 --no-banner --exit-code=23 --gitleaks-ignore-path <temporary exact fingerprint file> --report-format json --report-path <private result> ."
+}

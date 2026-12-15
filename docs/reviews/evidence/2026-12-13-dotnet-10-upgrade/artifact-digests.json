@@ -1,0 +1,27 @@
+{
+  "net8-publish": {
+    "fileCount": 40,
+    "manifestSHA256": "db3eb0622e4147c2f633818809d09021bece007beaab0e828b5b162ebc16bd44",
+    "ApiSHA256": "0db1f8bf4bfc6ff07af501abaafd2ae6d2e8f1567c7833d25bc9dc466a5da944"
+  },
+  "net10-publish": {
+    "fileCount": 26,
+    "manifestSHA256": "d3f1b610ce51cd3e5c1ff208200041c91b4f9f2fb3283738d075cfdf7b976125",
+    "ApiSHA256": "66c5f7b0b6b72ee19c81a7c97b195c015ea1181516fcef1749dd83363c9b9343"
+  },
+  "sourceRevision": "2bf1694d460653e68f7da7e44fc10dc433fd3e6f",
+  "net8SourceArchiveSHA256": "89239c8e15f1efaf5d5d1dd323b2954ce73406ee4b3541376a9dd64971bd4b6b",
+  "sourceManifestSHA256": "3ca003fb133add653ef9aa4f040f42aa3c13100eeba2b6c11d072c1316865873",
+  "databaseArchiveSHA256": "6e0112cb2baa66f1eb1997d3efd897671fb9a724aeb0008734efa007c16d64ea",
+  "preexistingWorkingTree": [
+    "M docs/scope/foundations-and-access.md",
+    "M docs/scope/index.md",
+    "M skills-lock.json",
+    "?? .agents/skills/migrate-dotnet8-to-dotnet9/",
+    "?? .agents/skills/migrate-dotnet9-to-dotnet10/",
+    "?? .claude/skills/migrate-dotnet8-to-dotnet9",
+    "?? .claude/skills/migrate-dotnet9-to-dotnet10",
+    "?? docs/reviews/2026-12-13-spec-0005-design-crosscheck.md",
+    "?? docs/specs/0005-dotnet-10-lts-upgrade/"
+  ]
+}

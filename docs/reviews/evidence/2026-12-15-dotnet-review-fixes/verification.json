@@ -1,0 +1,16 @@
+{
+  "originalEvidenceAndSpecHashesUnchanged": 66,
+  "originalReportsArchivedExactly": 2,
+  "activePortableLinksChecked": 49,
+  "localCaptureCounts": [
+    16,
+    5
+  ],
+  "pythonSyntax": "passed",
+  "sourceDigests": {
+    ".gitattributes": "7dcd705c5c89cf53cf04a8b49cda52db8b084a6ccd1d5a4b3ec2e27f48716182",
+    "scripts/install-dotnet.ps1": "9aa57c61dcddefc2b3652ee2b40598f51cf8da06d41483a2ee90bf664a8c06b6",
+    "scripts/postgres_self_check.py": "f0cc42b3edb5c33ee11e3a743d409bf08436e1cac5e6b80854343dd28fb98b9d",
+    "scripts/tests/test_upgrade_tools.py": "f2a348a67bae93929d3f5789993e7b2d30cdbe62f6c7b092a8142b957c2db52b"
+  }
+}

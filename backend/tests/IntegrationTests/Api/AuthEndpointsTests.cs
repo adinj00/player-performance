@@ -127,11 +127,12 @@ public sealed class AuthEndpointsTests : IClassFixture<IdentityTestApplicationFa
             && cookies.Any(value => value.StartsWith("player-performance.auth=", StringComparison.Ordinal)));
     }
 
+    // Spec 0005 AC-5: the replacement credential must sign in to the original account.
     [Fact]
     public async Task RequiredPasswordChange_ShouldGateProtectedRouteUntilPasswordIsChanged()
     {
         const string email = "required-change@example.com";
-        await _factory.CreateUserAsync(email, "Temporary!Pass123", requiresPasswordChange: true);
+        var user = await _factory.CreateUserAsync(email, "Temporary!Pass123", requiresPasswordChange: true);
         var csrfToken = await GetCsrfTokenAsync();
         using var login = await PostJsonAsync("/api/auth/login", csrfToken, new
         {
@@ -184,6 +185,11 @@ public sealed class AuthEndpointsTests : IClassFixture<IdentityTestApplicationFa
             password = "Replacement!Pass123"
         });
         Assert.Equal(HttpStatusCode.OK, newPasswordLogin.StatusCode);
+        using var newSession = await JsonDocument.ParseAsync(await newPasswordLogin.Content.ReadAsStreamAsync());
+        Assert.True(newSession.RootElement.GetProperty("isAuthenticated").GetBoolean());
+        var signedInUser = newSession.RootElement.GetProperty("user");
+        Assert.Equal(user.Id, signedInUser.GetProperty("id").GetGuid());
+        Assert.False(signedInUser.GetProperty("mustChangePassword").GetBoolean());
     }
 
     [Fact]

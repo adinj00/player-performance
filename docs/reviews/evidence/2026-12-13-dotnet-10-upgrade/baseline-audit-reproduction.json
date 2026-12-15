@@ -1,0 +1,13 @@
+{
+  "artifact": "unchanged preserved .NET 8",
+  "restoredGoalsBefore": 1,
+  "writeStatus": 200,
+  "rereadGoals": 3,
+  "assists": null,
+  "expectedAuditBefore": 1,
+  "actualAuditBefore": 3,
+  "actualAuditAfter": 3,
+  "action": "MATCH_REPORT_STATISTICS_UPDATED",
+  "reportId": "05e4efc8-a085-41a9-90f5-c13e66f1c307",
+  "actorId": "59679923-39ff-497f-acda-8dff9241ee67"
+}

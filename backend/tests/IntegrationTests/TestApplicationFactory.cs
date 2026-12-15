@@ -48,6 +48,7 @@ public class TestApplicationFactory : WebApplicationFactory<Program>
             if (UseInMemoryDatabase)
             {
                 services.RemoveAll<DbContextOptions<AppDbContext>>();
+                services.RemoveAll<Microsoft.EntityFrameworkCore.Infrastructure.IDbContextOptionsConfiguration<AppDbContext>>();
                 services.RemoveAll<AppDbContext>();
                 services.AddDbContext<AppDbContext>(options =>
                     options.UseInMemoryDatabase(inMemoryDatabaseName));

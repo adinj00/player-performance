@@ -1,0 +1,65 @@
+[
+  {
+    "check": "8 to 10 continuity",
+    "status": 200,
+    "session": {
+      "isAuthenticated": true,
+      "user": {
+        "id": "59679923-39ff-497f-acda-8dff9241ee67",
+        "email": "upgrade-admin@example.test",
+        "accountStatus": "ACTIVE",
+        "mustChangePassword": false,
+        "primaryRole": "ADMIN",
+        "permissions": {
+          "canVerifyReports": true,
+          "canImportData": true,
+          "canViewMedicalDetails": true
+        },
+        "teamScope": {
+          "type": "ALL_TEAMS",
+          "selectedTeamIds": []
+        }
+      }
+    }
+  },
+  {
+    "check": "statistics UI",
+    "theme": "light",
+    "width": 1440,
+    "height": 900,
+    "invalidDraftWrites": 0,
+    "save": 200,
+    "goals": 2,
+    "assists": null
+  },
+  {
+    "check": "statistics UI",
+    "theme": "light",
+    "width": 390,
+    "height": 844,
+    "invalidDraftWrites": 0,
+    "save": 200,
+    "goals": 2,
+    "assists": null
+  },
+  {
+    "check": "statistics UI",
+    "theme": "dark",
+    "width": 1440,
+    "height": 900,
+    "invalidDraftWrites": 0,
+    "save": 200,
+    "goals": 2,
+    "assists": null
+  },
+  {
+    "check": "statistics UI",
+    "theme": "dark",
+    "width": 390,
+    "height": 844,
+    "invalidDraftWrites": 0,
+    "save": 200,
+    "goals": 2,
+    "assists": null
+  }
+]

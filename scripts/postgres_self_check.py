@@ -16,9 +16,17 @@ from postgres import ROOT, OwnedRun, WorkflowParser, create, private_write, run
 from postgres_legacy import history, legacy, rows
 
 BACKEND = ROOT / "backend"
-API = BACKEND / "src/Api/bin/Debug/net8.0/PlayerPerformance.Api.dll"
-EF = ["dotnet", "ef", "database", "update", "--no-build", "--project", "src/Infrastructure/PlayerPerformance.Infrastructure.csproj", "--startup-project", "src/Api/PlayerPerformance.Api.csproj"]
+API = BACKEND / "src/Api/bin/Debug/net10.0/PlayerPerformance.Api.dll"
+EF = ["dotnet", "tool", "run", "dotnet-ef", "--", "database", "update", "--no-build", "--project", "src/Infrastructure/PlayerPerformance.Infrastructure.csproj", "--startup-project", "src/Api/PlayerPerformance.Api.csproj"]
 TEST = ["dotnet", "test", "tests/IntegrationTests/PlayerPerformance.IntegrationTests.csproj", "--no-build", "--filter", "Category=PostgreSql"]
+
+
+def guarded_json_output(owned):
+    sql = "SELECT DATE '2026-07-01', TIME '07:08:09', TIMESTAMPTZ '2026-08-15 17:30:00+00', NULL::integer;"
+    observed = [json.loads(line) for line in owned.check(sql).splitlines()]
+    expected = [["2026-07-01T00:00:00", "07:08:09", "2026-08-15T17:30:00Z", None]]
+    assert observed == expected, "Guarded helper JSON differs from the .NET 8 date, time, UTC and null tuple."
+    return observed
 
 
 def status(route):
@@ -339,6 +347,7 @@ def main():
         assert a.data["volume"] != b.data["volume"]
         assert evidence["overlap"][0]["Port"] != evidence["overlap"][1]["Port"]
         evidence["resumed_private_preparation"] = True
+        evidence["guarded_sql_json"] = guarded_json_output(a)
 
         code, output = command(["dotnet", str(API)], a.child_environment(), BACKEND / "src/Api")
         assert code != 0 and "Apply explicit PostgreSQL migrations" in output

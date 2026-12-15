@@ -1,0 +1,2 @@
+- [migrate-dotnet8-to-dotnet9](REPO_ROOT/.agents/skills/migrate-dotnet8-to-dotnet9/SKILL.md)
+- [migrate-dotnet9-to-dotnet10](REPO_ROOT/.agents/skills/migrate-dotnet9-to-dotnet10/SKILL.md)

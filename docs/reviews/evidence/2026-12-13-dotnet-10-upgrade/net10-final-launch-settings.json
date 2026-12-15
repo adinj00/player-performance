@@ -1,0 +1,8 @@
+{
+  "DOTNET_ROOT": "REPO_ROOT\\.dotnet",
+  "DOTNET_ROLL_FORWARD": null,
+  "DOTNET_ROLL_FORWARD_TO_PRERELEASE": null,
+  "ASPNETCORE_FORWARDEDHEADERS_ENABLED": null,
+  "DataProtection__ApplicationName": "player-performance-pgtest-0a008bd050ba49578e39ee9cc878a656",
+  "DataProtection__KeysPath": "USER_PROFILE\\AppData\\Local\\Temp\\player-performance-pgtest-0a008bd050ba49578e39ee9cc878a656-xrozq6xr\\keys"
+}

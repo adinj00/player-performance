@@ -1,0 +1,31 @@
+{
+  "required": "stable 10.0.16 or later in 10.0",
+  "passedSelectedHost": true,
+  "cases": [
+    {
+      "case": "core-low",
+      "framework": "Microsoft.NETCore.App",
+      "provided": "10.0.11",
+      "result": "refused before database inspection or API process creation"
+    },
+    {
+      "case": "aspnet-low",
+      "framework": "Microsoft.AspNetCore.App",
+      "provided": "10.0.11",
+      "result": "refused before database inspection or API process creation"
+    },
+    {
+      "case": "core-missing",
+      "framework": "Microsoft.NETCore.App",
+      "provided": null,
+      "result": "refused before database inspection or API process creation"
+    },
+    {
+      "case": "aspnet-missing",
+      "framework": "Microsoft.AspNetCore.App",
+      "provided": null,
+      "result": "refused before database inspection or API process creation"
+    }
+  ],
+  "sdkNegativeCatalog": "Actual 10.0.303 SDK plus synthetic 10.0.404 and preview directory entries; resolver refused all. Later stable patch eligibility is policy inspection."
+}

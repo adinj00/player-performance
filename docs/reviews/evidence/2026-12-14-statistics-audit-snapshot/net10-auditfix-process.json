@@ -1,0 +1,14 @@
+{
+  "pid": 6932,
+  "executable": "REPO_ROOT\\.dotnet\\dotnet.exe",
+  "architecture": "x64",
+  "workingDirectory": "REPO_ROOT\\backend\\src\\Api\\",
+  "dll": "REPO_ROOT\\.env.audit-snapshot-fix\\publish\\PlayerPerformance.Api.dll",
+  "dllSHA256": "66c5f7b0b6b72ee19c81a7c97b195c015ea1181516fcef1749dd83363c9b9343",
+  "hostSHA256": "64a0b49be5cce1c90c1d980fc195eb851be503fc6c66a314df5ccfd06308b0cd",
+  "frameworks": [
+    "REPO_ROOT\\.dotnet\\shared\\Microsoft.NETCore.App\\10.0.16",
+    "REPO_ROOT\\.dotnet\\shared\\Microsoft.AspNetCore.App\\10.0.16"
+  ],
+  "ready": 200
+}

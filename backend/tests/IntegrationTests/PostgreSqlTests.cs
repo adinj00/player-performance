@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using PlayerPerformance.Domain.Settings;
 using PlayerPerformance.Infrastructure.Persistence;
+using Npgsql;
 
 namespace PlayerPerformance.IntegrationTests;
 
@@ -24,6 +25,64 @@ public sealed class PostgreSqlApplicationFactory : TestApplicationFactory
 
 public sealed class PostgreSqlTests
 {
+    [PostgreSqlFact]
+    [Trait("Category", "PostgreSql")]
+    public async Task OwnedPostgres_PreservesTypedReadsAndAtomicUniqueConstraintFailure()
+    {
+        using var factory = new PostgreSqlApplicationFactory();
+        using var client = factory.CreateClient();
+        await using var scope = factory.Services.CreateAsyncScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        var originalId = Guid.NewGuid();
+        var validId = Guid.NewGuid();
+        var duplicateId = Guid.NewGuid();
+        var name = $"Čelik {originalId:N}";
+        var normalized = name.ToUpperInvariant();
+        db.Venues.Add(Venue.Create(originalId, name, normalized, DateTime.UtcNow));
+        await db.SaveChangesAsync();
+        try
+        {
+            db.Venues.Add(Venue.Create(duplicateId, name, normalized, DateTime.UtcNow));
+            var rejection = await Assert.ThrowsAsync<DbUpdateException>(() => db.SaveChangesAsync());
+            var postgres = Assert.IsType<PostgresException>(rejection.InnerException);
+            Assert.Equal("23505", postgres.SqlState);
+            Assert.Equal("IX_venues_normalized_name", postgres.ConstraintName);
+            db.ChangeTracker.Clear();
+
+            db.Venues.Add(Venue.Create(validId, "Unique", $"UNIQUE {validId:N}", DateTime.UtcNow));
+            db.Venues.Add(Venue.Create(duplicateId, name, normalized, DateTime.UtcNow));
+            rejection = await Assert.ThrowsAsync<DbUpdateException>(() => db.SaveChangesAsync());
+            postgres = Assert.IsType<PostgresException>(rejection.InnerException);
+            Assert.Equal("23505", postgres.SqlState);
+            Assert.Equal("IX_venues_normalized_name", postgres.ConstraintName);
+
+            await using var freshScope = factory.Services.CreateAsyncScope();
+            var fresh = freshScope.ServiceProvider.GetRequiredService<AppDbContext>();
+            Guid[] ids = [originalId, validId, duplicateId];
+            var rows = await fresh.Venues.Where(value => ids.Contains(value.Id)).ToArrayAsync();
+            var original = Assert.Single(rows);
+            Assert.Equal(originalId, original.Id);
+            Assert.Equal(name, original.Name);
+            Assert.Equal(normalized, original.NormalizedName);
+
+            await fresh.Database.OpenConnectionAsync();
+            await using var command = fresh.Database.GetDbConnection().CreateCommand();
+            command.CommandText = "SELECT DATE '2026-07-01', TIME '07:08:09', TIMESTAMPTZ '2026-08-15 17:30:00+00', 'Čelik Željezničar', NULL::integer";
+            await using var reader = await command.ExecuteReaderAsync();
+            Assert.True(await reader.ReadAsync());
+            Assert.Equal(new DateOnly(2026, 7, 1), reader.GetFieldValue<DateOnly>(0));
+            Assert.Equal(new TimeOnly(7, 8, 9), reader.GetFieldValue<TimeOnly>(1));
+            Assert.Equal(new DateTime(2026, 8, 15, 17, 30, 0, DateTimeKind.Utc), reader.GetDateTime(2));
+            Assert.Equal("Čelik Željezničar", reader.GetString(3));
+            Assert.True(reader.IsDBNull(4));
+        }
+        finally
+        {
+            db.ChangeTracker.Clear();
+            await db.Venues.Where(value => value.Id == originalId || value.Id == validId || value.Id == duplicateId).ExecuteDeleteAsync();
+        }
+    }
+
     [PostgreSqlFact]
     [Trait("Category", "PostgreSql")]
     public async Task OwnedPostgres_HasMigrationHistoryAndPersistsVenueThroughHost()

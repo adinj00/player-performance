@@ -1,0 +1,43 @@
+{
+  "baseline": {
+    "sdk": "10.0.303",
+    "target": "net8.0",
+    "commands": [
+      "dotnet restore backend/PlayerPerformance.sln --force --no-cache",
+      "dotnet build backend/PlayerPerformance.sln --no-restore --no-incremental",
+      "dotnet build backend/tools/PostgresCheck/PostgresCheck.csproj --no-incremental",
+      "dotnet test backend/PlayerPerformance.sln --no-restore --no-build --logger trx",
+      "dotnet publish backend/src/Api/PlayerPerformance.Api.csproj -c Release -o PRIVATE_NET8_PUBLISH --no-restore"
+    ]
+  },
+  "checkpoint9": {
+    "sdk": "9.0.321",
+    "target": "net9.0",
+    "commands": [
+      "dotnet tool restore",
+      "dotnet restore backend/PlayerPerformance.sln --force --no-cache",
+      "dotnet build backend/PlayerPerformance.sln --no-restore --no-incremental",
+      "dotnet build backend/tools/PostgresCheck/PostgresCheck.csproj --no-restore --no-incremental",
+      "dotnet test backend/PlayerPerformance.sln --no-build --no-restore --logger trx",
+      "python scripts/postgres.py migrate --receipt OWNED_NET9_RECEIPT"
+    ]
+  },
+  "release": {
+    "sdk": "10.0.405",
+    "target": "net10.0",
+    "commands": [
+      "dotnet restore backend/PlayerPerformance.sln --force --no-cache",
+      "dotnet build backend/PlayerPerformance.sln --no-restore --no-incremental",
+      "dotnet build backend/tools/PostgresCheck/PostgresCheck.csproj --no-incremental",
+      "dotnet test backend/PlayerPerformance.sln --no-restore --no-build --logger trx",
+      "dotnet format backend/PlayerPerformance.sln whitespace --no-restore --verify-no-changes",
+      "dotnet publish backend/src/Api/PlayerPerformance.Api.csproj -c Release -o PRIVATE_NET10_PUBLISH --no-restore",
+      "python scripts/postgres_self_check.py",
+      "python scripts/postgres.py test --receipt OWNED_SOURCE_RECEIPT",
+      "npm.cmd --prefix frontend run build",
+      "npm.cmd --prefix frontend run lint",
+      "npm.cmd --prefix frontend run format:check",
+      "npm.cmd --prefix frontend run test"
+    ]
+  }
+}

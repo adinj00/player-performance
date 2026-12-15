@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-15",
+  "gates": [
+    {
+      "name": "backend-build",
+      "command": [
+        "dotnet",
+        "build",
+        "backend/PlayerPerformance.sln",
+        "--no-restore"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 35.547
+    },
+    {
+      "name": "helper-build",
+      "command": [
+        "dotnet",
+        "build",
+        "backend/tools/PostgresCheck/PostgresCheck.csproj",
+        "--no-restore"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 10.141
+    },
+    {
+      "name": "backend-format",
+      "command": [
+        "dotnet",
+        "format",
+        "backend/PlayerPerformance.sln",
+        "whitespace",
+        "--no-restore",
+        "--verify-no-changes"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 35.39
+    },
+    {
+      "name": "backend-tests",
+      "command": [
+        "dotnet",
+        "test",
+        "backend/PlayerPerformance.sln",
+        "--no-restore",
+        "--no-build"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 49.485
+    },
+    {
+      "name": "tooling-tests",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_upgrade_tools.py",
+        "-v"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 7.25
+    },
+    {
+      "name": "build",
+      "command": [
+        "npm.cmd",
+        "--prefix",
+        "frontend",
+        "run",
+        "build"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 62.421
+    },
+    {
+      "name": "lint",
+      "command": [
+        "npm.cmd",
+        "--prefix",
+        "frontend",
+        "run",
+        "lint"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 52.5
+    },
+    {
+      "name": "format:check",
+      "command": [
+        "npm.cmd",
+        "--prefix",
+        "frontend",
+        "run",
+        "format:check"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 8.328
+    },
+    {
+      "name": "test",
+      "command": [
+        "npm.cmd",
+        "--prefix",
+        "frontend",
+        "run",
+        "test"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 44.11
+    }
+  ],
+  "counts": {
+    "unit": {
+      "passed": 114,
+      "skipped": 0
+    },
+    "integration": {
+      "passed": 137,
+      "skipped": 2,
+      "skipReason": "Existing PostgreSQL opt in gate, retained database evidence reused"
+    },
+    "vitest": {
+      "files": 16,
+      "passed": 53
+    },
+    "tooling": {
+      "tests": 3,
+      "sdkSubcases": 6
+    }
+  },
+  "buildWarnings": 0,
+  "buildErrors": 0,
+  "observations": [
+    "VSTest emits its existing private temporary artifacts fallback notice."
+  ],
+  "remoteFreshness": "git fetch succeeded, HEAD has zero commits behind origin/main"
+}

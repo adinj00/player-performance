@@ -64,7 +64,13 @@ try
     {
         while (await reader.ReadAsync())
             Console.WriteLine(JsonSerializer.Serialize(Enumerable.Range(0, reader.FieldCount)
-                .Select(index => reader.IsDBNull(index) ? null : reader.GetValue(index)).ToArray()));
+                .Select(index => reader.IsDBNull(index) ? null : reader.GetDataTypeName(index) switch
+                {
+                    // Keep the launcher's JSON line contract when Npgsql defaults to DateOnly and TimeOnly.
+                    "date" => (object)reader.GetDateTime(index),
+                    "time without time zone" => reader.GetTimeSpan(index),
+                    _ => reader.GetValue(index)
+                }).ToArray()));
     } while (await reader.NextResultAsync());
 }
 catch (Exception)

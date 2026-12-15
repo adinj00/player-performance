@@ -1,0 +1,67 @@
+{
+  "sourceIndex": "index.json",
+  "sourceIndexSha256": "38a066edfe850917b63eaa75726e8ace645241f2d1d5e53de2a696dd01db8e96",
+  "note": "The original index and captures are unchanged. Local captures are intentionally absent from clones. Portable summaries support the report links.",
+  "entries": [
+    {
+      "path": "cleanup.json",
+      "sha256": "5e701122d92c19c53f48afc6471f36243a9296846fec5f3ac15a9e2a2c81f150",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "format-verify.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "availability": "local capture only, intentionally ignored"
+    },
+    {
+      "path": "green.log",
+      "sha256": "b7307c2875becf1726e7d207fa55eae45ea53120a2dfa1c829e24c1534646d75",
+      "availability": "local capture only, intentionally ignored"
+    },
+    {
+      "path": "net10-auditfix-process.json",
+      "sha256": "ebcc00a74bb523fb496c89a8eabdf4bc5bb6f12df7b7018657d5f8b730347c15",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "original-evidence-preservation.json",
+      "sha256": "0b3bdaab324f638f9e753ae78fbac1ac63f9af74deb594fd30e4998266b9e3ec",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "publish-manifest.json",
+      "sha256": "97eb6d4479ce3acb7d7f4cd34c3191b10cbaf1527d534394e351d8b0a11bcbae",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "publish.log",
+      "sha256": "6cf20c7e371659a81faf08d54c7ebd015235f78e41eddd9f7a290dc7b1f73b25",
+      "availability": "local capture only, intentionally ignored"
+    },
+    {
+      "path": "published-proof.json",
+      "sha256": "37ece2927d66bdc2e6dd4e2b742c7aa411693aded9e4dfcbc600ff8c0e1ce372",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "published-proof.log",
+      "sha256": "320b5f5d148f3a8868c287d4a3ae1915254dceab3c06770931b136c9b9b43148",
+      "availability": "local capture only, intentionally ignored"
+    },
+    {
+      "path": "red.log",
+      "sha256": "170a5afca6bc0df13ce20c4d5d48ec604f06146cd069a056fa65c3261c59a733",
+      "availability": "local capture only, intentionally ignored"
+    },
+    {
+      "path": "source-digests.json",
+      "sha256": "898fba1cdf63412994a7a5f9e478a9d9d01dddf09792b8ed87d6cd75fa6b9952",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "test-counts.json",
+      "sha256": "ab394aa72b809d92e52a9b1a27012c4376dba6c4b7f62462d0510bf8a8d5717b",
+      "availability": "portable repository evidence"
+    }
+  ]
+}

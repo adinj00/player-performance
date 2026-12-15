@@ -4,12 +4,13 @@ The database runs in Docker Desktop. ASP.NET Core and Vite run as native Windows
 
 ## First setup
 
-Use Python 3.12, a .NET SDK that can target .NET 8, the Node version required by `frontend/package.json`, Docker Desktop in Linux container mode, and EF CLI `8.0.10`. The launcher uses the `postgres:18.7-trixie` image. You can check prerequisites before restoring.
+Use Python 3.12, the pinned .NET 10 SDK and local EF CLI `10.0.16`, the Node version required by `frontend/package.json`, and Docker Desktop in Linux container mode. Follow the [Windows SDK setup and recovery guide](dotnet-upgrade.md) to install and select the serviced host for the launcher and its children. The launcher uses the `postgres:18.7-trixie` image. You can check prerequisites before restoring.
 
 ```powershell
 python --version
 dotnet --version
-dotnet ef --version
+dotnet tool restore
+dotnet tool run dotnet-ef -- --version
 node --version
 npm.cmd --version
 docker context ls

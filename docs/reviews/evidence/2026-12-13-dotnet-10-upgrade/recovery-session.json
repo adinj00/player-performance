@@ -1,0 +1,22 @@
+{
+  "status": 200,
+  "session": {
+    "isAuthenticated": true,
+    "user": {
+      "id": "59679923-39ff-497f-acda-8dff9241ee67",
+      "email": "upgrade-admin@example.test",
+      "accountStatus": "ACTIVE",
+      "mustChangePassword": false,
+      "primaryRole": "ADMIN",
+      "permissions": {
+        "canVerifyReports": true,
+        "canImportData": true,
+        "canViewMedicalDetails": true
+      },
+      "teamScope": {
+        "type": "ALL_TEAMS",
+        "selectedTeamIds": []
+      }
+    }
+  }
+}

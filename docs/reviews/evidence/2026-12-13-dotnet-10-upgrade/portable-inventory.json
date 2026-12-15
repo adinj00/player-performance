@@ -1,0 +1,257 @@
+{
+  "sourceIndex": "index.json",
+  "sourceIndexSha256": "7745b121ff4c7a151ca1689b74d4bd16c0c34bbeb73c68d2a8bfa9d4385b6298",
+  "note": "The original index and captures are unchanged. Local captures are intentionally absent from clones. Portable summaries support the report links.",
+  "entries": [
+    {
+      "path": "artifact-digests.json",
+      "sha256": "4ff747d13002507dc129c69d8a2820f82c8a1081fb202267ae9da3a057ab5ca4",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "baseline-audit-reproduction.json",
+      "sha256": "7cd323b8a34dc6ade344842267af627588e42432011f36d2d787a6b14d1b2515",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "clean-build.log",
+      "sha256": "02ca7f2c170fbab5e072d58a40c71336f095cbabcbc5ea1ad69ca654cbc09fe2",
+      "availability": "local capture only, intentionally ignored"
+    },
+    {
+      "path": "clean-helper.log",
+      "sha256": "f10d66ae41432319c37429dcf6e67006c9a5610f327e850014d84dfe9d72c344",
+      "availability": "local capture only, intentionally ignored"
+    },
+    {
+      "path": "clean-python-resolution.log",
+      "sha256": "222dbe3baaa632b462108e8f3dbc883a67cf021ec16d5423459dc0dd43d00ffc",
+      "availability": "local capture only, intentionally ignored"
+    },
+    {
+      "path": "clean-sdk-info.txt",
+      "sha256": "27483dcfacdc15e38ad698c1916084de8aa7be5bdbce19b6f73277c09ee7b935",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "cleanup.json",
+      "sha256": "1a83578c4625c8533bfed714d8133c987fe99752e93badc34ca1ad38c60c625a",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "commands.json",
+      "sha256": "e1c673d40cb9e84dd145b8b76937eaa41de98a7acd36dc12f9aee1ed98f929ae",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "fixture.json",
+      "sha256": "04ae0706edcc7f980227ada2c03737379aa149156736c05d99cce6c8a8de85aa",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "frontend-build.log",
+      "sha256": "7d6df52986d839a9f0e47cbbdca9becf116384b479620c9bd94a473b8f2de4ec",
+      "availability": "local capture only, intentionally ignored"
+    },
+    {
+      "path": "frontend-format.log",
+      "sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283",
+      "availability": "local capture only, intentionally ignored"
+    },
+    {
+      "path": "frontend-lint.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "availability": "local capture only, intentionally ignored"
+    },
+    {
+      "path": "frontend-tests-repeat.log",
+      "sha256": "88c5f0a275943d7b8951fbe47eaf8b414774c216d52b99f21401b19a9ba89e1d",
+      "availability": "local capture only, intentionally ignored"
+    },
+    {
+      "path": "installer-results.json",
+      "sha256": "bce64cb87c0a559c01acc667a6156025d2f39917a73fd8c18f602c537842fe75",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "launcher-self-check.json",
+      "sha256": "8aac1f11da36f89172ef829154b968020f31e7208f3a80be188bee311066b0a4",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "net10-audit.txt",
+      "sha256": "30cdfc5b121e6c2d0c302bee061666e6b3892ea8a60211fb401768e562a89b3d",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "net10-browser.json",
+      "sha256": "d0cd232e6ae1b3fb9b37fe821c85efeacb62d3dd0ffb884769b9e8cbfc2d3b10",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "net10-final-build.log",
+      "sha256": "10d77edae09f16f54824870070282a51e50e914b54f94566102731d965ce486a",
+      "availability": "local capture only, intentionally ignored"
+    },
+    {
+      "path": "net10-final-format.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "availability": "local capture only, intentionally ignored"
+    },
+    {
+      "path": "net10-final-launch-settings.json",
+      "sha256": "fcadf4fa881a6a279abbece5a00c3d7f658502c860e745b30629b945634bdd10",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "net10-final-process.json",
+      "sha256": "4c3a2bdb7075e9fe8a73ef7392d408597a081c322acc35b0a6283e59579382fd",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "net10-final-tests.log",
+      "sha256": "66f95baa35e34e8880d1bb1826643b7a0acd1b806a7bfc386283adaa80742c57",
+      "availability": "local capture only, intentionally ignored"
+    },
+    {
+      "path": "net10-helper-audit.txt",
+      "sha256": "07d095c1d1de6c5bfd53c854127099cacce37630b04927088bf000e8cef98a1d",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "net10-helper-packages.json",
+      "sha256": "f23d33e294bc6ea1e35aafba7acf542d4f9489529f043acae417e7e62e67bf2d",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "net10-packages.json",
+      "sha256": "c035ea00e24c479b925960bd524474235f8c828ae7b76a22520364595a0d63b5",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "net8-history.jsonl",
+      "sha256": "23ca95111106868396d6f9db926cdfb2b56973383650d4e12e649423301308ed",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "net8-packages.json",
+      "sha256": "36ef13f58c7f4faab9cd00e502ab8c077b45c99fdfb1bc8a99b015e9d00421df",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "net8-schema.sql",
+      "sha256": "a365f6db1c32a5c1e803a2d9e02e365c93346f1432a0f48b9c743a0d558c7564",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "net9-build.log",
+      "sha256": "29241d846e14a6fa20268aa429bc5a4d7672ef455cae6c115411ef1594aa6d7f",
+      "availability": "local capture only, intentionally ignored"
+    },
+    {
+      "path": "net9-final-build.log",
+      "sha256": "6bf8a2bd35db7322aac2397e5e12587efb1b184bae6fbe12ba42e988de90d5b0",
+      "availability": "local capture only, intentionally ignored"
+    },
+    {
+      "path": "net9-final-helper.log",
+      "sha256": "47b7b0fc01dc10e22a81a00a1fc8c683b94407a917582e39fa051acd3302db07",
+      "availability": "local capture only, intentionally ignored"
+    },
+    {
+      "path": "net9-fixture.json",
+      "sha256": "29ebbe886e36849d3f6331edc9eb8171c39856734933f9974a228cad66196c9b",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "net9-helper-build.log",
+      "sha256": "30882442a9f8683094f70581527148f34f2d130b21604302126b2dbb0e588797",
+      "availability": "local capture only, intentionally ignored"
+    },
+    {
+      "path": "net9-packages.json",
+      "sha256": "dd077acae95cff8fff16ae103892ae470dcab08a69cfba3c9917edc02601ab3b",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "net9-tests-fixed.log",
+      "sha256": "25ef8c1fdb6a0739876b7de7ae7eb9c98ec5d4526e4914b1b1b310db83161d37",
+      "availability": "local capture only, intentionally ignored"
+    },
+    {
+      "path": "post-release-oracle.json",
+      "sha256": "c0c43d6ac971cf049190550804b7468666cd2e55b5c2fb8c3bbd504c2f5d5281",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "pre-release-oracle.json",
+      "sha256": "f043d3af52c59e6477577de80b3ef20da568d2ad8b5a80bb798970826f98e166",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "recovery-session.json",
+      "sha256": "ffb09f64a4883e22fd558c3ac7ffc9a67303d4027a140045cebbc041461e3770",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "recovery8-process.json",
+      "sha256": "cf63c0f8fd6c6dfa4a86e72e8dda2c1fc73ec3a9e1852abd674bfd4a791b04b4",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "restored8-launch-settings.json",
+      "sha256": "f077e78b870cdd5fb2afc9cba6e35a204c8f6924141be4e8580491bbf76be617",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "restored8-process.json",
+      "sha256": "76c5b3035e63ccef8e67e1db39e5d1940a1e1bd6e0e3cbfa268fcda5e7b60db6",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "retained-targets.json",
+      "sha256": "5e7e8ca138fa421540df041185b7d19e29423c704ac25bea5159794e47e2eda2",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "runtime-preflight-results.json",
+      "sha256": "15986f2c6beb4371065593f6b6b9199aae8d216d14c67ba0b525467e6bcc0c87",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "sdk-negative.log",
+      "sha256": "06ed7f07b95634733bf05c06776de132a75806b6484f5ffee802a229980781f8",
+      "availability": "local capture only, intentionally ignored"
+    },
+    {
+      "path": "sdk10-provenance.json",
+      "sha256": "184eddd007d1a646d7b220f80f3104f418eb680f3ca013bebc06c959d4521f9f",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "sdk9-provenance.json",
+      "sha256": "18d874f073cdfc3562daf1659c90821a0a7ad5372643c0adb097cc8d44d46c7f",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "security-browser-net10.json",
+      "sha256": "31a28b0163695b0ccec93ab8f35b4dbedc978dfb5a7de80b7bdeffd2c266dbad",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "security-browser-net8.json",
+      "sha256": "226cfc5ce3eb5ed3409fbd164da33c7ce928c51d0119525f8579e0e99b16e3be",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "skill-discovery.txt",
+      "sha256": "49c98a49ef49338ccb08abd2e913ec2a0fe7d7439dcd0d141df63e7b5a2b67c3",
+      "availability": "portable repository evidence"
+    },
+    {
+      "path": "test-counts.json",
+      "sha256": "5ec2a66bf362a4ee3aaa5aaf129c4423cae6bf4e81a8a9cced08bb16596c51bd",
+      "availability": "portable repository evidence"
+    }
+  ]
+}

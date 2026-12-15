@@ -1,6 +1,9 @@
 # Keep the vendored skill's upstream bytes stable for the Vercel Skills lock hash.
 /.agents/skills/ui-ux-pro-max/** text eol=lf
 /.agents/skills/ui-ux-pro-max.LICENSE text eol=lf
+# Migration skill hashes also cover the exact upstream LF bytes.
+/.agents/skills/migrate-dotnet8-to-dotnet9/** text eol=lf
+/.agents/skills/migrate-dotnet9-to-dotnet10/** text eol=lf
 # Upstream leaves indented blank lines in this source file.
 /.agents/skills/ui-ux-pro-max/scripts/design_system.py whitespace=-blank-at-eol
 
@@ -14,3 +17,8 @@
 /docs/reviews/evidence/2026-12-06-visual-refinement-proposal/proposal.md whitespace=cr-at-eol,-blank-at-eol
 /docs/reviews/evidence/2026-12-13-application-foundation-continuation/forms.cjs whitespace=cr-at-eol,-blank-at-eof
 /docs/reviews/evidence/2026-12-13-f5-verification/gate-test.log whitespace=cr-at-eol,-blank-at-eof
+
+# Preserve captured schema, regression output and deliberate Markdown line breaks.
+/docs/reviews/2026-12-15-chore-dotnet-10-upgrade.md whitespace=-blank-at-eol
+/docs/reviews/evidence/2026-12-13-dotnet-10-upgrade/net8-schema.sql whitespace=cr-at-eol,-blank-at-eof
+/docs/reviews/evidence/2026-12-15-dotnet-review-fixes/red.txt whitespace=cr-at-eol,-blank-at-eol

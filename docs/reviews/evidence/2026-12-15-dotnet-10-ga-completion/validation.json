@@ -1,0 +1,12 @@
+{
+  "activeDocumentationFiles": 9,
+  "portableLinksAndAnchorsChecked": 103,
+  "preservedFileCount": 78,
+  "specificationChange": "Status line only, byte equality of remaining content verified",
+  "feature23": "done, all GA boxes complete",
+  "feature9And11": "Unchanged and still in progress",
+  "realIndexUnchanged": true,
+  "stagingPathCount": 141,
+  "gitWhitespace": "PASS, staged candidate diff",
+  "upstreamSkillLf": "unchanged LF rules, no installation rerun"
+}

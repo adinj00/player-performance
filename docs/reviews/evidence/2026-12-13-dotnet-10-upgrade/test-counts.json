@@ -1,0 +1,152 @@
+{
+  "net8-tests": [
+    {
+      "file": "ThinkPad_DESKTOP-HSB4PPM_2026-12-13_22_18_22_net8.0.trx",
+      "counters": {
+        "total": "112",
+        "executed": "112",
+        "passed": "112",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "discovered": 112,
+      "project": "UnitTests",
+      "skipped": 0
+    },
+    {
+      "file": "ThinkPad_DESKTOP-HSB4PPM_2026-12-13_22_18_23_net8.0.trx",
+      "counters": {
+        "total": "78",
+        "executed": "77",
+        "passed": "77",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "discovered": 78,
+      "project": "IntegrationTests",
+      "skipped": 1
+    }
+  ],
+  "net9-tests-fixed": [
+    {
+      "file": "ThinkPad_DESKTOP-HSB4PPM_2026-12-13_22_35_59.trx",
+      "counters": {
+        "total": "112",
+        "executed": "112",
+        "passed": "112",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "discovered": 112,
+      "project": "UnitTests",
+      "skipped": 0
+    },
+    {
+      "file": "ThinkPad_DESKTOP-HSB4PPM_2026-12-13_22_35_59[1].trx",
+      "counters": {
+        "total": "78",
+        "executed": "77",
+        "passed": "77",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "discovered": 78,
+      "project": "IntegrationTests",
+      "skipped": 1
+    }
+  ],
+  "net10-final-tests": [
+    {
+      "file": "ThinkPad_DESKTOP-HSB4PPM_2026-12-13_22_59_02_net10.0.trx",
+      "counters": {
+        "total": "112",
+        "executed": "112",
+        "passed": "112",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "discovered": 112,
+      "project": "UnitTests",
+      "skipped": 0
+    },
+    {
+      "file": "ThinkPad_DESKTOP-HSB4PPM_2026-12-13_22_59_03_net10.0.trx",
+      "counters": {
+        "total": "138",
+        "executed": "136",
+        "passed": "136",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      },
+      "discovered": 138,
+      "project": "IntegrationTests",
+      "skipped": 2
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+.NET SDK:
+ Version:           10.0.405
+ Commit:            13555f31c6
+ Workload version:  10.0.400-manifests.66f4e42f
+ MSBuild version:   18.9.25+13555f31c
+
+Runtime Environment:
+ OS Name:     Windows
+ OS Version:  10.0.22631
+ OS Platform: Windows
+ RID:         win-x64
+ Base Path:   REPO_ROOT\.env.dotnet-upgrade\installer-check\.dotnet\sdk\10.0.405\
+
+.NET workloads installed:
+There are no installed workloads to display.
+Configured to use workload sets when installing new manifests.
+No workload sets are installed. Run "dotnet workload restore" to install a workload set.
+
+Host:
+  Version:      10.0.16
+  Architecture: x64
+  Commit:       70751fcf86
+
+.NET SDKs installed:
+  10.0.405 [REPO_ROOT\.env.dotnet-upgrade\installer-check\.dotnet\sdk]
+  10.0.405 [REPO_ROOT\.env.dotnet-upgrade\installer-check\.dotnet\sdk]
+
+.NET runtimes installed:
+  Microsoft.AspNetCore.App 10.0.16 [REPO_ROOT\.env.dotnet-upgrade\installer-check\.dotnet\shared\Microsoft.AspNetCore.App]
+  Microsoft.NETCore.App 10.0.16 [REPO_ROOT\.env.dotnet-upgrade\installer-check\.dotnet\shared\Microsoft.NETCore.App]
+  Microsoft.WindowsDesktop.App 10.0.16 [REPO_ROOT\.env.dotnet-upgrade\installer-check\.dotnet\shared\Microsoft.WindowsDesktop.App]
+
+Other architectures found:
+  x86   [C:\Program Files (x86)\dotnet]
+    registered at [HKLM\SOFTWARE\dotnet\Setup\InstalledVersions\x86\InstallLocation]
+
+Environment variables:
+  DOTNET_ROOT                              [REPO_ROOT\.env.dotnet-upgrade\installer-check\.dotnet]
+
+global.json file:
+  REPO_ROOT\.env.dotnet-upgrade\installer-check\global.json
+
+Learn more:
+  https://aka.ms/dotnet/info
+
+Download .NET:
+  https://aka.ms/dotnet/download

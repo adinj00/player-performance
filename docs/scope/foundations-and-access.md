@@ -50,6 +50,28 @@ The [spec 0003 build evidence](../reviews/evidence/2026-11-29-application-founda
 
 The authorized reset proved fresh persistent PostgreSQL startup on port 5433, credential recovery, explicit migrations, persistence, masked administrator bootstrap and the Chromium session request through Vite.
 
+<a id="23-net-10-lts-upgrade--in-progress--ga"></a>
+
+### 23. .NET 10 LTS upgrade · done · GA
+
+Move the backend, its tests and its PostgreSQL tooling to the supported .NET 10 stack before the wider verification campaign. Use the completed Feature 1 evidence to establish a fresh baseline for the existing data, API and staff workflows.
+
+**Done when:** all backend projects and tools use the approved .NET 10 stack, Windows setup resolves the intended serviced SDK, both migration skills reinstall reproducibly, and clean build, publish, regression, PostgreSQL and staff browser checks pass with no new failures. Record recovery evidence, independent review and the updated setup and servicing guide.
+
+- [x] Design it (spec): `/architect .NET 10 LTS upgrade` confirmed [spec 0005](../specs/0005-dotnet-10-lts-upgrade/index.md).
+- [x] Build it: `/develop .NET 10 LTS upgrade`
+  - [x] Capture the .NET 8 baseline, prove the narrow .NET 9 checkpoint and service the approved .NET 10 toolchain. Prove the PostgreSQL, API and Vite path and the shared runtimes executing the published API. Covers AC-1 to AC-3 and the first pass of AC-4 and AC-5.
+  - [x] Prove PostgreSQL and staff compatibility, including fixture preservation, backup and restore, local session continuity and recovery on .NET 8. Verify the proxy and configuration matrix. Covers AC-4 to AC-6 and the configuration checks in AC-8.
+  - [x] Make the two pinned Microsoft migration skills reproducible through the Windows installer and verify repeat restoration and discovery. Covers AC-7.
+- [x] Verify it: `/check verify .NET 10 LTS upgrade`
+- [x] Test it: `/test .NET 10 LTS upgrade`
+- [x] Review it (fresh model): `/check review .NET 10 LTS upgrade`
+- [x] Document it: `/document .NET 10 LTS upgrade`. See the [changelog](../../CHANGELOG.md), [Windows guide](../development/dotnet-upgrade.md#ga-completion-and-evidence) and [GA completion record](../reviews/2026-12-15-dotnet-10-ga-completion.md).
+
+Code in `backend/`, the root SDK and EF manifests, `scripts/`, and the Windows skill installer. The original [build and compatibility record](../reviews/2026-12-13-dotnet-10-upgrade-build.md) preserves the migration, recovery and inherited audit failure observations. The [focused audit fix addendum](../reviews/2026-12-14-statistics-audit-snapshot-fix.md) resolves the remaining AC-4 build dependency with affected checks and a refreshed publish. The owned original source and restored fixtures remain stopped and unchanged. The [Windows SDK guide](../development/dotnet-upgrade.md) covers setup, servicing and recovery.
+
+The focused fix is owned by [Feature 11](core-player-match-loop.md#11-audit-history--in-progress--ga). Its dependency on AC-4's audit data oracle is satisfied by the addendum. The original AC-5 browser and security observations remain valid; the inherited audit defect was not a separate AC-5 failure. All original migration evidence is preserved. Other compatibility evidence is unchanged. The [approved independent review](../reviews/2026-12-15-chore-dotnet-10-upgrade.md) closes all four findings using the [focused fixes](../reviews/2026-12-15-dotnet-review-fixes.md). Feature 23 has completed its GA workflow, including documentation. Wider Feature 9 and Feature 11 work remains open.
+
 ### 2. Staff authentication and sessions · existing · GA
 
 Club staff can sign in through secure cookie sessions, complete the required first password change, use protected routes, and sign out. Public registration and player accounts do not exist.

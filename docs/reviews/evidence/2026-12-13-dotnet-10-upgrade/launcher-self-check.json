@@ -1,0 +1,475 @@
+{
+  "overlap": [
+    {
+      "Project": "player-performance-pgtest-40abf5cb038a4e29b8e1af501288d266",
+      "EngineId": "32a65e59-ae8a-451a-95af-c75f8ca9012a",
+      "ContainerId": "4f0c03e1835e67844252f787993bc3bea23c578b0197835ffa59f0ac6a78a066",
+      "NetworkId": "d2b52a3821f32986fac6f84c07d477be66344c998efba0a0b6fcb6e27151bddd",
+      "Volume": "player-performance-pgtest-40abf5cb038a4e29b8e1af501288d266_postgres-data",
+      "Host": "127.0.0.1",
+      "Port": 61902,
+      "Database": "player_performance",
+      "User": "app_user",
+      "SystemIdentifier": "7718909405402992683",
+      "DatabaseOid": 16385
+    },
+    {
+      "Project": "player-performance-pgtest-5feaff771a6648bda3736e9fb90ebdd4",
+      "EngineId": "32a65e59-ae8a-451a-95af-c75f8ca9012a",
+      "ContainerId": "5acb239663a145518b73ae21ac6ca4d6339d88ea9da5d4e62a993a460c7076ca",
+      "NetworkId": "b7ffe0452912d3070568af6a412b7335b65fa962018fcf64939546b067b35080",
+      "Volume": "player-performance-pgtest-5feaff771a6648bda3736e9fb90ebdd4_postgres-data",
+      "Host": "127.0.0.1",
+      "Port": 61904,
+      "Database": "player_performance",
+      "User": "app_user",
+      "SystemIdentifier": "7718909454212067371",
+      "DatabaseOid": 16385
+    }
+  ],
+  "resumed_private_preparation": true,
+  "empty_startup_failed_without_schema_writes": true,
+  "target_rejections": {
+    "missing metadata": {
+      "ef": 1,
+      "api": 3762504530,
+      "test": 1
+    },
+    "wrong host": {
+      "ef": 1,
+      "api": 3762504530,
+      "test": 1
+    },
+    "wrong port": {
+      "ef": 1,
+      "api": 3762504530,
+      "test": 1
+    },
+    "wrong database": {
+      "ef": 1,
+      "api": 3762504530,
+      "test": 1
+    },
+    "wrong user": {
+      "ef": 1,
+      "api": 3762504530,
+      "test": 1
+    },
+    "duplicate alias": {
+      "ef": 1,
+      "api": 3762504530,
+      "test": 1
+    },
+    "multiple hosts": {
+      "ef": 1,
+      "api": 3762504530,
+      "test": 1
+    },
+    "wrong cluster identity": {
+      "ef": 1,
+      "api": 3762504530,
+      "test": 1
+    },
+    "wrong database OID": {
+      "ef": 1,
+      "api": 3762504530,
+      "test": 1
+    },
+    "client fallback": {
+      "ef": 1,
+      "api": 3762504530,
+      "test": 1
+    }
+  },
+  "raw_ef_override_rejected": true,
+  "negative_trials_schemas_unchanged": true,
+  "inherited_settings_rejected": true,
+  "clean_history": [
+    [
+      "20260709232300_AddIdentityFoundation",
+      "10.0.16"
+    ],
+    [
+      "20260710120000_InitialPersistenceBaseline",
+      "10.0.16"
+    ],
+    [
+      "20260710124807_AddStaffAccessProfiles",
+      "10.0.16"
+    ],
+    [
+      "20260710125149_AddStaffAccessProfileUserForeignKey",
+      "10.0.16"
+    ],
+    [
+      "20260710131639_AddSettingsSeasonsAndCompetitions",
+      "10.0.16"
+    ],
+    [
+      "20260710143906_AddTeamsSelections",
+      "10.0.16"
+    ],
+    [
+      "20260710152754_AddStaffUsersTeamScopeLifecycle",
+      "10.0.16"
+    ],
+    [
+      "20260711082629_RepairVenuesAndOpponentsSchema",
+      "10.0.16"
+    ],
+    [
+      "20260711120000_AddPlayersBackendFoundation",
+      "10.0.16"
+    ],
+    [
+      "20260711120001_AddPlayerTeamAssignments",
+      "10.0.16"
+    ],
+    [
+      "20260711153539_AddMatchesBackendFoundation",
+      "10.0.16"
+    ],
+    [
+      "20260711184101_AddMatchLineupAppearances",
+      "10.0.16"
+    ],
+    [
+      "20260711194432_AddMatchReportWorkflow",
+      "10.0.16"
+    ],
+    [
+      "20260711213433_AddManualMatchStatistics",
+      "10.0.16"
+    ],
+    [
+      "20260712220859_AddAuditBackendFoundation",
+      "10.0.16"
+    ],
+    [
+      "20260712232513_AddFileStorageAbstraction",
+      "10.0.16"
+    ],
+    [
+      "20260713063758_AddMediaBackendFoundation",
+      "10.0.16"
+    ],
+    [
+      "20260713071719_AddMediaLinksAndAssets",
+      "10.0.16"
+    ],
+    [
+      "20260715233148_AddImportWorkflowBackendFoundation",
+      "10.0.16"
+    ],
+    [
+      "20260716184020_AddImportPreviewMetadata",
+      "10.0.16"
+    ],
+    [
+      "20260716190749_AddTrainingGpsBackendFoundation",
+      "10.0.16"
+    ],
+    [
+      "20260717140512_AddMedicalAvailabilityBackend",
+      "10.0.16"
+    ]
+  ],
+  "provider_test": "Passed",
+  "legacy": {
+    "base_update": "fail: Microsoft.EntityFrameworkCore.Database.Command[20102]\n      Failed executing DbCommand (11ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      SELECT \"MigrationId\", \"ProductVersion\"\n      FROM \"__EFMigrationsHistory\"\n      ORDER BY \"MigrationId\";\nFailed executing DbCommand (11ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\nSELECT \"MigrationId\", \"ProductVersion\"\nFROM \"__EFMigrationsHistory\"\nORDER BY \"MigrationId\";\ninfo: Microsoft.EntityFrameworkCore.Migrations[20411]\n      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.\nAcquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.\ninfo: Microsoft.EntityFrameworkCore.Migrations[20402]\n      Applying migration '20260709232300_AddIdentityFoundation'.\nApplying migration '20260709232300_AddIdentityFoundation'.\ninfo: Microsoft.EntityFrameworkCore.Migrations[20402]\n      Applying migration '20260710120000_InitialPersistenceBaseline'.\nApplying migration '20260710120000_InitialPersistenceBaseline'.\nAcquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.\ninfo: Microsoft.EntityFrameworkCore.Migrations[20411]\n      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.\ninfo: Microsoft.EntityFrameworkCore.Migrations[20402]\n      Applying migration '20260710124807_AddStaffAccessProfiles'.\nApplying migration '20260710124807_AddStaffAccessProfiles'.\ninfo: Microsoft.EntityFrameworkCore.Migrations[20411]\n      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.\nAcquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.\ninfo: Microsoft.EntityFrameworkCore.Migrations[20402]\n      Applying migration '20260710125149_AddStaffAccessProfileUserForeignKey'.\nApplying migration '20260710125149_AddStaffAccessProfileUserForeignKey'.\nAcquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.\ninfo: Microsoft.EntityFrameworkCore.Migrations[20411]\n      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.\nApplying migration '20260710131639_AddSettingsSeasonsAndCompetitions'.\ninfo: Microsoft.EntityFrameworkCore.Migrations[20402]\n      Applying migration '20260710131639_AddSettingsSeasonsAndCompetitions'.\nAcquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.\ninfo: Microsoft.EntityFrameworkCore.Migrations[20411]\n      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.\ninfo: Microsoft.EntityFrameworkCore.Migrations[20402]\n      Applying migration '20260710143906_AddTeamsSelections'.\nApplying migration '20260710143906_AddTeamsSelections'.\nAcquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.\ninfo: Microsoft.EntityFrameworkCore.Migrations[20411]\n      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.\ninfo: Microsoft.EntityFrameworkCore.Migrations[20402]\n      Applying migration '20260710152754_AddStaffUsersTeamScopeLifecycle'.\nApplying migration '20260710152754_AddStaffUsersTeamScopeLifecycle'.\ninfo: Microsoft.EntityFrameworkCore.Migrations[20411]\n      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.\nAcquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.\nDone.",
+    "starting_history": [
+      [
+        "20260709232300_AddIdentityFoundation",
+        "10.0.16"
+      ],
+      [
+        "20260710120000_InitialPersistenceBaseline",
+        "10.0.16"
+      ],
+      [
+        "20260710124807_AddStaffAccessProfiles",
+        "10.0.16"
+      ],
+      [
+        "20260710125149_AddStaffAccessProfileUserForeignKey",
+        "10.0.16"
+      ],
+      [
+        "20260710131639_AddSettingsSeasonsAndCompetitions",
+        "10.0.16"
+      ],
+      [
+        "20260710143906_AddTeamsSelections",
+        "10.0.16"
+      ],
+      [
+        "20260710152754_AddStaffUsersTeamScopeLifecycle",
+        "10.0.16"
+      ],
+      [
+        "20260711110000_AddVenuesAndOpponents",
+        "8.0.10"
+      ]
+    ],
+    "final_history": [
+      [
+        "20260709232300_AddIdentityFoundation",
+        "10.0.16"
+      ],
+      [
+        "20260710120000_InitialPersistenceBaseline",
+        "10.0.16"
+      ],
+      [
+        "20260710124807_AddStaffAccessProfiles",
+        "10.0.16"
+      ],
+      [
+        "20260710125149_AddStaffAccessProfileUserForeignKey",
+        "10.0.16"
+      ],
+      [
+        "20260710131639_AddSettingsSeasonsAndCompetitions",
+        "10.0.16"
+      ],
+      [
+        "20260710143906_AddTeamsSelections",
+        "10.0.16"
+      ],
+      [
+        "20260710152754_AddStaffUsersTeamScopeLifecycle",
+        "10.0.16"
+      ],
+      [
+        "20260711082629_RepairVenuesAndOpponentsSchema",
+        "10.0.16"
+      ],
+      [
+        "20260711110000_AddVenuesAndOpponents",
+        "8.0.10"
+      ],
+      [
+        "20260711120000_AddPlayersBackendFoundation",
+        "10.0.16"
+      ],
+      [
+        "20260711120001_AddPlayerTeamAssignments",
+        "10.0.16"
+      ],
+      [
+        "20260711153539_AddMatchesBackendFoundation",
+        "10.0.16"
+      ],
+      [
+        "20260711184101_AddMatchLineupAppearances",
+        "10.0.16"
+      ],
+      [
+        "20260711194432_AddMatchReportWorkflow",
+        "10.0.16"
+      ],
+      [
+        "20260711213433_AddManualMatchStatistics",
+        "10.0.16"
+      ],
+      [
+        "20260712220859_AddAuditBackendFoundation",
+        "10.0.16"
+      ],
+      [
+        "20260712232513_AddFileStorageAbstraction",
+        "10.0.16"
+      ],
+      [
+        "20260713063758_AddMediaBackendFoundation",
+        "10.0.16"
+      ],
+      [
+        "20260713071719_AddMediaLinksAndAssets",
+        "10.0.16"
+      ],
+      [
+        "20260715233148_AddImportWorkflowBackendFoundation",
+        "10.0.16"
+      ],
+      [
+        "20260716184020_AddImportPreviewMetadata",
+        "10.0.16"
+      ],
+      [
+        "20260716190749_AddTrainingGpsBackendFoundation",
+        "10.0.16"
+      ],
+      [
+        "20260717140512_AddMedicalAvailabilityBackend",
+        "10.0.16"
+      ]
+    ],
+    "columns": [
+      [
+        "opponents",
+        "Id",
+        "uuid",
+        "NO",
+        null,
+        null
+      ],
+      [
+        "opponents",
+        "name",
+        "varchar",
+        "NO",
+        120,
+        null
+      ],
+      [
+        "opponents",
+        "normalized_name",
+        "varchar",
+        "NO",
+        120,
+        null
+      ],
+      [
+        "opponents",
+        "is_archived",
+        "bool",
+        "NO",
+        null,
+        "false"
+      ],
+      [
+        "opponents",
+        "created_at_utc",
+        "timestamptz",
+        "NO",
+        null,
+        null
+      ],
+      [
+        "opponents",
+        "updated_at_utc",
+        "timestamptz",
+        "NO",
+        null,
+        null
+      ],
+      [
+        "venues",
+        "Id",
+        "uuid",
+        "NO",
+        null,
+        null
+      ],
+      [
+        "venues",
+        "name",
+        "varchar",
+        "NO",
+        120,
+        null
+      ],
+      [
+        "venues",
+        "normalized_name",
+        "varchar",
+        "NO",
+        120,
+        null
+      ],
+      [
+        "venues",
+        "is_archived",
+        "bool",
+        "NO",
+        null,
+        "false"
+      ],
+      [
+        "venues",
+        "created_at_utc",
+        "timestamptz",
+        "NO",
+        null,
+        null
+      ],
+      [
+        "venues",
+        "updated_at_utc",
+        "timestamptz",
+        "NO",
+        null,
+        null
+      ]
+    ],
+    "constraints": [
+      [
+        "opponents",
+        "PK_opponents",
+        "PRIMARY KEY (\"Id\")"
+      ],
+      [
+        "venues",
+        "PK_venues",
+        "PRIMARY KEY (\"Id\")"
+      ]
+    ],
+    "indexes": [
+      [
+        "opponents",
+        "IX_opponents_normalized_name",
+        "CREATE UNIQUE INDEX \"IX_opponents_normalized_name\" ON public.opponents USING btree (normalized_name)"
+      ],
+      [
+        "opponents",
+        "PK_opponents",
+        "CREATE UNIQUE INDEX \"PK_opponents\" ON public.opponents USING btree (\"Id\")"
+      ],
+      [
+        "venues",
+        "IX_venues_normalized_name",
+        "CREATE UNIQUE INDEX \"IX_venues_normalized_name\" ON public.venues USING btree (normalized_name)"
+      ],
+      [
+        "venues",
+        "PK_venues",
+        "CREATE UNIQUE INDEX \"PK_venues\" ON public.venues USING btree (\"Id\")"
+      ]
+    ],
+    "repeat": "info: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      SELECT \"MigrationId\", \"ProductVersion\"\n      FROM \"__EFMigrationsHistory\"\n      ORDER BY \"MigrationId\";\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      SELECT 1\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (6ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      CREATE TABLE IF NOT EXISTS \"__EFMigrationsHistory\" (\n          \"MigrationId\" character varying(150) NOT NULL,\n          \"ProductVersion\" character varying(32) NOT NULL,\n          CONSTRAINT \"PK___EFMigrationsHistory\" PRIMARY KEY (\"MigrationId\")\n      );\ninfo: Microsoft.EntityFrameworkCore.Migrations[20411]\n      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.\nAcquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      LOCK TABLE \"__EFMigrationsHistory\" IN ACCESS EXCLUSIVE MODE\ninfo: Microsoft.EntityFrameworkCore.Database.Command[20101]\n      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']\n      SELECT \"MigrationId\", \"ProductVersion\"\n      FROM \"__EFMigrationsHistory\"\n      ORDER BY \"MigrationId\";\ninfo: Microsoft.EntityFrameworkCore.Migrations[20405]\n      No migrations were applied. The database is already up to date.\nNo migrations were applied. The database is already up to date.\nDone."
+  },
+  "cleanup_refusals": [
+    "missing receipt",
+    "ownership mismatch",
+    "foreign volume attachment",
+    "stopped and running foreign network attachments"
+  ],
+  "bootstrap_provider_rejections": [
+    "arguments",
+    "process environment",
+    "JSON",
+    "User Secrets",
+    "missing pipe"
+  ],
+  "bootstrap": "One user created through the pipe",
+  "bootstrap_access": "CSRF enforced, valid login, password change gate, ADMIN profile",
+  "health": {
+    "healthy": [
+      200,
+      200
+    ],
+    "outage": [
+      200,
+      503
+    ],
+    "recovered": [
+      200,
+      200
+    ]
+  },
+  "ordinary_relaunch": "Same administrator authenticated without bootstrap input",
+  "credentials": "Missing and bad inputs refused; both passwords rotated; original logins rejected",
+  "replacement": "Recovered interrupted replacement; new port and container; original database and history",
+  "cleanup_pending": []
+}

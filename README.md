@@ -1,5 +1,7 @@
 # Player Performance
 
+Start with the [Windows .NET 10 setup and recovery guide](docs/development/dotnet-upgrade.md) for the pinned SDK, local EF tool and migration skills.
+
 You can use the [Windows PostgreSQL Docker setup guide](docs/development/postgresql.md) to start the local database, apply migrations, run the native application, and verify disposable resources.
 
 ## Windows checkout for Claude skills

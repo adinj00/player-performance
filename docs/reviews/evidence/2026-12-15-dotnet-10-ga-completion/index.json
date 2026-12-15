@@ -1,0 +1,16 @@
+{
+  "backend-build.txt": "1bf305fa06e238aadb8e9d49d8d0fc08156199ea7c87e4c6e6024a14ea9d7e5a",
+  "backend-format.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "backend-tests.txt": "7c022abd34d1ec6605e9913aa8cf94c623b18424c704ca63dac9bd97904b0ea6",
+  "frontend-build.txt": "c6d58350aedbb02b95a5f7f95fa753e644eac88182b88424b2c3b06c104c2e04",
+  "frontend-format-check.txt": "ef86b32cb6559c65ac4488fee5dd5d4b68b643bb6b9b0f153a7bb2a14abf320b",
+  "frontend-lint.txt": "2e8ccabe0d1f1b2f4dedf7c377842a1246c33756f6cadfb513d322fdda7537b1",
+  "frontend-test.txt": "afa92efb117e5b6ede91aa8b678ec23f4d62b621f762330fe18230d02c7af51e",
+  "gitleaks.json": "54b6c3a2bb5ddddeef37cd2eb161c71955cd3f1c4330fee6e1c051e68921ce43",
+  "helper-build.txt": "258021f930c1af11739f219cf0891c2f2be3c3a5d54ad9a6fafa54d472ca5d05",
+  "preservation.json": "db002d95a4592852f6a1b862ff4fe21f8c3d1c70e94753b3afab10c54683331f",
+  "quality-gates.json": "71f098d2b482b4bf6879ce909f2e620e568c8b031132a2b9eca99bdcdae3d3f7",
+  "staging-paths.txt": "e2377e94606f096a7482e2a1bd284be923f2459bb91e091afd0deeaa355f624f",
+  "tooling-tests.txt": "ea60cf001d0083b9f1e6babb1a965ac2484a4f374f1f5b83db05b54e8b6fcad2",
+  "validation.json": "7bb16fcb4ffd0aced88c3ae7c56bd27881240464dfff7a4f308b353f0f30c3b9"
+}
