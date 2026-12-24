@@ -82,6 +82,12 @@ app.UseMiddleware<SecurityHeadersMiddleware>();
 if ((!app.Environment.IsDevelopment() && !app.Environment.IsEnvironment("Testing") && deployment.IsSplitOrigin) ||
     (app.Environment.IsEnvironment("Testing") && !string.IsNullOrWhiteSpace(builder.Configuration["PlayerPerformance:FrontendOrigin"])))
     app.UseCors(ApiCorsConstants.FrontendPolicyName);
+var signInClock = app.Services.GetRequiredService<SignInReceiptClock>();
+app.Use(async (context, next) =>
+{
+    StaffSessionCookieEvents.RecordSignInTime(context, signInClock);
+    await next(context);
+});
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseMiddleware<PasswordChangeRequiredMiddleware>();

@@ -1,5 +1,11 @@
 import { getCsrf } from "@/features/auth/api/auth-api";
-import { apiRequest } from "@/lib/api/api-client";
+import {
+  apiRequest,
+  isStaleCsrfRejection,
+  reportEndedSession,
+} from "@/lib/api/api-client";
+import { normalizeApiError } from "@/lib/api/api-errors";
+import { currentSessionIdentity, runInSession } from "@/lib/api/session-scope";
 import type {
   MediaCapabilities,
   MediaCategory,
@@ -79,47 +85,62 @@ export const mediaApi = {
     onProgress: (progress: number) => void,
     signal: AbortSignal,
   ) {
+    const identity = currentSessionIdentity();
     const csrf = await getCsrf();
-    return new Promise<MediaItem>((resolve, reject) => {
-      const body = new FormData();
-      body.append(
-        "metadata",
-        new Blob([JSON.stringify(metadata)], { type: "application/json" }),
-      );
-      body.append("file", file, file.name);
-      const request = new XMLHttpRequest();
-      request.open("POST", "/api/media/assets");
-      request.withCredentials = true;
-      request.setRequestHeader(csrf.headerName, csrf.token);
-      request.upload.onprogress = (event) => {
-        if (event.lengthComputable)
-          onProgress((event.loaded / event.total) * 100);
-      };
-      request.onerror = () =>
-        reject(new Error("Mrežna greška pri učitavanju fajla."));
-      request.onabort = () =>
-        reject(new DOMException("Upload je prekinut.", "AbortError"));
-      request.onload = () => {
-        if (request.status >= 200 && request.status < 300) {
-          resolve(JSON.parse(request.responseText) as MediaItem);
-          return;
-        }
-        try {
-          const problem = JSON.parse(request.responseText) as {
-            detail?: string;
-            title?: string;
-          };
-          reject(
-            new Error(
-              problem.detail ?? problem.title ?? "Fajl nije moguće učitati.",
-            ),
+    return runInSession(
+      (session) =>
+        new Promise<MediaItem>((resolve, reject) => {
+          const body = new FormData();
+          body.append(
+            "metadata",
+            new Blob([JSON.stringify(metadata)], { type: "application/json" }),
           );
-        } catch {
-          reject(new Error("Fajl nije moguće učitati."));
-        }
-      };
-      signal.addEventListener("abort", () => request.abort(), { once: true });
-      request.send(body);
-    });
+          body.append("file", file, file.name);
+          const request = new XMLHttpRequest();
+          request.open("POST", "/api/media/assets");
+          request.withCredentials = true;
+          request.setRequestHeader(csrf.headerName, csrf.token);
+          request.upload.onprogress = (event) => {
+            if (!session.aborted && event.lengthComputable)
+              onProgress((event.loaded / event.total) * 100);
+          };
+          request.onerror = () =>
+            reject(new Error("Mrežna greška pri učitavanju fajla."));
+          request.onabort = () =>
+            reject(new DOMException("Upload je prekinut.", "AbortError"));
+          request.onload = async () => {
+            if (session.aborted) return;
+            if (request.status >= 200 && request.status < 300) {
+              resolve(JSON.parse(request.responseText) as MediaItem);
+              return;
+            }
+            let problem: unknown;
+            try {
+              problem = JSON.parse(request.responseText);
+            } catch {
+              problem = null;
+            }
+            const error = normalizeApiError(
+              request.status,
+              problem,
+              "Fajl nije moguće učitati.",
+            );
+            if (
+              (await isStaleCsrfRejection(error, identity, session)) ||
+              session.aborted
+            )
+              return;
+            reportEndedSession(request.status);
+            reject(new Error(error.detail ?? error.title));
+          };
+          signal.addEventListener("abort", () => request.abort(), {
+            once: true,
+          });
+          session.addEventListener("abort", () => request.abort(), {
+            once: true,
+          });
+          request.send(body);
+        }),
+    );
   },
 };

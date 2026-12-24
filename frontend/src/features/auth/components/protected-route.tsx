@@ -6,6 +6,7 @@ import { ErrorState } from "@/components/common/error-state";
 import { LoadingState } from "@/components/common/loading-state";
 import { Button } from "@/components/ui/button";
 import { useSession } from "@/features/auth/hooks/use-session";
+import { lastSignedInAccountId } from "@/lib/api/session-scope";
 
 interface ProtectedRouteProps {
   children: ReactNode;
@@ -13,7 +14,7 @@ interface ProtectedRouteProps {
 
 export function ProtectedRoute({ children }: ProtectedRouteProps) {
   const location = useLocation();
-  const { isLoading, isAuthenticated, isError, refetchSession, user } =
+  const { isLoading, isAuthenticated, isError, refetchSession, session, user } =
     useSession();
 
   if (isLoading) {
@@ -43,7 +44,14 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
       <Navigate
         to={routePaths.signIn}
         replace
-        state={{ from: location.pathname + location.search + location.hash }}
+        state={
+          session?.signedOutByChoice
+            ? undefined
+            : {
+                from: location.pathname + location.search + location.hash,
+                account: lastSignedInAccountId(),
+              }
+        }
       />
     );
   }

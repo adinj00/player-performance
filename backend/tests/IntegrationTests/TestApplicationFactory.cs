@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Logging;
+using PlayerPerformance.Application.Auth;
 using PlayerPerformance.Domain.Users;
 using PlayerPerformance.Infrastructure.Identity;
 using PlayerPerformance.Infrastructure.Persistence;
@@ -52,6 +53,9 @@ public class TestApplicationFactory : WebApplicationFactory<Program>
                 services.RemoveAll<AppDbContext>();
                 services.AddDbContext<AppDbContext>(options =>
                     options.UseInMemoryDatabase(inMemoryDatabaseName));
+                services.RemoveAll<IStaffSessionStore>();
+                services.AddSingleton<InMemoryStaffSessionStore>();
+                services.AddSingleton<IStaffSessionStore>(provider => provider.GetRequiredService<InMemoryStaffSessionStore>());
             }
         });
     }

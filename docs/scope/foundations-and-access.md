@@ -72,18 +72,27 @@ Code in `backend/`, the root SDK and EF manifests, `scripts/`, and the Windows s
 
 The focused fix is owned by [Feature 11](core-player-match-loop.md#11-audit-history--in-progress--ga). Its dependency on AC-4's audit data oracle is satisfied by the addendum. The original AC-5 browser and security observations remain valid; the inherited audit defect was not a separate AC-5 failure. All original migration evidence is preserved. Other compatibility evidence is unchanged. The [approved independent review](../reviews/2026-12-15-chore-dotnet-10-upgrade.md) closes all four findings using the [focused fixes](../reviews/2026-12-15-dotnet-review-fixes.md). Feature 23 has completed its GA workflow, including documentation. Wider Feature 9 and Feature 11 work remains open.
 
-### 2. Staff authentication and sessions · existing · GA
+<a id="2-staff-authentication-and-sessions--existing--ga"></a>
+
+### 2. Staff authentication and sessions · done · GA
 
 Club staff can sign in through secure cookie sessions, complete the required first password change, use protected routes, and sign out. Public registration and player accounts do not exist.
 
 **Done when:** an active staff account can sign in, establish a protected session, change a required temporary password, and sign out with server owned authorization and CSRF protection.
 
-- [ ] Verify it: `/check verify staff authentication and sessions`
-- [ ] Test it: `/test staff authentication and sessions`
-- [ ] Review it: `/check review staff authentication and sessions`
-- [ ] Document it: `/document staff authentication and sessions`
+- [x] Design it (spec): `/architect ending a session so a late reply cannot restore it` confirmed [spec 0006](../specs/0006-server-side-session-records.md) after verification found that a [late cookie renewal](../reviews/2026-12-17-cross-account-mutation-fix.md#late-cookie-renewal-open) could restore an earlier account.
+- [x] Build it: `/develop staff authentication and sessions`. The migration ran, all seven disposable PostgreSQL tests passed with zero skips, and the Vite smoke check confirmed sign in, required password change, protected reload, and sign out with an ended database record.
+  - [x] Record each sign in: session table and store, browser cookie, check on every request, end on sign out (AC-1, AC-3 and AC-6).
+  - [x] Handle overlapping sign ins and password change: only the last received sign in stays live, and a password change keeps its session (AC-2, AC-5 and AC-14).
+  - [x] Hold expiry on the server: refuse expired sessions, renew in one step and clean up old records, proven on PostgreSQL (AC-4, AC-8 and AC-10 through AC-12).
+  - [x] Stop old work after signing in again as the same account: `sessionKey`, the CSRF binding and the browser change (AC-13).
+  - [x] Prove the release path: sign out failure, existing protections, the migration run through Vite and the [release note](../development/postgresql.md#staff-sessions-release-note) on signing in again and blocked rollback (AC-7, AC-9 and AC-15).
+- [x] Verify it: `/check verify staff authentication and sessions`. AC-1 through AC-15 passed after a fresh disposable PostgreSQL check confirmed the corrected foreign key from `staff_sessions.user_id` to `staff_users.Id`, cascade delete and the user index. The [GA evidence record](../reviews/2026-12-24-staff-auth-ga-completion.md#preserved-verification) links the original PostgreSQL and Edge captures.
+- [x] Test it (`/test staff authentication and sessions`). All 119 frontend tests and 270 .NET tests passed. The separate disposable PostgreSQL run passed seven tests, and the later focused run passed nine after adding the expiry and account checks. Both ran with zero skips. Frontend regressions cover browser Back and a fresh app mount (AC-13), and retry after a sign in security check fails (AC-14). [Test results](../reviews/2026-12-24-staff-auth-ga-completion.md#preserved-verification)
+- [x] Review it: `/check review staff authentication and sessions`. The [December 16 Major findings](../reviews/2026-12-16-staff-auth-session-fixes.md) and the December 24 Major are closed. The [final verdict](../reviews/2026-12-24-chore-staff-auth-verification.md#reconciliation-december-24-2026) is **Approve with nits**. The [closeout](../reviews/2026-12-24-staff-auth-ga-completion.md#deferred-findings) resolves the evidence finding and records six deferred Minors and four deferred Nits, including the rate limit still due before release.
+- [x] Document it: `/document staff authentication and sessions`. See the [changelog](../../CHANGELOG.md#unreleased) and [staff sessions release note](../development/postgresql.md#staff-sessions-release-note).
 
-Legacy specs Units 14 to 20 · code in `backend/src/Api/Endpoints/Auth/` and `frontend/src/features/auth/`
+[Spec 0006](../specs/0006-server-side-session-records.md) · legacy specs Units 14 to 20 · code in `backend/src/Api/Endpoints/Auth/` and `frontend/src/features/auth/`
 
 ### 3. Staff access and account administration · in-progress · GA
 

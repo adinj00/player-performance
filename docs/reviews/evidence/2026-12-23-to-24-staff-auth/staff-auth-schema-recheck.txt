@@ -1,0 +1,26 @@
+Staff authentication and sessions, Feature 2, spec 0006
+Verdict: PASS. The schema correction resolves the earlier mismatch.
+
+EF Core maps ApplicationUser to staff_users. AddStaffSessions declares staff_users.Id as the principal column, with cascade delete.
+python scripts/postgres.py migrate --receipt <disposable receipt>: exit 0, applied 20261223220901_AddStaffSessions.
+python scripts/postgres.py sql --receipt <disposable receipt>: exit 0.
+
+SELECT EXISTS (
+  SELECT 1 FROM "__EFMigrationsHistory"
+  WHERE "MigrationId" = '20261223220901_AddStaffSessions'
+) AS migration_applied;
+SELECT conname, pg_get_constraintdef(oid) AS definition,
+       confrelid = 'public.staff_users'::regclass AND confdeltype = 'c' AS target_and_cascade_match
+FROM pg_constraint
+WHERE conrelid = 'public.staff_sessions'::regclass AND contype = 'f';
+SELECT EXISTS (
+  SELECT 1 FROM pg_indexes
+  WHERE schemaname = 'public' AND tablename = 'staff_sessions'
+    AND indexname = 'IX_staff_sessions_user_id' AND indexdef LIKE '%(user_id)'
+) AS user_id_index_exists;
+
+Migration applied: true.
+FK_staff_sessions_staff_users_user_id: FOREIGN KEY (user_id) REFERENCES staff_users("Id") ON DELETE CASCADE. Target and cascade match: true.
+User index exists: true.
+
+The correction changes only the table name in the spec. AC-1 through AC-15 carry forward from staff-auth-verification.log. The browser and test suites were not rerun.

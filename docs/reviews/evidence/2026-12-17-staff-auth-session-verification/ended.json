@@ -1,0 +1,64 @@
+[
+  {
+    "id": "ended.cached-page-navigation",
+    "result": "OBSERVED",
+    "observed": {
+      "url": "/availability",
+      "requests": []
+    }
+  },
+  {
+    "id": "ended.first-request-reaches-sign-in",
+    "result": "PASS",
+    "observed": {
+      "url": "/sign-in",
+      "requests": [
+        "200 /src/features/matches/api/matches-api.ts",
+        "200 /src/features/imports/api/imports-api.ts",
+        "401 /api/matches",
+        "401 /api/settings/teams",
+        "401 /api/settings/competitions",
+        "401 /api/settings/seasons",
+        "401 /api/settings/opponents",
+        "200 /api/auth/session",
+        "200 /api/auth/session",
+        "200 /api/auth/session",
+        "200 /api/auth/session",
+        "200 /api/auth/session",
+        "200 /api/auth/csrf",
+        "200 /api/auth/login",
+        "200 /api/auth/session",
+        "200 /api/auth/session",
+        "200 /api/settings/teams",
+        "200 /api/settings/opponents",
+        "200 /api/settings/seasons",
+        "200 /api/settings/competitions",
+        "200 /api/matches",
+        "200 /api/settings/teams"
+      ]
+    }
+  },
+  {
+    "id": "ended.same-user-returns",
+    "result": "PASS",
+    "observed": {
+      "url": "/matches"
+    }
+  },
+  {
+    "id": "limit.url.viewer-api-denied",
+    "result": "PASS",
+    "observed": {
+      "/api/player-availability": {
+        "status": 403,
+        "carriesName": false,
+        "carriesDiagnosis": false
+      },
+      "/api/medical/injuries": {
+        "status": 403,
+        "carriesName": false,
+        "carriesDiagnosis": false
+      }
+    }
+  }
+]

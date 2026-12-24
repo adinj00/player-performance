@@ -20,6 +20,10 @@ export function getSignInErrorMessage(error: unknown): string {
 
 export function getChangePasswordErrorMessage(error: unknown): string {
   if (isApiError(error)) {
+    if (error.code === "password_unchanged") {
+      return "Nova lozinka mora se razlikovati od trenutne.";
+    }
+
     if (error.code === "password_validation_failed") {
       return "Nova lozinka ne ispunjava sigurnosna pravila sistema.";
     }

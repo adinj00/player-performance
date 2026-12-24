@@ -4,7 +4,7 @@ import { Navigate, useLocation } from "react-router-dom";
 import { routePaths } from "@/app/route-paths";
 import { LoadingState } from "@/components/common/loading-state";
 import { useSession } from "@/features/auth/hooks/use-session";
-import { resolveSafeReturnPath } from "@/features/auth/route-decisions";
+import { resolveReturnPath } from "@/features/auth/route-decisions";
 
 interface PublicAuthRouteProps {
   children: ReactNode;
@@ -24,7 +24,7 @@ export function PublicAuthRoute({ children }: PublicAuthRouteProps) {
         to={
           user?.mustChangePassword
             ? routePaths.changePassword
-            : resolveSafeReturnPath(location.state?.from)
+            : resolveReturnPath(location.state, user?.id)
         }
         replace
       />

@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Mvc;
 using PlayerPerformance.Api.Authentication;
@@ -13,10 +14,13 @@ internal static class AuthEndpoints
     {
         var group = endpoints.MapGroup("/api/auth").WithTags("Auth");
 
-        group.MapGet("/csrf", (HttpContext httpContext, IAntiforgery antiforgery) =>
+        group.MapGet("/csrf", (HttpContext httpContext, IAntiforgery antiforgery, StaffBrowserCookies browserCookies) =>
             {
+                browserCookies.EnsureCookie(httpContext);
                 var tokens = antiforgery.GetAndStoreTokens(httpContext);
-                return TypedResults.Ok(new CsrfTokenResponse(ApiAntiforgeryConstants.HeaderName, tokens.RequestToken));
+                var userId = httpContext.User.FindFirstValue(ClaimTypes.NameIdentifier);
+                return TypedResults.Ok(new CsrfTokenResponse(ApiAntiforgeryConstants.HeaderName, tokens.RequestToken,
+                    userId, StaffSessionCookieEvents.GetSessionKey(httpContext)));
             })
             .AllowAnonymous();
 
@@ -40,10 +44,15 @@ internal static class AuthEndpoints
     }
 
     private static async Task<IResult> GetSessionAsync(
+        HttpContext httpContext,
+        StaffBrowserCookies browserCookies,
         IAuthenticationService authenticationService,
         CancellationToken cancellationToken)
     {
-        return TypedResults.Ok(await authenticationService.GetCurrentSessionAsync(cancellationToken));
+        httpContext.Response.Headers.CacheControl = "no-store";
+        var session = await authenticationService.GetCurrentSessionAsync(cancellationToken);
+        browserCookies.EnsureCookie(httpContext);
+        return TypedResults.Ok(WithSessionKey(session, httpContext));
     }
 
     private static async Task<IResult> LoginAsync(
@@ -59,9 +68,14 @@ internal static class AuthEndpoints
             return antiforgeryFailure;
         }
 
+        if (!StaffBrowserCookies.IsRecognized(StaffBrowserCookies.ReadIds(httpContext)))
+        {
+            return ToProblem(AuthenticationErrors.BrowserUnrecognized, httpContext);
+        }
+
         var result = await authenticationService.LoginAsync(request, cancellationToken);
         return result.IsSuccess
-            ? TypedResults.Ok(result.Value)
+            ? TypedResults.Ok(WithSessionKey(result.Value, httpContext))
             : ToProblem(result.Error, httpContext);
     }
 
@@ -80,7 +94,7 @@ internal static class AuthEndpoints
 
         var result = await authenticationService.ChangePasswordAsync(request, cancellationToken);
         return result.IsSuccess
-            ? TypedResults.Ok(result.Value)
+            ? TypedResults.Ok(WithSessionKey(result.Value, httpContext))
             : ToProblem(result.Error, httpContext);
     }
 
@@ -106,7 +120,8 @@ internal static class AuthEndpoints
         {
             "invalid_credentials" => StatusCodes.Status401Unauthorized,
             "account_unavailable" => StatusCodes.Status403Forbidden,
-            "invalid_request" or "password_confirmation_mismatch" => StatusCodes.Status400BadRequest,
+            "invalid_request" or "password_confirmation_mismatch" or "browser_unrecognized" => StatusCodes.Status400BadRequest,
+            "sign_in_superseded" => StatusCodes.Status409Conflict,
             _ => StatusCodes.Status422UnprocessableEntity
         };
 
@@ -119,5 +134,8 @@ internal static class AuthEndpoints
         });
     }
 
-    private sealed record CsrfTokenResponse(string CsrfTokenHeaderName, string? RequestToken);
+    private static SessionResponse WithSessionKey(SessionResponse session, HttpContext context) =>
+        session.IsAuthenticated ? session with { SessionKey = StaffSessionCookieEvents.GetSessionKey(context) } : session;
+
+    private sealed record CsrfTokenResponse(string CsrfTokenHeaderName, string? RequestToken, string? UserId, string? SessionKey);
 }

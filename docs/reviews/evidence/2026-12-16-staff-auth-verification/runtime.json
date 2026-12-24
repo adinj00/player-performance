@@ -1,0 +1,31 @@
+{
+  "backendBuild": {
+    "exit": 0,
+    "warnings": 0
+  },
+  "guardedMigration": {
+    "exit": 0
+  },
+  "emptyStaffCounts": [
+    [
+      0
+    ],
+    [
+      0
+    ]
+  ],
+  "apiReadiness": 200,
+  "viteReadiness": 200,
+  "bootstrapStaffCounts": [
+    [
+      1
+    ],
+    [
+      1
+    ]
+  ],
+  "browserHarnessExit": 0,
+  "logsExcludePlaintextTestPasswords": true,
+  "apiUnhandledExceptions": 0,
+  "viteProxyErrors": 0
+}

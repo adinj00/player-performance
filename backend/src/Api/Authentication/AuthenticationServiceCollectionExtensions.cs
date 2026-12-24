@@ -2,7 +2,6 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Options;
 
 namespace PlayerPerformance.Api.Authentication;
 
@@ -15,6 +14,11 @@ internal static class AuthenticationServiceCollectionExtensions
         var useRelaxedSecurePolicy = environment.IsDevelopment() || environment.IsEnvironment("Testing");
 
         services.AddHttpContextAccessor();
+        services.AddSingleton<StaffBrowserCookies>();
+        services.AddSingleton<SignInReceiptClock>();
+        services.AddSingleton<IAntiforgeryAdditionalDataProvider, StaffSessionAntiforgeryDataProvider>();
+        services.AddOptions<CookieAuthenticationOptions>(IdentityConstants.ApplicationScheme)
+            .Configure<TimeProvider>((options, clock) => options.TimeProvider = clock);
 
         services
             .AddAuthentication(options =>
@@ -46,7 +50,11 @@ internal static class AuthenticationServiceCollectionExtensions
                         context.HttpContext,
                         StatusCodes.Status403Forbidden,
                         "Forbidden",
-                        "You do not have permission to access this resource.")
+                        "You do not have permission to access this resource."),
+                    OnCheckSlidingExpiration = StaffSessionCookieEvents.CheckSlidingExpirationAsync,
+                    OnValidatePrincipal = StaffSessionCookieEvents.ValidatePrincipalAsync,
+                    OnSigningIn = StaffSessionCookieEvents.SigningInAsync,
+                    OnSigningOut = StaffSessionCookieEvents.SigningOutAsync
                 };
             });
 
@@ -62,8 +70,6 @@ internal static class AuthenticationServiceCollectionExtensions
                 : CookieSecurePolicy.Always;
             options.Cookie.IsEssential = true;
         });
-
-        services.AddSingleton<IConfigureOptions<SecurityStampValidatorOptions>, ConfigureSecurityStampValidatorOptions>();
 
         return services;
     }
@@ -93,13 +99,5 @@ internal static class AuthenticationServiceCollectionExtensions
                 Detail = detail
             }
         });
-    }
-
-    private sealed class ConfigureSecurityStampValidatorOptions : IConfigureOptions<SecurityStampValidatorOptions>
-    {
-        public void Configure(SecurityStampValidatorOptions options)
-        {
-            options.ValidationInterval = TimeSpan.FromMinutes(5);
-        }
     }
 }

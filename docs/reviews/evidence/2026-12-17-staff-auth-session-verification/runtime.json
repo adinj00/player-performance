@@ -1,0 +1,36 @@
+{
+  "head": "6bb415b7d9be95ec78b871de3c72d9ae857396fd",
+  "trackedDiffSha256": "f6937cb4248a975978eb93f1f08a5607bbce619d15a54a054e43bd83b26fd7be",
+  "backendBuild": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "database": "guarded disposable PostgreSQL, empty before bootstrap (0 staff, 0 access profiles)",
+  "api": "Development, http://localhost:5051",
+  "frontend": "Vite, http://localhost:5173",
+  "browser": "Playwright 1.66 alpha, headless Chromium 1255",
+  "rateLimitsRaisedForRun": {
+    "AuthSensitivePermitLimit": 500,
+    "TokenSetupPermitLimit": 500
+  },
+  "apiLog": {
+    "unhandledExceptions": 0,
+    "failEntries": 0,
+    "plaintextTestPasswords": 0
+  },
+  "viteProxyErrors": "12 ECONNREFUSED lines while the API was stopped or starting between runs",
+  "actorOfSavedRevisions": [
+    {
+      "revision": 1,
+      "note": "biljeska-late-save-response",
+      "recordedBy": "medic@verify.test",
+      "composedBy": "medic@verify.test"
+    },
+    {
+      "revision": 2,
+      "note": "biljeska-write-waiting-for-csrf",
+      "recordedBy": "medic2@verify.test",
+      "composedBy": "medic@verify.test"
+    }
+  ]
+}

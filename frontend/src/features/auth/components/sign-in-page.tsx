@@ -16,7 +16,7 @@ import { getSignInErrorMessage } from "@/features/auth/auth-error-messages";
 import { AuthPageShell } from "@/features/auth/components/auth-page-shell";
 import { PasswordInput } from "@/features/auth/components/password-input";
 import { useLogin } from "@/features/auth/hooks/use-auth-mutations";
-import { resolveSafeReturnPath } from "@/features/auth/route-decisions";
+import { resolveReturnPath } from "@/features/auth/route-decisions";
 
 const signInSchema = z.object({
   email: z
@@ -52,7 +52,7 @@ export function SignInPage() {
       navigate(
         session.user?.mustChangePassword
           ? routePaths.changePassword
-          : resolveSafeReturnPath(location.state?.from),
+          : resolveReturnPath(location.state, session.user?.id),
         { replace: true },
       );
     } catch (error) {

@@ -1,4 +1,11 @@
 import { ApiError, normalizeApiError } from "./api-errors";
+import {
+  currentSessionIdentity,
+  discardSessionWork,
+  isSameSession,
+  runInSession,
+  type StaffSessionIdentity,
+} from "./session-scope";
 
 export interface ApiRequestOptions extends Omit<
   RequestInit,
@@ -7,6 +14,58 @@ export interface ApiRequestOptions extends Omit<
   body?: BodyInit | null;
   credentials?: RequestCredentials;
   json?: unknown;
+  /** False only for the session read, which is how an account change is learned. */
+  sessionBound?: boolean;
+}
+
+export const sessionEndedEvent = "auth:session-ended";
+
+/**
+ * A 401 means the cookie session is gone, except for a rejected sign in.
+ * A denied request is a 403 and keeps the session.
+ */
+export function reportEndedSession(status: number, code?: string | null) {
+  if (
+    status === 401 &&
+    code !== "invalid_credentials" &&
+    typeof window !== "undefined"
+  ) {
+    window.dispatchEvent(new Event(sessionEndedEvent));
+  }
+}
+
+export async function isStaleCsrfRejection(
+  error: ApiError,
+  expected: StaffSessionIdentity | null | undefined,
+  signal: AbortSignal,
+) {
+  if (
+    !expected ||
+    error.status !== 400 ||
+    error.title !== "Invalid CSRF token"
+  ) {
+    return false;
+  }
+
+  // The cookie can change after the token check and before the write arrives.
+  // Recheck the session before showing a CSRF error from that write.
+  try {
+    const session = await send<{
+      user: { id: string } | null;
+      sessionKey: string | null;
+    }>("/api/auth/session", { signal });
+    const actual = session.user
+      ? { accountId: session.user.id, sessionKey: session.sessionKey }
+      : null;
+    if (signal.aborted) return true;
+    if (!isSameSession(expected, actual)) {
+      reportEndedSession(401);
+      return true;
+    }
+  } catch {
+    return signal.aborted;
+  }
+  return false;
 }
 
 function hasJsonContentType(headers: Headers): boolean {
@@ -65,10 +124,28 @@ function resolveBody(
   return options.body;
 }
 
-export async function apiRequest<TResponse>(
+export function apiRequest<TResponse>(
   path: string,
-  options: ApiRequestOptions = {},
+  { sessionBound = true, ...options }: ApiRequestOptions = {},
 ): Promise<TResponse> {
+  if (!sessionBound) return send<TResponse>(path, options);
+
+  return runInSession((session) =>
+    send<TResponse>(path, {
+      ...options,
+      // Cancelling also stops a late reply from storing a renewed cookie.
+      signal: options.signal
+        ? AbortSignal.any([options.signal, session])
+        : session,
+    }),
+  );
+}
+
+async function send<TResponse>(
+  path: string,
+  options: ApiRequestOptions,
+): Promise<TResponse> {
+  const identity = currentSessionIdentity();
   const headers = createHeaders(options.headers);
   const body = resolveBody(options, headers);
 
@@ -85,10 +162,26 @@ export async function apiRequest<TResponse>(
     const error = normalizeApiError(response.status, responseBody);
 
     if (
-      error.code === "password_change_required" &&
-      typeof window !== "undefined"
+      options.signal &&
+      !options.signal.aborted &&
+      path !== "/api/auth/login" &&
+      options.method &&
+      options.method !== "GET" &&
+      (await isStaleCsrfRejection(error, identity, options.signal))
     ) {
-      window.dispatchEvent(new Event("auth:password-change-required"));
+      return discardSessionWork();
+    }
+
+    // A reply that outlived its account says nothing about the current one.
+    if (!options.signal?.aborted) {
+      if (
+        error.code === "password_change_required" &&
+        typeof window !== "undefined"
+      ) {
+        window.dispatchEvent(new Event("auth:password-change-required"));
+      }
+
+      reportEndedSession(response.status, error.code);
     }
 
     throw error;

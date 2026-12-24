@@ -43,6 +43,7 @@ For local database updates, run `python scripts/postgres.py migrate` from the re
 - Define infrastructure abstractions in Application, then implement them in Infrastructure.
 - Keep EF Core configuration and migrations under `src/Infrastructure/Persistence/`.
 - Use ProblemDetails responses, server side authorization, CSRF checks for unsafe cookie authenticated requests, and audit records for important mutations.
+- Staff cookies require a live server session record. Use the disposable PostgreSQL test command to verify session renewal, ending and cleanup under concurrency. [Session contract](../docs/specs/0006-server-side-session-records.md)
 - Put domain and application coverage in `tests/UnitTests/`. Put host, authorization, persistence boundary, and endpoint coverage in `tests/IntegrationTests/`.
 
 ## Gotchas

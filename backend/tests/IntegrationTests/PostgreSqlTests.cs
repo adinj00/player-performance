@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.DependencyInjection;
 using PlayerPerformance.Domain.Settings;
 using PlayerPerformance.Infrastructure.Persistence;
@@ -15,12 +17,26 @@ public sealed class PostgreSqlFactAttribute : FactAttribute
     }
 }
 
-public sealed class PostgreSqlApplicationFactory : TestApplicationFactory
+public sealed class PostgreSqlApplicationFactory(TimeProvider? clock = null, DbCommandInterceptor? interceptor = null) : TestApplicationFactory
 {
     protected override string DatabaseConnection => Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection")
         ?? throw new InvalidOperationException("Missing PostgreSQL test connection.");
     protected override string PostgresTargetFile => Environment.GetEnvironmentVariable("PLAYER_PERFORMANCE_POSTGRES_TARGET_FILE")
         ?? throw new InvalidOperationException("Missing PostgreSQL test target.");
+
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
+    {
+        base.ConfigureWebHost(builder);
+        if (clock is not null)
+        {
+            builder.ConfigureServices(services => services.AddSingleton(clock));
+        }
+        if (interceptor is not null)
+        {
+            builder.ConfigureServices(services =>
+                services.AddDbContext<AppDbContext>(options => options.AddInterceptors(interceptor)));
+        }
+    }
 }
 
 public sealed class PostgreSqlTests
@@ -93,7 +109,7 @@ public sealed class PostgreSqlTests
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
         Assert.Equal("Npgsql.EntityFrameworkCore.PostgreSQL", db.Database.ProviderName);
         var migrations = db.Database.GetMigrations().ToArray();
-        Assert.Equal(22, migrations.Length);
+        Assert.Contains(migrations, migration => migration.EndsWith("_AddStaffSessions", StringComparison.Ordinal));
         Assert.Equal(migrations, (await db.Database.GetAppliedMigrationsAsync()).ToArray());
         Assert.Empty(await db.Database.GetPendingMigrationsAsync());
         var id = Guid.NewGuid();

@@ -11,10 +11,7 @@ public sealed class AuthEndpointsTests : IClassFixture<IdentityTestApplicationFa
     public AuthEndpointsTests(IdentityTestApplicationFactory factory)
     {
         _factory = factory;
-        _client = factory.CreateClient(new WebApplicationFactoryClientOptions
-        {
-            BaseAddress = new Uri("https://localhost")
-        });
+        _client = CreateHttpsClient(factory);
     }
 
     [Fact]
@@ -66,6 +63,26 @@ public sealed class AuthEndpointsTests : IClassFixture<IdentityTestApplicationFa
         Assert.NotNull(problemDetails);
         Assert.Equal((int)HttpStatusCode.Unauthorized, problemDetails!.Status);
         Assert.Equal("Unauthorized", problemDetails.Title);
+    }
+
+    [Fact]
+    public async Task PostLogout_ShouldPreserveProtectedAccess_WhenCsrfHeaderIsMissing()
+    {
+        const string email = "logout-csrf@example.com";
+        const string password = "Temporary!Pass123";
+        await using var factory = new IdentityTestApplicationFactory();
+        using var client = CreateHttpsClient(factory);
+        await factory.CreateUserAsync(email, password);
+        var csrfToken = await GetCsrfTokenAsync(client);
+        using var login = await PostJsonAsync("/api/auth/login", csrfToken, new { email, password }, client);
+        Assert.Equal(HttpStatusCode.OK, login.StatusCode);
+        await GetCsrfTokenAsync(client);
+
+        using var logout = await client.PostAsync("/api/auth/logout", content: null);
+
+        await AssertCsrfRejectionAsync(logout);
+        using var protectedResponse = await client.GetAsync("/_test/protected");
+        Assert.Equal(HttpStatusCode.NoContent, protectedResponse.StatusCode);
     }
 
     [Fact]
@@ -229,6 +246,42 @@ public sealed class AuthEndpointsTests : IClassFixture<IdentityTestApplicationFa
         Assert.True(payload.RootElement.GetProperty("user").GetProperty("mustChangePassword").GetBoolean());
     }
 
+    [Theory]
+    [InlineData(null)]
+    [InlineData("invalid-token")]
+    public async Task PostChangePassword_ShouldPreserveRequiredChange_WhenCsrfHeaderIsMissingOrInvalid(string? header)
+    {
+        const string email = "password-change-csrf@example.com";
+        const string password = "Temporary!Pass123";
+        await using var factory = new IdentityTestApplicationFactory();
+        using var client = CreateHttpsClient(factory);
+        var user = await factory.CreateUserAsync(email, password, requiresPasswordChange: true);
+        var csrfToken = await GetCsrfTokenAsync(client);
+        using var login = await PostJsonAsync("/api/auth/login", csrfToken, new { email, password }, client);
+        Assert.Equal(HttpStatusCode.OK, login.StatusCode);
+        csrfToken = await GetCsrfTokenAsync(client);
+        var passwordChange = new
+        {
+            currentPassword = password,
+            newPassword = "Replacement!Pass123",
+            confirmPassword = "Replacement!Pass123"
+        };
+
+        using var rejected = await PostJsonAsync("/api/auth/change-password", header, passwordChange, client);
+
+        await AssertCsrfRejectionAsync(rejected);
+        using var session = await client.GetAsync("/api/auth/session");
+        Assert.Equal(HttpStatusCode.OK, session.StatusCode);
+        using var payload = await JsonDocument.ParseAsync(await session.Content.ReadAsStreamAsync());
+        Assert.True(payload.RootElement.GetProperty("isAuthenticated").GetBoolean());
+        var sessionUser = payload.RootElement.GetProperty("user");
+        Assert.Equal(user.Id, sessionUser.GetProperty("id").GetGuid());
+        Assert.True(sessionUser.GetProperty("mustChangePassword").GetBoolean());
+
+        using var accepted = await PostJsonAsync("/api/auth/change-password", csrfToken, passwordChange, client);
+        Assert.Equal(HttpStatusCode.OK, accepted.StatusCode);
+    }
+
     private readonly TestApplicationFactory _factory;
 
     // Spec 0003 AC-6: valid credentials must not bypass the CSRF check.
@@ -240,25 +293,13 @@ public sealed class AuthEndpointsTests : IClassFixture<IdentityTestApplicationFa
         const string email = "csrf-check@example.com";
         const string password = "Temporary!Pass123";
         await using var factory = new IdentityTestApplicationFactory();
-        using var client = factory.CreateClient(new WebApplicationFactoryClientOptions
-        {
-            BaseAddress = new Uri("https://localhost")
-        });
+        using var client = CreateHttpsClient(factory);
         await factory.CreateUserAsync(email, password);
-        using var csrf = await client.GetAsync("/api/auth/csrf");
-        csrf.EnsureSuccessStatusCode();
-        using var request = new HttpRequestMessage(HttpMethod.Post, "/api/auth/login")
-        {
-            Content = JsonContent.Create(new { email, password })
-        };
-        if (header is not null)
-            request.Headers.Add("X-CSRF-TOKEN", header);
+        await GetCsrfTokenAsync(client);
 
-        using var response = await client.SendAsync(request);
+        using var response = await PostJsonAsync("/api/auth/login", header, new { email, password }, client);
 
-        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
-        var problem = await response.Content.ReadFromJsonAsync<ProblemDetails>();
-        Assert.Equal("Invalid CSRF token", problem!.Title);
+        await AssertCsrfRejectionAsync(response);
         using var session = await client.GetAsync("/api/auth/session");
         using var payload = await JsonDocument.ParseAsync(await session.Content.ReadAsStreamAsync());
         Assert.False(payload.RootElement.GetProperty("isAuthenticated").GetBoolean());
@@ -269,10 +310,7 @@ public sealed class AuthEndpointsTests : IClassFixture<IdentityTestApplicationFa
     {
         const string email = "lockout-check@example.com";
         await using var factory = new IdentityTestApplicationFactory();
-        using var client = factory.CreateClient(new WebApplicationFactoryClientOptions
-        {
-            BaseAddress = new Uri("https://localhost")
-        });
+        using var client = CreateHttpsClient(factory);
         await factory.CreateUserAsync(email, "Temporary!Pass123");
         var csrfToken = await GetCsrfTokenAsync(client);
 
@@ -300,20 +338,36 @@ public sealed class AuthEndpointsTests : IClassFixture<IdentityTestApplicationFa
         Assert.False(payload.RootElement.GetProperty("isAuthenticated").GetBoolean());
     }
 
+    private static HttpClient CreateHttpsClient(TestApplicationFactory factory) =>
+        factory.CreateClient(new WebApplicationFactoryClientOptions { BaseAddress = new Uri("https://localhost") });
+
     private async Task<string> GetCsrfTokenAsync(HttpClient? client = null)
     {
         using var response = await (client ?? _client).GetAsync("/api/auth/csrf");
+        response.EnsureSuccessStatusCode();
         using var payload = await JsonDocument.ParseAsync(await response.Content.ReadAsStreamAsync());
         return payload.RootElement.GetProperty("requestToken").GetString()!;
     }
 
-    private async Task<HttpResponseMessage> PostJsonAsync(string path, string csrfToken, object body, HttpClient? client = null)
+    private async Task<HttpResponseMessage> PostJsonAsync(string path, string? csrfToken, object body, HttpClient? client = null)
     {
         using var request = new HttpRequestMessage(HttpMethod.Post, path)
         {
             Content = JsonContent.Create(body)
         };
-        request.Headers.Add("X-CSRF-TOKEN", csrfToken);
+        if (csrfToken is not null)
+            request.Headers.Add("X-CSRF-TOKEN", csrfToken);
+
         return await (client ?? _client).SendAsync(request);
+    }
+
+    private static async Task AssertCsrfRejectionAsync(HttpResponseMessage response)
+    {
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
+        var problem = await response.Content.ReadFromJsonAsync<ProblemDetails>();
+        Assert.NotNull(problem);
+        Assert.Equal((int)HttpStatusCode.BadRequest, problem.Status);
+        Assert.Equal("Invalid CSRF token", problem.Title);
     }
 }

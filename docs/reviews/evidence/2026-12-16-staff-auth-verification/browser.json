@@ -1,0 +1,406 @@
+{
+  "rows": [
+    {
+      "name": "Anonymous protected UI",
+      "verdict": "PASS",
+      "observation": {
+        "path": "/sign-in",
+        "heading": "Prijava za osoblje",
+        "headingCount": 1,
+        "mainCount": 1,
+        "focus": {
+          "tag": "H1",
+          "id": "",
+          "label": null,
+          "routeHeading": true
+        }
+      }
+    },
+    {
+      "name": "Login without CSRF",
+      "verdict": "PASS",
+      "observation": {
+        "url": "http://localhost:5173/api/auth/login",
+        "status": 400,
+        "type": "application/problem+json",
+        "location": null,
+        "title": "Invalid CSRF token",
+        "problemStatus": 400
+      }
+    },
+    {
+      "name": "Temporary credential sign-in and redirect",
+      "verdict": "PASS",
+      "observation": {
+        "login": {
+          "url": "http://localhost:5173/api/auth/login",
+          "status": 200,
+          "type": "application/json; charset=utf-8",
+          "location": null,
+          "session": {
+            "isAuthenticated": true,
+            "accountStatus": "ACTIVE",
+            "role": "ADMIN",
+            "mustChangePassword": true
+          }
+        },
+        "view": {
+          "path": "/change-password",
+          "heading": "Promjena privremene lozinke",
+          "headingCount": 1,
+          "mainCount": 1,
+          "focus": {
+            "tag": "H1",
+            "id": "",
+            "label": null,
+            "routeHeading": true
+          }
+        },
+        "screenshot": "first-password-change.png"
+      }
+    },
+    {
+      "name": "Development HTTP cookie policy",
+      "verdict": "PASS",
+      "observation": [
+        {
+          "name": "XSRF-TOKEN",
+          "domain": "localhost",
+          "path": "/",
+          "httpOnly": false,
+          "secure": false,
+          "sameSite": "Lax",
+          "sessionOnly": true
+        },
+        {
+          "name": "player-performance.auth",
+          "domain": "localhost",
+          "path": "/",
+          "httpOnly": true,
+          "secure": false,
+          "sameSite": "Lax",
+          "sessionOnly": true
+        }
+      ]
+    },
+    {
+      "name": "Mandatory password gate in UI and API",
+      "verdict": "PASS",
+      "observation": {
+        "blocked": {
+          "url": "http://localhost:5173/api/users",
+          "status": 403,
+          "type": "application/problem+json",
+          "location": null,
+          "title": "Password change required",
+          "code": "password_change_required",
+          "problemStatus": 403
+        },
+        "view": {
+          "path": "/change-password",
+          "heading": "Promjena privremene lozinke",
+          "headingCount": 1,
+          "mainCount": 1,
+          "focus": {
+            "tag": "H1",
+            "id": "",
+            "label": null,
+            "routeHeading": true
+          }
+        }
+      }
+    },
+    {
+      "name": "Password change with missing and invalid CSRF",
+      "verdict": "PASS",
+      "observation": {
+        "missing": {
+          "url": "http://localhost:5173/api/auth/change-password",
+          "status": 400,
+          "type": "application/problem+json",
+          "location": null,
+          "title": "Invalid CSRF token",
+          "problemStatus": 400
+        },
+        "invalid": {
+          "url": "http://localhost:5173/api/auth/change-password",
+          "status": 400,
+          "type": "application/problem+json",
+          "location": null,
+          "title": "Invalid CSRF token",
+          "problemStatus": 400
+        },
+        "unchanged": {
+          "url": "http://localhost:5173/api/auth/session",
+          "status": 200,
+          "type": "application/json; charset=utf-8",
+          "location": null,
+          "session": {
+            "isAuthenticated": true,
+            "accountStatus": "ACTIVE",
+            "role": "ADMIN",
+            "mustChangePassword": true
+          }
+        }
+      }
+    },
+    {
+      "name": "Required password changed and admin API allowed",
+      "verdict": "PASS",
+      "observation": {
+        "changed": {
+          "url": "http://localhost:5173/api/auth/change-password",
+          "status": 200,
+          "type": "application/json; charset=utf-8",
+          "location": null,
+          "session": {
+            "isAuthenticated": true,
+            "accountStatus": "ACTIVE",
+            "role": "ADMIN",
+            "mustChangePassword": false
+          }
+        },
+        "admin": {
+          "url": "http://localhost:5173/api/users",
+          "status": 200,
+          "type": "application/json; charset=utf-8",
+          "location": null
+        }
+      }
+    },
+    {
+      "name": "Hard reload of protected page",
+      "verdict": "PASS",
+      "observation": {
+        "view": {
+          "path": "/matches",
+          "heading": "Utakmice",
+          "headingCount": 1,
+          "mainCount": 1,
+          "focus": {
+            "tag": "BODY",
+            "id": "",
+            "label": null,
+            "routeHeading": false
+          }
+        },
+        "reloaded": {
+          "url": "http://localhost:5173/api/auth/session",
+          "status": 200,
+          "type": "application/json; charset=utf-8",
+          "location": null,
+          "session": {
+            "isAuthenticated": true,
+            "accountStatus": "ACTIVE",
+            "role": "ADMIN",
+            "mustChangePassword": false
+          }
+        }
+      }
+    },
+    {
+      "name": "Matching Vite origin and direct API CORS boundary",
+      "verdict": "PASS",
+      "observation": {
+        "sameOrigin": {
+          "pageOrigin": "http://localhost:5173",
+          "responseOrigin": "http://localhost:5173",
+          "status": 200,
+          "authenticated": true
+        },
+        "directApiOrigin": "http://localhost:5051",
+        "directReadable": false,
+        "preflight": {
+          "status": 405,
+          "accessControl": {}
+        }
+      }
+    },
+    {
+      "name": "Feature 4 desktop keyboard navigation and focus smoke",
+      "verdict": "PASS",
+      "observation": {
+        "skipFocused": true,
+        "skipDestination": {
+          "path": "/matches",
+          "heading": "Utakmice",
+          "headingCount": 1,
+          "mainCount": 1,
+          "focus": {
+            "tag": "MAIN",
+            "id": "glavni-sadrzaj",
+            "label": null,
+            "routeHeading": false
+          }
+        },
+        "desktop": {
+          "path": "/players",
+          "heading": "Igrači",
+          "headingCount": 1,
+          "mainCount": 1,
+          "focus": {
+            "tag": "H1",
+            "id": "",
+            "label": null,
+            "routeHeading": true
+          }
+        },
+        "desktopCurrent": "page",
+        "screenshot": "shell-desktop.png"
+      }
+    },
+    {
+      "name": "Feature 4 mobile navigation and focus smoke",
+      "verdict": "PASS",
+      "observation": {
+        "dismissal": {
+          "path": "/players",
+          "heading": "Igrači",
+          "headingCount": 1,
+          "mainCount": 1,
+          "focus": {
+            "tag": "BUTTON",
+            "id": "base-ui-_r_6_",
+            "label": "Otvori navigaciju",
+            "routeHeading": false
+          }
+        },
+        "mobile": {
+          "path": "/matches",
+          "heading": "Utakmice",
+          "headingCount": 1,
+          "mainCount": 1,
+          "focus": {
+            "tag": "H1",
+            "id": "",
+            "label": null,
+            "routeHeading": true
+          }
+        },
+        "screenshot": "shell-mobile.png"
+      }
+    },
+    {
+      "name": "Logout with missing CSRF leaves session active",
+      "verdict": "PASS",
+      "observation": {
+        "rejectedLogout": {
+          "url": "http://localhost:5173/api/auth/logout",
+          "status": 400,
+          "type": "application/problem+json",
+          "location": null,
+          "title": "Invalid CSRF token",
+          "problemStatus": 400
+        },
+        "loggedIn": {
+          "url": "http://localhost:5173/api/auth/session",
+          "status": 200,
+          "type": "application/json; charset=utf-8",
+          "location": null,
+          "session": {
+            "isAuthenticated": true,
+            "accountStatus": "ACTIVE",
+            "role": "ADMIN",
+            "mustChangePassword": false
+          }
+        }
+      }
+    },
+    {
+      "name": "Browser logout clears cookie and API access",
+      "verdict": "PASS",
+      "observation": {
+        "logout": {
+          "url": "http://localhost:5173/api/auth/logout",
+          "status": 204,
+          "type": null,
+          "location": null
+        },
+        "view": {
+          "path": "/sign-in",
+          "heading": "Prijava za osoblje",
+          "headingCount": 1,
+          "mainCount": 1,
+          "focus": {
+            "tag": "BODY",
+            "id": "",
+            "label": null,
+            "routeHeading": false
+          }
+        },
+        "signedOut": {
+          "url": "http://localhost:5173/api/auth/session",
+          "status": 200,
+          "type": "application/json; charset=utf-8",
+          "location": null,
+          "session": {
+            "isAuthenticated": false
+          }
+        },
+        "afterLogout": {
+          "url": "http://localhost:5173/api/users",
+          "status": 401,
+          "type": "application/problem+json",
+          "location": null,
+          "title": "Unauthorized",
+          "problemStatus": 401
+        },
+        "remaining": [
+          {
+            "name": "XSRF-TOKEN",
+            "domain": "localhost",
+            "path": "/",
+            "httpOnly": false,
+            "secure": false,
+            "sameSite": "Lax",
+            "sessionOnly": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "Already open protected tab after logout",
+      "verdict": "PASS",
+      "observation": {
+        "staleBefore": {
+          "path": "/matches",
+          "heading": "Utakmice",
+          "headingCount": 1,
+          "mainCount": 1,
+          "focus": {
+            "tag": "BODY",
+            "id": "",
+            "label": null,
+            "routeHeading": false
+          }
+        },
+        "staleAfter": {
+          "path": "/sign-in",
+          "heading": "Prijava za osoblje",
+          "headingCount": 1,
+          "mainCount": 1,
+          "focus": {
+            "tag": "H1",
+            "id": "",
+            "label": null,
+            "routeHeading": true
+          }
+        }
+      }
+    }
+  ],
+  "diagnostic": {
+    "pageErrors": [],
+    "failedHttp": [],
+    "consoleErrors": [
+      {
+        "category": "CORS",
+        "path": "/matches"
+      },
+      {
+        "category": "HTTP resource failure",
+        "path": "/api/auth/session"
+      }
+    ]
+  }
+}

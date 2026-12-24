@@ -2,7 +2,6 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
-using PlayerPerformance.Application.Abstractions.Time;
 using PlayerPerformance.Application.Authorization;
 using PlayerPerformance.Domain.Staff;
 using PlayerPerformance.Domain.Users;
@@ -13,7 +12,6 @@ namespace PlayerPerformance.Infrastructure.Authorization;
 public sealed class CurrentUserAccessResolver(
     IHttpContextAccessor httpContextAccessor,
     AppDbContext dbContext,
-    ISystemClock clock,
     ILogger<CurrentUserAccessResolver> logger) : ICurrentUserAccess
 {
     private Task<CurrentUserAccess>? cachedAccess;
@@ -44,14 +42,11 @@ public sealed class CurrentUserAccessResolver(
 
     private async Task<CurrentUserAccess> LoadForUserAsync(Guid userId, CancellationToken cancellationToken)
     {
-        var user = await dbContext.Users.AsNoTracking()
-            .Where(candidate => candidate.Id == userId)
-            .Select(candidate => new { candidate.AccountStatus, candidate.LockoutEnd })
-            .SingleOrDefaultAsync(cancellationToken);
-
-        var isActive = user is not null
-            && user.AccountStatus == UserAccountStatus.ACTIVE
-            && (user.LockoutEnd is null || user.LockoutEnd <= clock.UtcNow);
+        // Failed-login lockout is left out on purpose: it blocks new sign-ins, not live sessions.
+        var isActive = await dbContext.Users.AsNoTracking()
+            .AnyAsync(
+                candidate => candidate.Id == userId && candidate.AccountStatus == UserAccountStatus.ACTIVE,
+                cancellationToken);
         if (!isActive)
         {
             logger.LogWarning("Authenticated staff user is unavailable or no longer exists.");

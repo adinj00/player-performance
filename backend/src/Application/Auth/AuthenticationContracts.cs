@@ -32,7 +32,7 @@ public sealed record SessionPermissions(
 public sealed record SessionTeamScope(string Type, IReadOnlyList<string> SelectedTeamIds);
 
 /// <summary>Safe representation of the current authentication session.</summary>
-public sealed record SessionResponse(bool IsAuthenticated, SessionUser? User)
+public sealed record SessionResponse(bool IsAuthenticated, SessionUser? User, string? SessionKey = null)
 {
     public static SessionResponse Unauthenticated() => new(false, null);
 
@@ -58,9 +58,12 @@ public static class AuthenticationErrors
 {
     public static readonly Error InvalidRequest = new("invalid_request", "The request is incomplete or invalid.");
     public static readonly Error InvalidCredentials = new("invalid_credentials", "Invalid email or password.");
+    public static readonly Error BrowserUnrecognized = new("browser_unrecognized", "The browser could not be recognized.");
+    public static readonly Error SignInSuperseded = new("sign_in_superseded", "The sign in request is no longer current.");
     public static readonly Error AccountUnavailable = new("account_unavailable", "This account cannot sign in.");
     public static readonly Error CurrentPasswordInvalid = new("current_password_invalid", "The current password is incorrect.");
     public static readonly Error PasswordConfirmationMismatch = new("password_confirmation_mismatch", "The new password confirmation does not match.");
+    public static readonly Error PasswordUnchanged = new("password_unchanged", "The new password must be different from the current password.");
     public static readonly Error PasswordValidationFailed = new("password_validation_failed", "The new password does not meet the configured requirements.");
     public static readonly Error PasswordChangeFailed = new("password_change_failed", "The password could not be changed.");
 }

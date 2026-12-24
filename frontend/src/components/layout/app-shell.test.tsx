@@ -59,6 +59,7 @@ test("mobile navigation returns focus and retains the draft when switching theme
   });
   const session: SessionResponse = {
     isAuthenticated: true,
+    sessionKey: "operator-session",
     user: {
       id: "operator",
       email: "operator@example.test",

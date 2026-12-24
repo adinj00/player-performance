@@ -31,7 +31,7 @@ const sessionUser: SessionUser = {
 
 function setSession(overrides: Partial<UseSessionResult> = {}) {
   vi.mocked(useSession).mockReturnValue({
-    session: { isAuthenticated: false, user: null },
+    session: { isAuthenticated: false, user: null, sessionKey: null },
     user: null,
     isLoading: false,
     isAuthenticated: false,
@@ -87,7 +87,11 @@ describe("ProtectedRoute", () => {
 
   it("renders its children for an authenticated user", () => {
     setSession({
-      session: { isAuthenticated: true, user: sessionUser },
+      session: {
+        isAuthenticated: true,
+        user: sessionUser,
+        sessionKey: "session",
+      },
       user: sessionUser,
       isAuthenticated: true,
       isUnauthenticated: false,
@@ -101,7 +105,11 @@ describe("ProtectedRoute", () => {
   it("redirects users who must change their password", () => {
     const passwordChangeUser = { ...sessionUser, mustChangePassword: true };
     setSession({
-      session: { isAuthenticated: true, user: passwordChangeUser },
+      session: {
+        isAuthenticated: true,
+        user: passwordChangeUser,
+        sessionKey: "session",
+      },
       user: passwordChangeUser,
       isAuthenticated: true,
       isUnauthenticated: false,

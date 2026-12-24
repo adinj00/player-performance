@@ -356,7 +356,7 @@ def main():
 
         negative_targets(a, b, evidence)
         a.ef("migrate")
-        assert len(history(a)) == 22
+        assert any(row[0].endswith("_AddStaffSessions") for row in history(a))
         assert "No migrations were applied" in a.ef("migrate")
         run(["python", str(ROOT / "scripts/postgres.py"), "test", "--receipt", str(a.path)])
         evidence["clean_history"] = history(a)

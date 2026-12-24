@@ -39,11 +39,11 @@ def legacy(owned):
     assert rows(owned, absent) == [[None] * 6]
     discovery = owned.ef("list")
     discovered = [line.split()[0] for line in discovery.splitlines() if line.startswith("2026")]
-    assert len(discovered) == 22
+    assert REPAIR in discovered and SYNTHETIC not in discovered
     update = owned.ef("migrate")
     assert REPAIR in update
     final = history(owned)
-    assert len(final) == 23 and {row[0] for row in final} == set(discovered) | {SYNTHETIC}
+    assert len(final) == len(discovered) + 1 and {row[0] for row in final} == set(discovered) | {SYNTHETIC}
     assert all(row in final for row in starting)
     assert sum(row[0] == REPAIR for row in final) == 1
     columns = rows(owned, "SELECT table_name,column_name,udt_name,is_nullable,character_maximum_length,column_default FROM information_schema.columns WHERE table_schema='public' AND table_name IN ('venues','opponents') ORDER BY table_name,ordinal_position;")

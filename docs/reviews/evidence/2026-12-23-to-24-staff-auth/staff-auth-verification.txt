@@ -1,0 +1,44 @@
+Staff authentication and sessions, Feature 2, spec 0006
+Verdict: FAIL for the database surface. The runtime checks below passed.
+
+Live schema
+Guarded SQL: SELECT contype, pg_get_constraintdef(oid) FROM pg_constraint WHERE conrelid = 'staff_sessions'::regclass ORDER BY contype;
+Observed: FOREIGN KEY (user_id) REFERENCES staff_users("Id") ON DELETE CASCADE.
+Spec 0006 names AspNetUsers. ApplicationUserConfiguration maps Identity to staff_users.
+Migration history contains 20261223220901_AddStaffSessions. The primary key, browser array check, GIN/browser index, and user index were present.
+
+AC-1, AC-2, AC-3, AC-4, AC-5, AC-6, AC-7, AC-9, AC-13, AC-14
+Focused ASP.NET Core integration run: 31 passed, zero skipped. See staff-auth-integration.trx.
+StaffSessionEndpointsTests covers late responses, server expiry, legacy and missing records, independent sessions, failures, session bound CSRF and overlapping sign ins.
+SessionSecurityTests covers password change, disable and reactivation, lockout and CSRF.
+
+AC-4, AC-8, AC-10, AC-11, AC-12, AC-14
+python scripts/postgres.py migrate --receipt <first disposable receipt>: exit 0.
+python scripts/postgres.py test --receipt <first disposable receipt>: 7 passed, zero skipped, exit 0.
+The PostgreSQL evidence includes both renewal and end orders, concurrent renewal, cleanup with real row locks, and contending sign ins.
+The browser database recorded two ended rows and one unended row after the primary run. All three had an eight hour lifetime within one minute.
+After the browser replacements, grouping by browser IDs showed zero older unended rows.
+
+Browser via Edge and Vite at http://localhost:5173
+GET /players while signed out redirected to /sign-in. staff-protected-redirect.png.
+POST /api/auth/login without CSRF returned 400, Invalid CSRF token.
+POST /api/auth/login returned 200, with a session key and required password change. staff-required-password.png.
+GET /api/players during the password gate returned 403, password_change_required.
+POST /api/auth/change-password returned 200, preserved the session key, and refused the other browser's earlier session.
+Reload /players rendered Igrači and kept the session. staff-protected-reload.png.
+Simulated POST /api/auth/logout 500 rendered Odjava trenutno nije uspjela and kept the session. staff-logout-error.png.
+Real POST /api/auth/logout returned 204. GET /api/auth/session reported signed out and GET /api/players returned 401. The independent browser stayed signed in. staff-signed-out.png.
+POST /api/settings/venues normally returned 201 and rendered the created fixture.
+Same account replacement in a second tab during a held save: new key, same account, /settings/venues retained, zero old POSTs, one fresh GET, no stale database row and no notice. staff-session-replacement.png.
+Simultaneously held browser uploads at POST /api/imports and POST /api/media/assets both reported net::ERR_ABORTED. Neither upload reported success or failure to its caller.
+Cross account replacement during a prior save's held refresh: original save returned 201; next account landed on /, had no previous notice, and GET /api/settings/venues returned 403. staff-cross-account.png.
+Shell smoke: Escape returned focus to the account button. Navigation opened /players.
+A separate password change kept the same session key and allowed a pending read to complete. The other browser's stamp rejected session was refused, and signing in again issued a different key.
+
+AC-15
+The staff sessions release note in docs/development/postgresql.md says existing staff sign in again and earlier builds are blocked from rollback. No rollback was attempted.
+
+Regression
+dotnet test backend/PlayerPerformance.sln --no-restore: 114 unit and 156 integration passed. Seven database cases ran separately on PostgreSQL, with zero skips.
+npm.cmd --prefix frontend test: 116 passed across 21 files.
+
