@@ -12,6 +12,9 @@ Team scoped availability gives coaches safe operational status, while injury det
 
 Direct database access in the medical endpoints remains a boundary issue recorded in spec 0001. Route any change in that boundary through a focused decision.
 
+**Follow up: team selection for staff who are not administrators.** The medical page loads teams from `/api/settings/teams`, which only administrators may call. Medical staff got `403`, saw an empty team list and could not open availability or injuries ([runtime check](../reviews/2026-12-17-staff-auth-session-verification.md#found-outside-this-scope)). This depends on [Feature 3](foundations-and-access.md#3-staff-access-and-account-administration--in-progress--ga) for roles and team scope, and on Feature 5 (club reference data) for the team list. Other pages call the same list, found by reading and not run. If the fix needs a new team list contract, decide it through `/architect` first.
+
+- [ ] Fix it, after Features 3 and 5: `/debug medical staff team selection`
 - [ ] Verify it: `/check verify availability and restricted medical details`
 - [ ] Test it: `/test availability and restricted medical details`
 - [ ] Review it: `/check review availability and restricted medical details`
