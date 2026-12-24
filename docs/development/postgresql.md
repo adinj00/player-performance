@@ -82,7 +82,15 @@ python scripts/postgres.py cleanup --receipt $receipt
 
 Each receipt owns a separate volume, Docker assigned port, passwords and private paths. You can overlap database only runs. Use the printed receipt to retry after interruption. Start and recreation refresh the scratch connection if the port changes. Stop the native API, browser and test processes for that receipt before cleanup. Cleanup refuses a missing receipt, changed ownership or foreign attachment and keeps the receipt for investigation.
 
-The ordinary .NET suite skips the disposable test. The explicit test command checks a new TRX result for an executed passing PostgreSQL case. You can run the exact legacy repair fixture on a separate empty scratch project using `python scripts/postgres_legacy.py --receipt $receipt`. It preserves the synthetic historical migration record alongside the 22 real records. The combined implementation checks are available through `python scripts/postgres_self_check.py`.
+The ordinary .NET suite skips the disposable tests. The explicit test command checks a new TRX result for an executed passing PostgreSQL case. You can run the exact legacy repair fixture on a separate empty scratch project using `python scripts/postgres_legacy.py --receipt $receipt`. It preserves the synthetic historical migration record alongside the current migrations. The combined implementation checks are available through `python scripts/postgres_self_check.py`.
+
+## Staff sessions release note
+
+Apply the `AddStaffSessions` migration before deploying the API and frontend together. Schedule the release outside match time. Staff will sign in again once because existing cookies have no server session record. Unsaved form entries can be lost during the change.
+
+Add rate limiting for current password guesses during password change before release. The finding is deferred from Feature 2 GA closeout and still applies to release. [GA evidence and release conditions](../reviews/2026-12-24-staff-auth-ga-completion.md#release-conditions)
+
+Rollback to an earlier build is blocked. Fix issues forward until Feature 19 proves a rollback build refuses every previously issued authentication cookie. [Spec 0006 migration plan](../specs/0006-server-side-session-records.md#migration-plan)
 
 ## Local checks before commit
 

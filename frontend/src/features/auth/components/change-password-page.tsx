@@ -26,6 +26,10 @@ const changePasswordSchema = z
   .refine((values) => values.newPassword === values.confirmPassword, {
     message: "Potvrda nove lozinke se ne podudara.",
     path: ["confirmPassword"],
+  })
+  .refine((values) => values.newPassword !== values.currentPassword, {
+    message: "Nova lozinka mora se razlikovati od trenutne.",
+    path: ["newPassword"],
   });
 
 type ChangePasswordValues = z.infer<typeof changePasswordSchema>;

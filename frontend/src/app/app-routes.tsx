@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { NuqsAdapter } from "nuqs/adapters/react-router/v7";
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, type PropsWithChildren, Suspense, useEffect } from "react";
 import {
   BrowserRouter,
   Navigate,
@@ -10,6 +10,7 @@ import {
   useNavigate,
 } from "react-router-dom";
 
+import { SessionQueryProvider } from "@/app/providers";
 import { routePaths } from "@/app/route-paths";
 import { NotFoundPage } from "@/components/common/not-found-page";
 import { LoadingState } from "@/components/common/loading-state";
@@ -123,6 +124,20 @@ function ProtectedAppShell() {
   );
 }
 
+function AccountSession({ children }: PropsWithChildren) {
+  const navigate = useNavigate();
+
+  return (
+    <SessionQueryProvider
+      onAccountSwitch={() =>
+        void navigate(routePaths.dashboard, { replace: true })
+      }
+    >
+      {children}
+    </SessionQueryProvider>
+  );
+}
+
 function PasswordChangeRequiredSignalHandler() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -152,96 +167,98 @@ export function AppRoutes() {
     <BrowserRouter>
       <NuqsAdapter>
         <RouteFocusManager />
-        <PasswordChangeRequiredSignalHandler />
-        <Routes>
-          <Route
-            path={routePaths.signIn}
-            element={
-              <PublicAuthRoute>
-                <SignInPage />
-              </PublicAuthRoute>
-            }
-          />
-          <Route
-            path={routePaths.acceptInvitation}
-            element={<AcceptInvitationPage />}
-          />
-          <Route
-            path={routePaths.forgotPassword}
-            element={
-              <PublicAuthRoute>
-                <AuthUnavailablePage
-                  title="Povrat lozinke"
-                  description="Prikaz za povrat lozinke je spreman, ali backend podrška još nije implementirana."
+        <AccountSession>
+          <PasswordChangeRequiredSignalHandler />
+          <Routes>
+            <Route
+              path={routePaths.signIn}
+              element={
+                <PublicAuthRoute>
+                  <SignInPage />
+                </PublicAuthRoute>
+              }
+            />
+            <Route
+              path={routePaths.acceptInvitation}
+              element={<AcceptInvitationPage />}
+            />
+            <Route
+              path={routePaths.forgotPassword}
+              element={
+                <PublicAuthRoute>
+                  <AuthUnavailablePage
+                    title="Povrat lozinke"
+                    description="Prikaz za povrat lozinke je spreman, ali backend podrška još nije implementirana."
+                  />
+                </PublicAuthRoute>
+              }
+            />
+            <Route
+              path={routePaths.resetPassword}
+              element={
+                <PublicAuthRoute>
+                  <AuthUnavailablePage
+                    title="Postavljanje nove lozinke"
+                    description="Forma za postavljanje nove lozinke bit će dostupna nakon što backend uvede sigurni reset tok."
+                  />
+                </PublicAuthRoute>
+              }
+            />
+            <Route
+              path={routePaths.changePassword}
+              element={
+                <ChangePasswordRoute>
+                  <ChangePasswordPage />
+                </ChangePasswordRoute>
+              }
+            />
+            <Route element={<ProtectedAppShell />}>
+              <Route path={routePaths.dashboard} element={<DashboardPage />} />
+              <Route path={routePaths.matches} element={<MatchesPage />} />
+              <Route
+                path={routePaths.matchReports}
+                element={<MatchReportsPage />}
+              />
+              <Route path="/matches/:matchId" element={<MatchDetailPage />} />
+              <Route path={routePaths.players} element={<PlayersPage />} />
+              <Route path="/players/:playerId" element={<PlayerDetailPage />} />
+              <Route
+                path={routePaths.trainingGps}
+                element={<TrainingSessionsPage />}
+              />
+              <Route
+                path="/training-sessions/:id"
+                element={<TrainingSessionDetailPage />}
+              />
+              <Route path={routePaths.imports} element={<ImportsPage />} />
+              <Route path={routePaths.teams} element={<TeamsPage />} />
+              <Route path={routePaths.medical} element={<MedicalPage />} />
+              <Route path={routePaths.media} element={<MediaPage />} />
+              <Route path={routePaths.users} element={<UsersPage />} />
+              <Route path={routePaths.settings} element={<SettingsLayout />}>
+                <Route
+                  index
+                  element={<Navigate to={routePaths.settingsSeasons} replace />}
                 />
-              </PublicAuthRoute>
-            }
-          />
-          <Route
-            path={routePaths.resetPassword}
-            element={
-              <PublicAuthRoute>
-                <AuthUnavailablePage
-                  title="Postavljanje nove lozinke"
-                  description="Forma za postavljanje nove lozinke bit će dostupna nakon što backend uvede sigurni reset tok."
+                <Route path="seasons" element={<SeasonsSettingsPage />} />
+                <Route
+                  path="competitions"
+                  element={<NamedSettingsPage resource="competitions" />}
                 />
-              </PublicAuthRoute>
-            }
-          />
-          <Route
-            path={routePaths.changePassword}
-            element={
-              <ChangePasswordRoute>
-                <ChangePasswordPage />
-              </ChangePasswordRoute>
-            }
-          />
-          <Route element={<ProtectedAppShell />}>
-            <Route path={routePaths.dashboard} element={<DashboardPage />} />
-            <Route path={routePaths.matches} element={<MatchesPage />} />
-            <Route
-              path={routePaths.matchReports}
-              element={<MatchReportsPage />}
-            />
-            <Route path="/matches/:matchId" element={<MatchDetailPage />} />
-            <Route path={routePaths.players} element={<PlayersPage />} />
-            <Route path="/players/:playerId" element={<PlayerDetailPage />} />
-            <Route
-              path={routePaths.trainingGps}
-              element={<TrainingSessionsPage />}
-            />
-            <Route
-              path="/training-sessions/:id"
-              element={<TrainingSessionDetailPage />}
-            />
-            <Route path={routePaths.imports} element={<ImportsPage />} />
-            <Route path={routePaths.teams} element={<TeamsPage />} />
-            <Route path={routePaths.medical} element={<MedicalPage />} />
-            <Route path={routePaths.media} element={<MediaPage />} />
-            <Route path={routePaths.users} element={<UsersPage />} />
-            <Route path={routePaths.settings} element={<SettingsLayout />}>
-              <Route
-                index
-                element={<Navigate to={routePaths.settingsSeasons} replace />}
-              />
-              <Route path="seasons" element={<SeasonsSettingsPage />} />
-              <Route
-                path="competitions"
-                element={<NamedSettingsPage resource="competitions" />}
-              />
-              <Route path="teams" element={<TeamsSettingsPage />} />
-              <Route
-                path="venues"
-                element={<NamedSettingsPage resource="venues" />}
-              />
-              <Route
-                path="opponents"
-                element={<NamedSettingsPage resource="opponents" />}
-              />
+                <Route path="teams" element={<TeamsSettingsPage />} />
+                <Route
+                  path="venues"
+                  element={<NamedSettingsPage resource="venues" />}
+                />
+                <Route
+                  path="opponents"
+                  element={<NamedSettingsPage resource="opponents" />}
+                />
+              </Route>
             </Route>
-          </Route>
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </AccountSession>
       </NuqsAdapter>
     </BrowserRouter>
   );

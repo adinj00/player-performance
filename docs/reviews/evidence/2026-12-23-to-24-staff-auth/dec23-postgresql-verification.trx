@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TestRun xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010" id="e5575b9c-6299-4631-8918-c386291ac28f" name="dec23-postgresql-verification">
+  <Times creation="2026-12-23T23:50:45.2047313+01:00" queuing="2026-12-23T23:50:45.2047325+01:00" start="2026-12-23T23:50:41.0221822+01:00" finish="2026-12-23T23:50:48.4019812+01:00" />
+  <TestSettings name="default" id="36b81a9d-b917-45d7-b681-5d4b581e1c6d">
+    <Deployment />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="5ce9e4d0-f7c9-45b5-8ac5-2f6b3e7f6c18" testId="bc2a4c82-4588-0c45-178f-cf27540ee7d0" testName="PlayerPerformance.IntegrationTests.PostgreSqlStaffSessionTests.SignInEndsAnExpiredButUnendedRecordEvenWhenRenewalSampledTimeBeforeExpiry" duration="00:00:00.6861614" startTime="2026-12-23T23:50:46.0636139+01:00" endTime="2026-12-23T23:50:46.0636142+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5ce9e4d0-f7c9-45b5-8ac5-2f6b3e7f6c18" />
+    <UnitTestResult executionId="fa40f956-ddd5-4374-8a27-3b83a51307a2" testId="2080fc4f-74ae-069c-97c7-2214c1d68f9c" testName="PlayerPerformance.IntegrationTests.PostgreSqlStaffSessionTests.ContendingSignInsWithOverlappingBrowserIdsKeepOnlyTheLastReceivedSession" duration="00:00:00.7494371" startTime="2026-12-23T23:50:47.6558179+01:00" endTime="2026-12-23T23:50:47.6558183+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fa40f956-ddd5-4374-8a27-3b83a51307a2" />
+    <UnitTestResult executionId="770e1899-ed72-45aa-869b-17c64ffd6214" testId="86444110-9649-4ac9-d780-5a401247f3fd" testName="PlayerPerformance.IntegrationTests.PostgreSqlTests.OwnedPostgres_PreservesTypedReadsAndAtomicUniqueConstraintFailure" duration="00:00:03.2540793" startTime="2026-12-23T23:50:45.1436655+01:00" endTime="2026-12-23T23:50:45.1437375+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="770e1899-ed72-45aa-869b-17c64ffd6214" />
+    <UnitTestResult executionId="ee67bd47-c81c-491f-813f-873643020a1a" testId="74a39ac0-bae2-4f84-a372-df94ddde631d" testName="PlayerPerformance.IntegrationTests.PostgreSqlTests.OwnedPostgres_HasMigrationHistoryAndPersistsVenueThroughHost" duration="00:00:01.3107897" startTime="2026-12-23T23:50:46.4565098+01:00" endTime="2026-12-23T23:50:46.4565104+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ee67bd47-c81c-491f-813f-873643020a1a" />
+    <UnitTestResult executionId="59591915-1aea-4189-ba98-53a92c12a8b4" testId="36880bbb-d86f-ea3b-2153-72069b6be7dd" testName="PlayerPerformance.IntegrationTests.PostgreSqlStaffSessionTests.CleanupSkipsLockedRowsAndRunsAlongsideRenewalCleanupAndSignIn" duration="00:00:00.8417814" startTime="2026-12-23T23:50:46.9058695+01:00" endTime="2026-12-23T23:50:46.9058699+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="59591915-1aea-4189-ba98-53a92c12a8b4" />
+    <UnitTestResult executionId="b1bbe129-065c-449b-81d4-fddbd29d6fa5" testId="abe7640a-b104-d028-6cd1-d6571cd7a275" testName="PlayerPerformance.IntegrationTests.PostgreSqlStaffSessionTests.EndAndRenewSerializeInBothOrdersAndTheEndTimeIsPreserved" duration="00:00:03.4969038" startTime="2026-12-23T23:50:45.3770063+01:00" endTime="2026-12-23T23:50:45.3770066+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b1bbe129-065c-449b-81d4-fddbd29d6fa5" />
+    <UnitTestResult executionId="35276c08-4f08-4793-a969-cea8b90bc15c" testId="e3ee17c2-8868-9194-beb3-4d001c0d599e" testName="PlayerPerformance.IntegrationTests.PostgreSqlStaffSessionTests.ConcurrentRenewalsKeepTheGreatestExpiryAndNeverReviveAnExpiredOrMissingRow" duration="00:00:00.6352700" startTime="2026-12-23T23:50:48.2917163+01:00" endTime="2026-12-23T23:50:48.2917167+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="35276c08-4f08-4793-a969-cea8b90bc15c" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="PlayerPerformance.IntegrationTests.PostgreSqlStaffSessionTests.CleanupSkipsLockedRowsAndRunsAlongsideRenewalCleanupAndSignIn" storage="playerperformance.integrationtests.dll" id="36880bbb-d86f-ea3b-2153-72069b6be7dd">
+      <Execution id="59591915-1aea-4189-ba98-53a92c12a8b4" />
+      <TestMethod codeBase="PlayerPerformance.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PlayerPerformance.IntegrationTests.PostgreSqlStaffSessionTests" name="CleanupSkipsLockedRowsAndRunsAlongsideRenewalCleanupAndSignIn" />
+    </UnitTest>
+    <UnitTest name="PlayerPerformance.IntegrationTests.PostgreSqlStaffSessionTests.ConcurrentRenewalsKeepTheGreatestExpiryAndNeverReviveAnExpiredOrMissingRow" storage="playerperformance.integrationtests.dll" id="e3ee17c2-8868-9194-beb3-4d001c0d599e">
+      <Execution id="35276c08-4f08-4793-a969-cea8b90bc15c" />
+      <TestMethod codeBase="PlayerPerformance.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PlayerPerformance.IntegrationTests.PostgreSqlStaffSessionTests" name="ConcurrentRenewalsKeepTheGreatestExpiryAndNeverReviveAnExpiredOrMissingRow" />
+    </UnitTest>
+    <UnitTest name="PlayerPerformance.IntegrationTests.PostgreSqlTests.OwnedPostgres_PreservesTypedReadsAndAtomicUniqueConstraintFailure" storage="playerperformance.integrationtests.dll" id="86444110-9649-4ac9-d780-5a401247f3fd">
+      <Execution id="770e1899-ed72-45aa-869b-17c64ffd6214" />
+      <TestMethod codeBase="PlayerPerformance.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PlayerPerformance.IntegrationTests.PostgreSqlTests" name="OwnedPostgres_PreservesTypedReadsAndAtomicUniqueConstraintFailure" />
+    </UnitTest>
+    <UnitTest name="PlayerPerformance.IntegrationTests.PostgreSqlStaffSessionTests.SignInEndsAnExpiredButUnendedRecordEvenWhenRenewalSampledTimeBeforeExpiry" storage="playerperformance.integrationtests.dll" id="bc2a4c82-4588-0c45-178f-cf27540ee7d0">
+      <Execution id="5ce9e4d0-f7c9-45b5-8ac5-2f6b3e7f6c18" />
+      <TestMethod codeBase="PlayerPerformance.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PlayerPerformance.IntegrationTests.PostgreSqlStaffSessionTests" name="SignInEndsAnExpiredButUnendedRecordEvenWhenRenewalSampledTimeBeforeExpiry" />
+    </UnitTest>
+    <UnitTest name="PlayerPerformance.IntegrationTests.PostgreSqlStaffSessionTests.ContendingSignInsWithOverlappingBrowserIdsKeepOnlyTheLastReceivedSession" storage="playerperformance.integrationtests.dll" id="2080fc4f-74ae-069c-97c7-2214c1d68f9c">
+      <Execution id="fa40f956-ddd5-4374-8a27-3b83a51307a2" />
+      <TestMethod codeBase="PlayerPerformance.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PlayerPerformance.IntegrationTests.PostgreSqlStaffSessionTests" name="ContendingSignInsWithOverlappingBrowserIdsKeepOnlyTheLastReceivedSession" />
+    </UnitTest>
+    <UnitTest name="PlayerPerformance.IntegrationTests.PostgreSqlStaffSessionTests.EndAndRenewSerializeInBothOrdersAndTheEndTimeIsPreserved" storage="playerperformance.integrationtests.dll" id="abe7640a-b104-d028-6cd1-d6571cd7a275">
+      <Execution id="b1bbe129-065c-449b-81d4-fddbd29d6fa5" />
+      <TestMethod codeBase="PlayerPerformance.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PlayerPerformance.IntegrationTests.PostgreSqlStaffSessionTests" name="EndAndRenewSerializeInBothOrdersAndTheEndTimeIsPreserved" />
+    </UnitTest>
+    <UnitTest name="PlayerPerformance.IntegrationTests.PostgreSqlTests.OwnedPostgres_HasMigrationHistoryAndPersistsVenueThroughHost" storage="playerperformance.integrationtests.dll" id="74a39ac0-bae2-4f84-a372-df94ddde631d">
+      <Execution id="ee67bd47-c81c-491f-813f-873643020a1a" />
+      <TestMethod codeBase="PlayerPerformance.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="PlayerPerformance.IntegrationTests.PostgreSqlTests" name="OwnedPostgres_HasMigrationHistoryAndPersistsVenueThroughHost" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="bc2a4c82-4588-0c45-178f-cf27540ee7d0" executionId="5ce9e4d0-f7c9-45b5-8ac5-2f6b3e7f6c18" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2080fc4f-74ae-069c-97c7-2214c1d68f9c" executionId="fa40f956-ddd5-4374-8a27-3b83a51307a2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="86444110-9649-4ac9-d780-5a401247f3fd" executionId="770e1899-ed72-45aa-869b-17c64ffd6214" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="74a39ac0-bae2-4f84-a372-df94ddde631d" executionId="ee67bd47-c81c-491f-813f-873643020a1a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="36880bbb-d86f-ea3b-2153-72069b6be7dd" executionId="59591915-1aea-4189-ba98-53a92c12a8b4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="abe7640a-b104-d028-6cd1-d6571cd7a275" executionId="b1bbe129-065c-449b-81d4-fddbd29d6fa5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e3ee17c2-8868-9194-beb3-4d001c0d599e" executionId="35276c08-4f08-4793-a969-cea8b90bc15c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="7" executed="7" passed="7" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.11]   Discovering: PlayerPerformance.IntegrationTests
+[xUnit.net 00:00:00.21]   Discovered:  PlayerPerformance.IntegrationTests
+[xUnit.net 00:00:00.22]   Starting:    PlayerPerformance.IntegrationTests
+[xUnit.net 00:00:06.69]   Finished:    PlayerPerformance.IntegrationTests
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

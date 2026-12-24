@@ -10,6 +10,8 @@ Application level production safeguards and runbooks exist, but real deployment 
 
 Current verification is **BLOCKED** pending those decisions and a production storage adapter. This remains deferred from the local campaign.
 
+Rollback to a build from before [spec 0006](../specs/0006-server-side-session-records.md#migration-plan) is blocked, because it would accept cookies that were already signed out. Fix faults forward. This feature may lift the block only with a rollback build proven to refuse every earlier cookie (spec 0006 AC-15). Nothing enforces the block automatically today.
+
 **Done when:** approved infrastructure decisions are recorded, required production adapters and operations are implemented and verified, and the readiness checklist can truthfully move from blocked to ready.
 
 - [ ] Decide the deployment boundary (spec): `/architect production deployment`

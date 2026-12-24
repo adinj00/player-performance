@@ -1,0 +1,358 @@
+[
+  {
+    "id": "gate.signin",
+    "result": "PASS",
+    "observed": {
+      "a": "/change-password",
+      "b": "/change-password"
+    }
+  },
+  {
+    "id": "gate.direct-navigation-and-api",
+    "result": "PASS",
+    "observed": {
+      "url": "/change-password",
+      "status": 403,
+      "code": "password_change_required"
+    }
+  },
+  {
+    "id": "same-password.form",
+    "result": "PASS",
+    "observed": {
+      "messageShown": true,
+      "requestsSent": 0
+    }
+  },
+  {
+    "id": "same-password.api",
+    "result": "PASS",
+    "observed": {
+      "status": 422,
+      "code": "password_unchanged",
+      "protectedReadAfter": 403
+    }
+  },
+  {
+    "id": "lockout.new-signin-blocked",
+    "result": "PASS",
+    "observed": {
+      "wrongAttempts": [
+        401,
+        401,
+        401,
+        401,
+        403
+      ],
+      "correctPasswordAfter": 403,
+      "code": "account_unavailable"
+    }
+  },
+  {
+    "id": "lockout.live-session-survives",
+    "result": "PASS",
+    "observed": {
+      "sessionCheckWhileLocked": true
+    }
+  },
+  {
+    "id": "lockout.required-change-still-works",
+    "result": "PASS",
+    "observed": {
+      "status": 200,
+      "url": "/"
+    }
+  },
+  {
+    "id": "revocation.password-change-ends-other-session",
+    "result": "PASS",
+    "observed": {
+      "otherProtectedRead": 401,
+      "otherSession": false,
+      "otherChangeAttempt": 401
+    }
+  },
+  {
+    "id": "ended.change-password-page",
+    "result": "PASS",
+    "observed": {
+      "url": "/sign-in"
+    }
+  },
+  {
+    "id": "revocation.other-session-after-reload",
+    "result": "PASS",
+    "observed": {
+      "url": "/sign-in"
+    }
+  },
+  {
+    "id": "session.changer-survives-reload",
+    "result": "PASS",
+    "observed": {
+      "url": "/users",
+      "usersStatus": 200
+    }
+  },
+  {
+    "id": "lockout.users-page-loads-while-new-signin-403",
+    "result": "PASS",
+    "observed": {
+      "newSignIn": 403,
+      "liveUsersRead": 200
+    }
+  },
+  {
+    "id": "seed.viewer-baseline",
+    "result": "PASS",
+    "observed": {
+      "viewerPlayers": 200,
+      "viewerInjury": 404,
+      "markersVisibleToViewer": false
+    }
+  },
+  {
+    "id": "ended-session:harness",
+    "result": "FAIL",
+    "observed": {
+      "error": "page.waitForURL: Timeout 15000ms exceeded. | =========================== logs =========================== | waiting for navigation until \"load\" | ============================================================"
+    }
+  },
+  {
+    "id": "logout.ui",
+    "result": "PASS",
+    "observed": {
+      "status": 204,
+      "url": "/sign-in"
+    }
+  },
+  {
+    "id": "logout.focus",
+    "result": "OBSERVED",
+    "observed": {
+      "afterLogout": {
+        "tag": "BODY",
+        "id": null,
+        "text": ""
+      },
+      "afterOneTab": {
+        "tag": "H1",
+        "id": null,
+        "label": null,
+        "text": "Prijava za osoblje"
+      }
+    }
+  },
+  {
+    "id": "logout.api-401",
+    "result": "PASS",
+    "observed": {
+      "status": 401
+    }
+  },
+  {
+    "id": "cache.no-return-path-after-chosen-logout",
+    "result": "PASS",
+    "observed": {
+      "url": "/"
+    }
+  },
+  {
+    "id": "cache.next-account-sees-nothing",
+    "result": "PASS",
+    "observed": {
+      "leakedMarkers": [],
+      "viewerFetchedOwnPlayers": true,
+      "slowedByMs": 1500
+    }
+  },
+  {
+    "id": "cache.history-back-as-next-account",
+    "result": "PASS",
+    "observed": {
+      "url": "/players"
+    }
+  },
+  {
+    "id": "logout.back-button",
+    "result": "PASS",
+    "observed": {
+      "url": "/sign-in"
+    }
+  },
+  {
+    "id": "logout.already-ended-session",
+    "result": "PASS",
+    "observed": {
+      "url": "/sign-in"
+    }
+  },
+  {
+    "id": "crosstab.logout",
+    "result": "PASS",
+    "observed": {
+      "otherTabUrl": "/sign-in",
+      "restrictedTextVisible": false
+    }
+  },
+  {
+    "id": "crosstab.next-account",
+    "result": "PASS",
+    "observed": {
+      "otherTabShows": "viewer",
+      "leakedMarkers": [],
+      "otherTabPath": "/availability"
+    }
+  },
+  {
+    "id": "stale.late-success",
+    "result": "PASS",
+    "observed": {
+      "heldStatus": 200,
+      "heldCarriedMarker": true,
+      "leakedMarkers": [],
+      "newAccountStillSignedIn": true
+    }
+  },
+  {
+    "id": "stale.late-401",
+    "result": "PASS",
+    "observed": {
+      "heldStatus": 401,
+      "setCookieOnRejected": false,
+      "leakedMarkers": [],
+      "newAccountStillSignedIn": true
+    }
+  },
+  {
+    "id": "limit.idle-tab",
+    "result": "OBSERVED",
+    "observed": {
+      "secondsIdle": 45,
+      "restrictedTextStillOnScreen": true,
+      "requestsWhileIdle": 0
+    }
+  },
+  {
+    "id": "limit.idle-tab-on-focus",
+    "result": "OBSERVED",
+    "observed": {
+      "url": "/availability",
+      "restrictedTextStillOnScreen": true
+    }
+  },
+  {
+    "id": "revocation.disable-immediate",
+    "result": "PASS",
+    "observed": {
+      "restrictedRead": 401,
+      "unsafeRequest": 401
+    }
+  },
+  {
+    "id": "limit.idle-tab-next-interaction",
+    "result": "PASS",
+    "observed": {
+      "url": "/sign-in"
+    }
+  },
+  {
+    "id": "revocation.reactivation-does-not-revive",
+    "result": "PASS",
+    "observed": {
+      "oldCookieRead": 401
+    }
+  },
+  {
+    "id": "limit.url-after-ended-session",
+    "result": "OBSERVED",
+    "observed": {
+      "landedOn": "/availability",
+      "keptParameters": [
+        "teamId",
+        "availabilitySearch"
+      ],
+      "nameInAddress": true,
+      "nameOnScreen": false,
+      "diagnosisRendered": false,
+      "medicalRequests": []
+    }
+  },
+  {
+    "id": "limit.url-after-ended-session.server-enforced",
+    "result": "PASS",
+    "observed": {
+      "restrictedDataRendered": false
+    }
+  },
+  {
+    "id": "limit.url-after-other-tab-logout",
+    "result": "OBSERVED",
+    "observed": {
+      "landedOn": "/availability",
+      "keptParameters": [
+        "teamId",
+        "availabilitySearch"
+      ],
+      "nameInAddress": true,
+      "nameOnScreen": false,
+      "diagnosisRendered": false,
+      "medicalRequests": []
+    }
+  },
+  {
+    "id": "limit.url-after-other-tab-logout.server-enforced",
+    "result": "PASS",
+    "observed": {
+      "restrictedDataRendered": false
+    }
+  },
+  {
+    "id": "limit.late-notification",
+    "result": "OBSERVED",
+    "observed": {
+      "saveStatus": 200,
+      "nextAccount": "viewer",
+      "toastsShownToNextAccount": [
+        "Dostupnost igrača je ažurirana."
+      ],
+      "pageMoved": false,
+      "nameOrDiagnosisInToast": false
+    }
+  },
+  {
+    "id": "limit.write-waiting-for-csrf",
+    "result": "OBSERVED",
+    "observed": {
+      "nextAccount": "second medical user",
+      "postStatuses": [
+        200
+      ],
+      "storedOldNote": true,
+      "attributedToNextAccount": false,
+      "attributedToEarlierAccount": false,
+      "revision": [
+        "availabilityId",
+        "teamId",
+        "status",
+        "effectiveOn",
+        "expectedReturnOn",
+        "coachVisibleNote",
+        "currentRevisionId",
+        "revisionNumber",
+        "recordedAtUtc",
+        "allowedActions"
+      ],
+      "toasts": [
+        "Dostupnost igrača je ažurirana."
+      ]
+    }
+  },
+  {
+    "id": "runtime.page-errors",
+    "result": "PASS",
+    "observed": {
+      "problems": []
+    }
+  }
+]

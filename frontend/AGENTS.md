@@ -39,6 +39,7 @@ npm run build
 - Treat `src/components/ui/` as generated shadcn primitives. Add primitives with the CLI, then compose application behavior outside that folder.
 - Use only semantic token utilities backed by `src/index.css`. Write visible product copy in Bosnian Latin with the correct characters.
 - Keep protected route pages lazy loaded through `src/app/app-routes.tsx` unless the route is part of the initial authentication shell.
+- Bind pending staff requests and cached data to the account and `sessionKey` using `src/lib/api/session-scope.ts`. A password change preserves that session. [Session contract](../docs/specs/0006-server-side-session-records.md)
 
 ## UI/UX design workflow
 

@@ -1,0 +1,15 @@
+{
+  "guardedCleanupExit": 0,
+  "ownedResourcesRemoved": {
+    "containers": true,
+    "networks": true,
+    "volumes": true
+  },
+  "unrelatedResourceIdsPreserved": {
+    "containers": true,
+    "networks": true,
+    "volumes": true
+  },
+  "receiptRemoved": true,
+  "privateConnectionRemoved": true
+}

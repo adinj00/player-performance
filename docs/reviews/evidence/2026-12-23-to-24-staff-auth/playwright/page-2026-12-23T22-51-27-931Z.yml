@@ -1,0 +1,14 @@
+- generic [ref=f1e2]:
+  - generic [ref=f1e3]:
+    - banner [ref=f1e4]:
+      - generic [ref=f1e5]:
+        - paragraph [ref=f1e6]: Nepoznata stranica
+        - generic [ref=f1e7]:
+          - heading "Tražena ruta nije pronađena" [active] [level=1] [ref=f1e8]
+          - paragraph [ref=f1e9]: Stranica koju pokušavate otvoriti trenutno nije dostupna u aplikaciji.
+    - generic [ref=f1e12]:
+      - generic [ref=f1e13]:
+        - heading "Nije moguće otvoriti traženu stranicu" [level=2] [ref=f1e16]
+        - generic [ref=f1e17]: Vratite se na kontrolnu ploču i nastavite iz dostupne navigacije.
+      - button "Nazad na kontrolnu ploču" [ref=f1e19] [cursor=pointer]
+  - region "Notifications alt+T"

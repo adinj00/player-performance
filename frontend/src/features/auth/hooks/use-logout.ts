@@ -7,6 +7,9 @@ import type { SessionResponse } from "@/features/auth/types/session";
 const unauthenticatedSession: SessionResponse = {
   isAuthenticated: false,
   user: null,
+  sessionKey: null,
+  // A chosen logout keeps no return path for the next user.
+  signedOutByChoice: true,
 };
 
 export function useLogout() {
@@ -14,9 +17,8 @@ export function useLogout() {
 
   return useMutation({
     mutationFn: logout,
-    onSuccess: async () => {
+    onSuccess: () => {
       queryClient.setQueryData(sessionQueryKey, unauthenticatedSession);
-      await queryClient.invalidateQueries({ queryKey: sessionQueryKey });
     },
   });
 }

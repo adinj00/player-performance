@@ -1,0 +1,8 @@
+{
+  "disposableProjectsCreated": 3,
+  "disposableProjectsRemaining": 0,
+  "unrelatedContainersMissing": 0,
+  "unrelatedVolumesMissing": 0,
+  "ports5051And5173": "free",
+  "note": "Vite outlived its stopped task and was ended by process id"
+}

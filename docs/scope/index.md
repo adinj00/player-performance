@@ -15,7 +15,7 @@ The [as-built feature inventory](../reviews/2026-11-23-as-built-feature-inventor
 |---|---------|-------|--------|
 | 1 | Application foundation | Foundation | done |
 | 23 | .NET 10 LTS upgrade | Foundation | done |
-| 2 | Staff authentication and sessions | Foundation | existing |
+| 2 | Staff authentication and sessions | Foundation | done |
 | 3 | Staff access and account administration | Foundation | in-progress |
 | 4 | Responsive shell and accessibility | Foundation | existing |
 | 5 | Club reference data | Slice 1 | existing |
@@ -39,7 +39,7 @@ The [as-built feature inventory](../reviews/2026-11-23-as-built-feature-inventor
 
 ## Areas
 
-[Foundations and access](foundations-and-access.md) has two completed features, two existing features and one in progress. Application foundation follows accepted [spec 0003](../specs/0003-application-configuration/index.md) for configuration and accepted [spec 0004](../specs/0004-application-design-system-refinement.md) for the design refinement. Its area retains the superseded spec 0002 evidence.
+[Foundations and access](foundations-and-access.md) has three completed features, one existing feature and one in progress. Staff authentication and sessions completed GA under accepted [spec 0006](../specs/0006-server-side-session-records.md) with an **Approve with nits** verdict. Application foundation follows accepted [spec 0003](../specs/0003-application-configuration/index.md) for configuration and accepted [spec 0004](../specs/0004-application-design-system-refinement.md) for the design refinement. Its area retains the superseded spec 0002 evidence.
 
 [Core player and match loop](core-player-match-loop.md) has four existing features and three in progress. Baseline manual statistics before its remaining build work and collect audit evidence while checking mutations.
 
@@ -51,9 +51,9 @@ The [as-built feature inventory](../reviews/2026-11-23-as-built-feature-inventor
 
 ## Verification order
 
-**Next:** Resume the wider feature verification order below. [Feature 23, the .NET 10 LTS upgrade](foundations-and-access.md#23-net-10-lts-upgrade--done--ga), has completed its GA workflow with [approved review](../reviews/2026-12-15-chore-dotnet-10-upgrade.md) and [documentation](../development/dotnet-upgrade.md#ga-completion-and-evidence). Its original migration evidence and focused Feature 11 AC-4 proof are preserved. The remaining Feature 9 and Feature 11 work is unchanged.
+**Next:** Continue at Feature 3. [Feature 23, the .NET 10 LTS upgrade](foundations-and-access.md#23-net-10-lts-upgrade--done--ga), has completed its GA workflow with [approved review](../reviews/2026-12-15-chore-dotnet-10-upgrade.md) and [documentation](../development/dotnet-upgrade.md#ga-completion-and-evidence). Its original migration evidence and focused Feature 11 AC-4 proof are preserved. The remaining Feature 9 and Feature 11 work is unchanged.
 
-1. **2 → 4 (shell smoke).** After the separate .NET 10 LTS upgrade, prove staff sign in, CSRF, first password change, protected reload and logout. Use that session to smoke check shell navigation and focus.
+1. **2 → 4 (shell smoke), complete.** Staff sign in, CSRF, first password change, protected reload, logout, and shell navigation and focus passed. [Feature 2 GA evidence](../reviews/2026-12-24-staff-auth-ga-completion.md#preserved-verification)
 2. **3 → 5 → 6 → 7 → 8.** Start staff lifecycle checks, then use club reference workflows to establish two team contexts and finish testing selected team access. Create a player, dated assignment, played match, lineup and appearances. Reuse the fixtures for allowed and denied cases.
 3. **9 → 10.** Baseline manual statistics and resolve gaps that block reliable reviewed data. Verify report transitions and permission boundaries, including correction and locks on match, lineup and statistics edits.
 4. **16 → 17 → 18 → 12 and 14 → 4 (full workflows) → 11 (close).** Verify restricted availability and media before their consumers. Verify import preview after local storage and relevant match context. Complete profile and dashboard checks with the proven data, then finish keyboard and responsive checks with representative records. Collect audit evidence during 3, 5–10 and 16–18, then close the history check across its writers.

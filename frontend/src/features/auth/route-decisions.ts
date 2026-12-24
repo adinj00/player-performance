@@ -28,3 +28,23 @@ export function resolveSafeReturnPath(
 
   return candidate;
 }
+
+/**
+ * The page to open after sign in, from what the redirect to sign in left behind.
+ * The address can hold what someone searched for, so only they get it back.
+ */
+export function resolveReturnPath(
+  state: unknown,
+  accountId: string | undefined,
+): string {
+  const { from, account } = (state ?? {}) as {
+    from?: unknown;
+    account?: unknown;
+  };
+
+  if (account && account !== accountId) {
+    return routePaths.dashboard;
+  }
+
+  return resolveSafeReturnPath(from);
+}

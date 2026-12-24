@@ -27,12 +27,20 @@ public sealed class IdentityAuthenticationService(
             return Result<SessionResponse>.Failure(AuthenticationErrors.InvalidCredentials);
         }
 
-        if (await IsUnavailableAsync(user))
+        if (!IsActive(user) || await userManager.IsLockedOutAsync(user))
         {
             return Result<SessionResponse>.Failure(AuthenticationErrors.AccountUnavailable);
         }
 
-        var signInResult = await signInManager.PasswordSignInAsync(user, request.Password, false, true);
+        SignInResult signInResult;
+        try
+        {
+            signInResult = await signInManager.PasswordSignInAsync(user, request.Password, false, true);
+        }
+        catch (StaffSignInSupersededException)
+        {
+            return Result<SessionResponse>.Failure(AuthenticationErrors.SignInSuperseded);
+        }
 
         if (signInResult.Succeeded)
         {
@@ -61,9 +69,14 @@ public sealed class IdentityAuthenticationService(
             return Result<SessionResponse>.Failure(AuthenticationErrors.PasswordConfirmationMismatch);
         }
 
+        if (string.Equals(request.NewPassword, request.CurrentPassword, StringComparison.Ordinal))
+        {
+            return Result<SessionResponse>.Failure(AuthenticationErrors.PasswordUnchanged);
+        }
+
         var user = await GetCurrentUserAsync();
 
-        if (user is null || await IsUnavailableAsync(user))
+        if (user is null || !IsActive(user))
         {
             return Result<SessionResponse>.Failure(AuthenticationErrors.AccountUnavailable);
         }
@@ -94,7 +107,7 @@ public sealed class IdentityAuthenticationService(
     {
         var user = await GetCurrentUserAsync();
 
-        if (user is null || await IsUnavailableAsync(user))
+        if (user is null || !IsActive(user))
         {
             if (user is not null)
             {
@@ -117,10 +130,8 @@ public sealed class IdentityAuthenticationService(
             : null;
     }
 
-    private async Task<bool> IsUnavailableAsync(ApplicationUser user)
-    {
-        return user.AccountStatus is not UserAccountStatus.ACTIVE || await userManager.IsLockedOutAsync(user);
-    }
+    // Account status decides whether a session stays valid. Failed-login lockout only blocks new sign-ins.
+    private static bool IsActive(ApplicationUser user) => user.AccountStatus is UserAccountStatus.ACTIVE;
 
     private async Task<SessionResponse> ToSessionAsync(ApplicationUser user, CancellationToken cancellationToken)
     {

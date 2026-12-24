@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using PlayerPerformance.Application.Abstractions.Time;
 using PlayerPerformance.Application.Auth;
 using PlayerPerformance.Application.Authorization;
@@ -64,6 +65,7 @@ public static class DependencyInjection
         }
 
         services.AddSingleton<ISystemClock, SystemClock>();
+        services.TryAddSingleton(TimeProvider.System);
 
         services.AddSingleton<IValidateOptions<FileStorageOptions>, FileStorageOptionsValidator>();
         services
@@ -91,6 +93,7 @@ public static class DependencyInjection
         services.AddScoped<ICurrentUserAccess, CurrentUserAccessResolver>();
         services.AddScoped<ITeamAccessService, TeamAccessService>();
         services.AddScoped<IAuthenticationService, IdentityAuthenticationService>();
+        services.AddScoped<IStaffSessionStore, PostgresStaffSessionStore>();
         services.AddScoped<ISettingsRepository, SettingsRepository>();
         services.AddScoped<ITeamsRepository, TeamsRepository>();
         services.AddScoped<IPlayersRepository, PlayersRepository>();

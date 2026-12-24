@@ -15,11 +15,17 @@ export interface SessionUser {
 export interface SessionResponse {
   isAuthenticated: boolean;
   user: SessionUser | null;
+  sessionKey: string | null;
+  /** Set by this browser after a chosen logout. The server never sends it. */
+  signedOutByChoice?: true;
 }
 
 export interface CsrfResponse {
   csrfTokenHeaderName: string;
   requestToken: string;
+  /** The account the token was issued to, null when signed out. */
+  userId: string | null;
+  sessionKey: string | null;
 }
 
 export interface CsrfToken {
